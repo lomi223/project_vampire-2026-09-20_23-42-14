@@ -1,0 +1,10 @@
+{
+    "id": "coffee",
+    "name": "Coffee Beans",
+    "description": "For people who are up all night.",
+    "ItemType": "goods",
+    "seller": "supplier",
+    "price": 18,
+    "sellPrice": 28,
+    "priceImpact": 0.7
+}

@@ -1,0 +1,12 @@
+{
+    "id": "more_files",
+    "name": "Wider Search",
+    "description": "One more resident file each night.",
+    "ItemType": "upgrade",
+    "seller": "organization",
+    "price": 1000,
+    "priceIncrease": 1000,
+    "maxCount": 5,
+    "stat": "filesPerNight",
+    "levels": 1
+}

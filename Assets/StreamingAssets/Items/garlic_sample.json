@@ -1,0 +1,28 @@
+{
+    "id": "garlic_sample",
+    "name": "Garlic Sample",
+    "description": "A free taste from your shop. Not everybody can stand it.",
+    "ItemType": "tool",
+    "seller": "supplier",
+    "price": 15,
+    "useText": "Offer a garlic sample.",
+    "usedUp": true,
+    "results": [
+        {
+            "condition": "vampire",
+            "lines": [
+                { "speaker": "self", "text": "No, thank you. I have already eaten." },
+                { "text": "{shown:name} takes one step back into the dark." }
+            ],
+            "effect": "like-10",
+            "note": "would not touch it"
+        },
+        {
+            "lines": [
+                { "speaker": "self", "text": "Is that from your shop? It smells wonderful." }
+            ],
+            "effect": "like+10",
+            "note": "ate it"
+        }
+    ]
+}

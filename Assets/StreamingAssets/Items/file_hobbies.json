@@ -1,0 +1,12 @@
+{
+    "id": "file_hobbies",
+    "name": "Hobby Records",
+    "description": "Files show hobbies.",
+    "ItemType": "upgrade",
+    "seller": "organization",
+    "price": 600,
+    "maxCount": 1,
+    "unlockFileFields": [
+        "hobbies"
+    ]
+}

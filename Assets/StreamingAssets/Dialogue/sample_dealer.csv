@@ -1,0 +1,15 @@
+﻿block,type,speaker,state,text,condition,effect,next
+# A story character. His file comes from day 2 until the black market is open.,,,,,,,
+start,jump,,,,visits>=2,,again
+,line,sample_dealer,default,"A salesman who works at night. Funny, so am I.",,,
+,choice,,,What do you sell?,,,offer
+,choice,,,I must have the wrong door.,,,end
+again,line,sample_dealer,default,Back already? The offer still stands.,,,
+,choice,,,Show me.,,,offer
+,choice,,,Not tonight.,,,end
+offer,line,sample_dealer,default,Things the organization would rather keep to itself. Old contracts. The kind a vampire can sign.,,,
+,line,sample_dealer,default,And a tip for free: the lady at 7 Mill Lane. Be polite to her.,,,
+,choice,,,We have a deal.,,like+10;flag:black_market_open,deal
+,choice,,,I need to think about it.,,,end
+deal,line,sample_dealer,default,Good. My door is open whenever you go shopping at night.,,,
+,line,,,The black market is now open.,,,end

@@ -1,0 +1,29 @@
+{
+    "title": "Project Vampire",
+    "subtitle": "Shopkeeper by day. Something else by night.",
+    "titleButtons": ["continue", "newgame", "load", "settings", "controls", "quit"],
+    "buttons": ["continue", "save", "load", "casebook", "settings", "controls", "title", "quit"],
+    "settings": {
+        "volume": 80,
+        "pauseInBackground": false
+    },
+    "controls": [
+        { "keys": "WASD / arrows", "action": "Walk in the shop" },
+        { "keys": "E", "action": "Use what is next to you" },
+        { "keys": "1 - 9", "action": "Choose the button with this number" },
+        { "keys": "Click, Space, Enter", "action": "Go on in a conversation" },
+        { "keys": "Esc", "action": "Pause, or go back" },
+        { "keys": "P", "action": "Change the look" }
+    ],
+    "titleCardSeconds": 2.5,
+    "titleCards": [
+        { "scene": "Shop", "day": 1, "title": "Day {day}", "text": "The shop is yours now. So is the rent." },
+        { "scene": "Shop", "day": 0, "title": "Day {day}", "text": "The bread is fresh. The rumors are fresher." },
+        { "scene": "Shop", "day": 0, "title": "Day {day}", "text": "Smile. Every customer has a secret." },
+        { "scene": "Shop", "day": 0, "title": "Day {day}", "text": "Someone in this street did not sleep either." },
+        { "scene": "Night", "day": 1, "title": "Night {day}", "text": "Three doors. Someone behind them may be lying." },
+        { "scene": "Night", "day": 0, "title": "Night {day}", "text": "The street lights are on. Not everyone likes that." },
+        { "scene": "Night", "day": 0, "title": "Night {day}", "text": "Knock politely. Look closely." },
+        { "scene": "Night", "day": 0, "title": "Night {day}", "text": "The files never lie. People do." }
+    ]
+}

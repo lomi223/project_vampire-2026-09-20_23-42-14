@@ -23,7 +23,7 @@ public class CharacterMovement : MonoBehaviour
     }
 
     // Call this from your Dialogue CSV runner
-    public void PlayMovement(string movementName)
+    public void PlayMovement(string movementName, string stateName)
     {
         // If the player clicks fast to skip dialogue, snap the previous movement
         // to its final state instead of leaving the character stuck mid-air
@@ -48,6 +48,14 @@ public class CharacterMovement : MonoBehaviour
 
             case "fade_out":
                 activeSequence = FadeOut();
+                break;
+
+            case "fade_in":
+                activeSequence = FadeIn();
+                break;
+
+            case "change_state":
+                activeSequence = ChangeState(stateName);
                 break;
 
             default:
@@ -78,7 +86,7 @@ public class CharacterMovement : MonoBehaviour
             .Chain(Tween.Position(transform, endValue: StageAnchors["middle"], duration: 0.7f, ease: Ease.InOutQuad))
             // Step 2: Pause briefly, then swap picture state
             .ChainDelay(0.15f)
-            .ChainCallback(() => ChangePicture("thinking"));
+            .ChainCallback(() => ChangeState("thinking"));
     }
 
     private Sequence QuickHop()
@@ -96,6 +104,17 @@ public class CharacterMovement : MonoBehaviour
             .Chain(Tween.Alpha(spriteRenderer, endValue: 0f, duration: 0.5f, ease: Ease.Linear));
     }
 
+    private Sequence FadeIn()
+    {
+        return Sequence.Create()
+            .Chain(Tween.Alpha(spriteRenderer, endValue: 1f, duration: 0.5f, ease: Ease.Linear));
+    }
+
+    private Sequence ChangeState(string s)
+    {
+        return Sequence.Create()
+            .ChainCallback(() => ChangePicture(s));
+    }
     // --- Helpers ---
 
     private void SetAlpha(float a)

@@ -1,0 +1,35 @@
+{
+    "folderName": "sample_resident",
+    "name": "Sample Resident",
+    "CharacterType": "resident",
+    "householdId": "house_01",
+    "age": 34,
+    "appearance": [
+        "glasses",
+        "red scarf"
+    ],
+    "hobbies": [
+        "gardening"
+    ],
+    "dialogueId": "sample_neighbor",
+    "startLikeability": 40,
+    "shopNotes": [
+        "Buys bread every morning."
+    ],
+    "Images": [
+        {
+            "state": "default",
+            "isAnimation": false,
+            "spriteSheetFileName": "default.png",
+            "frames": [
+                {
+                    "x": 0,
+                    "y": 0,
+                    "width": 128,
+                    "height": 256,
+                    "durationInSeconds": 0
+                }
+            ]
+        }
+    ]
+}

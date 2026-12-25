@@ -1,0 +1,10 @@
+{
+    "id": "apple",
+    "name": "Apple",
+    "description": "Keeps the doctor away. Not the vampires.",
+    "ItemType": "goods",
+    "seller": "supplier",
+    "price": 4,
+    "sellPrice": 7,
+    "priceImpact": 1.5
+}

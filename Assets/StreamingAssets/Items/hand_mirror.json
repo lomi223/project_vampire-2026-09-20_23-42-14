@@ -1,0 +1,36 @@
+{
+    "id": "hand_mirror",
+    "name": "Hand Mirror",
+    "description": "Shows people as they are. Strangers do not like to look into it.",
+    "ItemType": "tool",
+    "seller": "organization",
+    "price": 1200,
+    "maxCount": 1,
+    "useText": "Hold up the mirror.",
+    "results": [
+        {
+            "condition": "like<30",
+            "lines": [
+                { "speaker": "self", "text": "Put that away. Nobody looks good at this hour." }
+            ],
+            "effect": "like-5"
+        },
+        {
+            "condition": "vampire",
+            "lines": [
+                { "text": "The mirror shows the lamp, the coats on the wall and the open door. It does not show {shown:name}." },
+                { "speaker": "self", "text": "Is something wrong with it?" }
+            ],
+            "effect": "like-20",
+            "note": "nobody in the glass"
+        },
+        {
+            "lines": [
+                { "text": "{shown:name} leans in and fixes a strand of hair." },
+                { "speaker": "self", "text": "Do you sell these too?" }
+            ],
+            "effect": "like+5",
+            "note": "a normal reflection"
+        }
+    ]
+}

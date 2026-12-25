@@ -1,0 +1,36 @@
+{
+    "folderName": "sample_dealer",
+    "name": "Mr. Moss",
+    "CharacterType": "resident",
+    "householdId": "house_03",
+    "age": 58,
+    "appearance": [
+        "brown hat"
+    ],
+    "hobbies": [
+        "collecting antiques"
+    ],
+    "dialogueId": "sample_dealer",
+    "startLikeability": 50,
+    "shopNotes": [
+        "Pays with very old coins."
+    ],
+    "isSpecial": true,
+    "appearCondition": "day>=2;!flag:black_market_open",
+    "Images": [
+        {
+            "state": "default",
+            "isAnimation": false,
+            "spriteSheetFileName": "default.png",
+            "frames": [
+                {
+                    "x": 0,
+                    "y": 0,
+                    "width": 128,
+                    "height": 256,
+                    "durationInSeconds": 0
+                }
+            ]
+        }
+    ]
+}

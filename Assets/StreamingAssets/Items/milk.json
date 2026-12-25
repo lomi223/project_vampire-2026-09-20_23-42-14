@@ -1,0 +1,9 @@
+{
+    "id": "milk",
+    "name": "Milk",
+    "description": "One bottle.",
+    "ItemType": "goods",
+    "seller": "supplier",
+    "price": 8,
+    "sellPrice": 12
+}

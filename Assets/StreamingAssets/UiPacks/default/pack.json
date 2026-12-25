@@ -1,0 +1,12 @@
+{
+    "name": "Midnight",
+    "pixelArt": false,
+    "titleFonts": ["Palatino Linotype", "Palatino", "Times New Roman"],
+    "textFonts": ["Segoe UI", "Helvetica Neue", "Arial"],
+    "panel":       { "scale": 0.5, "border": 44, "padding": 20, "textColor": "#E9E3F5", "titleColor": "#E8BE72" },
+    "dialogue":    { "scale": 0.5, "border": 48, "padding": 24, "textColor": "#F3EEFA", "titleColor": "#E8BE72" },
+    "file":        { "scale": 0.5, "border": 40, "padding": 14, "textColor": "#3A2A1C", "titleColor": "#96302B" },
+    "bar":         { "scale": 0.5, "border": 28, "padding": 16, "textColor": "#E9E3F5", "titleColor": "#E8BE72" },
+    "button":      { "scale": 0.5, "border": 28, "padding": 12, "textColor": "#F0EAFB", "titleColor": "#E8BE72" },
+    "buttonHover": { "scale": 0.5, "border": 28, "padding": 12, "textColor": "#FFFFFF", "titleColor": "#FFD98F" }
+}

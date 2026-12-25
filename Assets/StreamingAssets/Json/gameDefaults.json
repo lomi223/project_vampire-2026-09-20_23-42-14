@@ -1,0 +1,85 @@
+{
+    "player": {
+        "startMoney": 1000,
+        "speed": { "defaultValue": 5, "coefficient": 0.2 },
+        "charm": { "defaultValue": 0, "coefficient": 5 }
+    },
+    "shop": {
+        "startLevel": 0,
+        "maxLevel": 5,
+        "upgradePrice": { "defaultValue": 300, "coefficient": 300 },
+        "openPhaseSeconds": { "defaultValue": 180, "coefficient": 0 },
+        "customerLimit": { "defaultValue": 5, "coefficient": 2 },
+        "customersPerMinute": { "defaultValue": 10, "coefficient": 2 },
+        "rentPerDay": { "defaultValue": 30, "coefficient": 10 },
+        "shelfCapacity": { "defaultValue": 10, "coefficient": 5 },
+        "orderSellers": ["supplier"]
+    },
+    "customer": {
+        "speed": 2,
+        "buyChance": 0.8,
+        "maxItems": 3,
+        "lookSeconds": 1.5,
+        "patienceSeconds": 30,
+        "emptyShelfRate": 0.5,
+        "tooExpensiveLines": [
+            "{price} for {item}?!",
+            "{item} costs how much?",
+            "Talk about bloodsuckers...",
+            "I'll stay hungry, thanks."
+        ],
+        "soldOutLines": [
+            "No {item} left?",
+            "I came here for {item}..."
+        ]
+    },
+    "pricing": {
+        "highestPrice": 3,
+        "chances": [
+            { "price": 0.5, "chance": 1 },
+            { "price": 1, "chance": 0.9 },
+            { "price": 1.2, "chance": 0.7 },
+            { "price": 1.5, "chance": 0.4 },
+            { "price": 2, "chance": 0.1 },
+            { "price": 3, "chance": 0 }
+        ]
+    },
+    "staff": {
+        "speed": 2,
+        "restockSeconds": 2,
+        "scanSeconds": 1.5,
+        "needChance": 0.6,
+        "needLikeability": 5,
+        "likeabilitySpeedBonus": 0.5
+    },
+    "inspector": {
+        "character": "sample_inspector",
+        "firstDay": 3,
+        "chancePerDay": 0.3,
+        "warningSeconds": 15,
+        "speed": 2,
+        "lookSeconds": 2,
+        "sightCells": 3,
+        "finePerVisit": 500,
+        "timesUntilCaught": 2
+    },
+    "loan": {
+        "maxTotal": 100000,
+        "dailyInterestRate": 0.03,
+        "daysToPay": 7
+    },
+    "night": {
+        "startFileFields": ["age", "appearance", "householdSize"],
+        "filesPerNight": { "defaultValue": 3, "coefficient": 1 },
+        "salaryPerNight": 500,
+        "bonusPerVampire": 300,
+        "finePerHuman": 1000,
+        "humansUntilFired": 3,
+        "strongVampiresToEnd": 5,
+        "canRetryAfterDeath": false
+    },
+    "save": {
+        "slots": 3,
+        "endingDeletesAutosave": true
+    }
+}

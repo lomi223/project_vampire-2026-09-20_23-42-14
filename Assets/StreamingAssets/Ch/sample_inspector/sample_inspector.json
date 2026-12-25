@@ -1,0 +1,22 @@
+{
+    "folderName": "sample_inspector",
+    "name": "Inspector Hale",
+    "CharacterType": "npc",
+    "dialogueId": "sample_inspector",
+    "Images": [
+        {
+            "state": "default",
+            "isAnimation": false,
+            "spriteSheetFileName": "default.png",
+            "frames": [
+                {
+                    "x": 0,
+                    "y": 0,
+                    "width": 128,
+                    "height": 256,
+                    "durationInSeconds": 0
+                }
+            ]
+        }
+    ]
+}

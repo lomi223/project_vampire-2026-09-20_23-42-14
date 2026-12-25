@@ -1,0 +1,28 @@
+{
+    "id": "blood_bag",
+    "name": "Blood Bag",
+    "description": "Staff may ask for one. At a door, only offer it if you are sure.",
+    "ItemType": "tool",
+    "seller": "supplier",
+    "price": 20,
+    "useText": "Offer the blood bag.",
+    "usedUp": true,
+    "results": [
+        {
+            "condition": "vampire",
+            "lines": [
+                { "text": "The bag is gone before you finish the sentence." },
+                { "speaker": "self", "text": "You did not see that. But do come back." }
+            ],
+            "effect": "like+25",
+            "note": "took it"
+        },
+        {
+            "lines": [
+                { "speaker": "self", "text": "Is that blood? Get away from my door!" }
+            ],
+            "effect": "like-40",
+            "note": "was horrified"
+        }
+    ]
+}

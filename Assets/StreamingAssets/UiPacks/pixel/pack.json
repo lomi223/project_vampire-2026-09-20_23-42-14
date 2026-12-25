@@ -1,0 +1,12 @@
+{
+    "name": "Pixel shop",
+    "pixelArt": true,
+    "titleFonts": ["Consolas", "Menlo", "Courier New"],
+    "textFonts": ["Consolas", "Menlo", "Courier New"],
+    "panel":       { "scale": 3, "border": 5, "padding": 22, "textColor": "#FFF6E0", "titleColor": "#FFE08A" },
+    "dialogue":    { "scale": 3, "border": 5, "padding": 24, "textColor": "#3B2415", "titleColor": "#A83E2E" },
+    "file":        { "scale": 3, "border": 3, "padding": 14, "textColor": "#3B2415", "titleColor": "#A83E2E" },
+    "bar":         { "scale": 3, "border": 3, "padding": 16, "textColor": "#FFF6E0", "titleColor": "#FFE08A" },
+    "button":      { "scale": 3, "border": 3, "padding": 12, "textColor": "#3B2415", "titleColor": "#A83E2E" },
+    "buttonHover": { "scale": 3, "border": 3, "padding": 12, "textColor": "#22380F", "titleColor": "#22380F" }
+}

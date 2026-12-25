@@ -1,0 +1,12 @@
+{
+    "id": "charm_serum",
+    "name": "Charm Serum",
+    "description": "People like you more when they first meet you.",
+    "ItemType": "serum",
+    "seller": "organization",
+    "price": 300,
+    "priceIncrease": 200,
+    "maxCount": 5,
+    "stat": "charm",
+    "levels": 1
+}

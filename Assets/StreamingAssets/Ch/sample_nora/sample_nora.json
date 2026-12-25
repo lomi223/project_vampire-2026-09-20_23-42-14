@@ -1,0 +1,61 @@
+{
+    "folderName": "sample_nora",
+    "name": "Nora Vale",
+    "CharacterType": "resident",
+    "isVampire": true,
+    "shopEffects": [
+        {
+            "type": "more_customers",
+            "value": 1.2,
+            "durationInSeconds": 60
+        },
+        {
+            "type": "restock",
+            "value": 1.5
+        }
+    ],
+    "needs": [
+        "milk",
+        "blood_bag"
+    ],
+    "householdId": "house_04",
+    "age": 23,
+    "appearance": [
+        "blonde braid",
+        "green jacket"
+    ],
+    "hobbies": [
+        "baking"
+    ],
+    "dialogueId": "sample_neighbor",
+    "startLikeability": 35,
+    "shopNotes": [
+        "Asks for the lights to be turned down."
+    ],
+    "clues": [
+        {
+            "field": "age",
+            "shownValue": "88"
+        },
+        {
+            "field": "appearance",
+            "shownValue": "a black cape"
+        }
+    ],
+    "Images": [
+        {
+            "state": "default",
+            "isAnimation": false,
+            "spriteSheetFileName": "default.png",
+            "frames": [
+                {
+                    "x": 0,
+                    "y": 0,
+                    "width": 128,
+                    "height": 256,
+                    "durationInSeconds": 0
+                }
+            ]
+        }
+    ]
+}

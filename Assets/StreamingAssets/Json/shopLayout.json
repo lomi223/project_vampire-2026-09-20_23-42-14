@@ -1,0 +1,91 @@
+{
+    "levels": [
+        {
+            "width": 8,
+            "height": 8,
+            "furniture": [
+                { "type": "shelf", "id": "shelf_1", "x": 2, "y": 7 },
+                { "type": "shelf", "id": "shelf_2", "x": 4, "y": 7 },
+                { "type": "shelf", "id": "shelf_3", "x": 6, "y": 7 },
+                { "type": "counter", "x": 7, "y": 3 },
+                { "type": "computer", "x": 7, "y": 1, "picture": "computer.png" },
+                { "type": "entrance", "x": 0, "y": 0 }
+            ]
+        },
+        {
+            "width": 9,
+            "height": 9,
+            "furniture": [
+                { "type": "shelf", "id": "shelf_1", "x": 1, "y": 8 },
+                { "type": "shelf", "id": "shelf_2", "x": 3, "y": 8 },
+                { "type": "shelf", "id": "shelf_3", "x": 5, "y": 8 },
+                { "type": "shelf", "id": "shelf_4", "x": 7, "y": 8 },
+                { "type": "counter", "x": 8, "y": 3 },
+                { "type": "computer", "x": 8, "y": 1, "picture": "computer.png" },
+                { "type": "entrance", "x": 0, "y": 0 }
+            ]
+        },
+        {
+            "width": 10,
+            "height": 10,
+            "furniture": [
+                { "type": "shelf", "id": "shelf_1", "x": 1, "y": 9 },
+                { "type": "shelf", "id": "shelf_2", "x": 3, "y": 9 },
+                { "type": "shelf", "id": "shelf_3", "x": 5, "y": 9 },
+                { "type": "shelf", "id": "shelf_4", "x": 7, "y": 9 },
+                { "type": "shelf", "id": "shelf_5", "x": 9, "y": 7 },
+                { "type": "counter", "x": 9, "y": 3 },
+                { "type": "computer", "x": 9, "y": 1, "picture": "computer.png" },
+                { "type": "entrance", "x": 0, "y": 0 }
+            ]
+        },
+        {
+            "width": 11,
+            "height": 11,
+            "furniture": [
+                { "type": "shelf", "id": "shelf_1", "x": 1, "y": 10 },
+                { "type": "shelf", "id": "shelf_2", "x": 3, "y": 10 },
+                { "type": "shelf", "id": "shelf_3", "x": 5, "y": 10 },
+                { "type": "shelf", "id": "shelf_4", "x": 7, "y": 10 },
+                { "type": "shelf", "id": "shelf_5", "x": 9, "y": 10 },
+                { "type": "shelf", "id": "shelf_6", "x": 10, "y": 7 },
+                { "type": "counter", "x": 10, "y": 3 },
+                { "type": "computer", "x": 10, "y": 1, "picture": "computer.png" },
+                { "type": "entrance", "x": 0, "y": 0 }
+            ]
+        },
+        {
+            "width": 12,
+            "height": 12,
+            "furniture": [
+                { "type": "shelf", "id": "shelf_1", "x": 1, "y": 11 },
+                { "type": "shelf", "id": "shelf_2", "x": 3, "y": 11 },
+                { "type": "shelf", "id": "shelf_3", "x": 5, "y": 11 },
+                { "type": "shelf", "id": "shelf_4", "x": 7, "y": 11 },
+                { "type": "shelf", "id": "shelf_5", "x": 9, "y": 11 },
+                { "type": "shelf", "id": "shelf_6", "x": 11, "y": 8 },
+                { "type": "shelf", "id": "shelf_7", "x": 11, "y": 6 },
+                { "type": "counter", "x": 11, "y": 3 },
+                { "type": "computer", "x": 11, "y": 1, "picture": "computer.png" },
+                { "type": "entrance", "x": 0, "y": 0 }
+            ]
+        },
+        {
+            "width": 13,
+            "height": 13,
+            "furniture": [
+                { "type": "shelf", "id": "shelf_1", "x": 1, "y": 12 },
+                { "type": "shelf", "id": "shelf_2", "x": 3, "y": 12 },
+                { "type": "shelf", "id": "shelf_3", "x": 5, "y": 12 },
+                { "type": "shelf", "id": "shelf_4", "x": 7, "y": 12 },
+                { "type": "shelf", "id": "shelf_5", "x": 9, "y": 12 },
+                { "type": "shelf", "id": "shelf_6", "x": 11, "y": 12 },
+                { "type": "shelf", "id": "shelf_7", "x": 12, "y": 8 },
+                { "type": "shelf", "id": "shelf_8", "x": 12, "y": 6 },
+                { "type": "counter", "x": 12, "y": 3 },
+                { "type": "computer", "x": 12, "y": 1, "picture": "computer.png" },
+                { "type": "entrance", "x": 0, "y": 0 }
+            ]
+        }
+    ]
+}

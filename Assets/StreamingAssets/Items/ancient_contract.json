@@ -1,0 +1,8 @@
+{
+    "id": "ancient_contract",
+    "name": "Ancient Contract",
+    "description": "Signs a vampire as staff.",
+    "ItemType": "tool",
+    "seller": "black_market",
+    "price": 2000
+}

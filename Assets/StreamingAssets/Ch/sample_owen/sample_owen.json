@@ -1,0 +1,45 @@
+{
+    "folderName": "sample_owen",
+    "name": "Owen Pike",
+    "CharacterType": "resident",
+    "householdId": "house_04",
+    "age": 41,
+    "appearance": [
+        "grey beard",
+        "work boots"
+    ],
+    "hobbies": [
+        "fishing"
+    ],
+    "dialogueId": "sample_neighbor",
+    "startLikeability": 45,
+    "shopNotes": [
+        "Talks about the weather for a long time."
+    ],
+    "toolReactions": [
+        {
+            "tool": "garlic_sample",
+            "lines": [
+                { "speaker": "self", "text": "Keep that away from me! One bite and my whole face swells up." }
+            ],
+            "effect": "like-15",
+            "note": "would not touch it"
+        }
+    ],
+    "Images": [
+        {
+            "state": "default",
+            "isAnimation": false,
+            "spriteSheetFileName": "default.png",
+            "frames": [
+                {
+                    "x": 0,
+                    "y": 0,
+                    "width": 128,
+                    "height": 256,
+                    "durationInSeconds": 0
+                }
+            ]
+        }
+    ]
+}

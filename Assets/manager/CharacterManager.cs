@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.UIElements;
 using static TMPro.SpriteAssetUtilities.TexturePacker_JsonArray;
@@ -7,13 +8,63 @@ using static TMPro.SpriteAssetUtilities.TexturePacker_JsonArray;
 
 public class CharacterManager : MonoBehaviour
 {
-    public List<CharacterInfo> characters = new List<CharacterInfo>();
+    // SerializeReference keeps the subclass fields (e.g. CustomerInfo.itemIds) visible in the Inspector
+    [SerializeReference] public List<CharacterInfo> characters = new List<CharacterInfo>();
+    public List<HouseholdInfo> households = new List<HouseholdInfo>();
     private HashSet<string> loadedFolderPath = new HashSet<string> ();
 
     void Start()
     {
+        LoadHouseholds();   // first, because residents are checked against it
         LoadCharacters();
+        foreach (ResidentInfo r in GetCharacters<ResidentInfo>()) r.householdSize = GetHouseholdMembers(r.householdId).Count;
     }
+
+    // null if there is no such character
+    public CharacterInfo GetCharacter(string folderName)
+    {
+        return characters.Find(c => c.folderName == folderName);
+    }
+
+    // e.g. GetCharacters<CustomerInfo>() for the store phase, GetCharacters<ResidentInfo>() for the night phase
+    public List<T> GetCharacters<T>() where T : CharacterInfo
+    {
+        return characters.OfType<T>().ToList();
+    }
+
+    public List<ResidentInfo> GetHouseholdMembers(string householdId)
+    {
+        return GetCharacters<ResidentInfo>().FindAll(r => r.householdId == householdId);
+    }
+
+    void LoadHouseholds()
+    {
+        string path = Path.Combine(Application.streamingAssetsPath, "Json", "households.json");
+        if (!File.Exists(path))
+        {
+            Debug.LogError("Could not find households file at: " + path);
+            return;
+        }
+        try
+        {
+            HouseholdList list = JsonUtility.FromJson<HouseholdList>(File.ReadAllText(path));
+            if (list == null) throw new System.Exception("file is empty");
+            foreach (HouseholdInfo h in list.households)
+            {
+                if (string.IsNullOrEmpty(h.id))
+                    Debug.LogError($"[Error] missing data (id) in: {path}");
+                else if (households.Exists(other => other.id == h.id))
+                    Debug.LogError($"[Error] Duplicate household id '{h.id}' in: {path}");
+                else
+                    households.Add(h);
+            }
+        }
+        catch (System.Exception e)
+        {
+            Debug.LogError($"[Error] Could not load {path}: {e.Message}");
+        }
+    }
+
     void LoadCharacters()
     {
         string CharacterFolderPath = Application.streamingAssetsPath + "/Ch";
@@ -22,11 +73,18 @@ public class CharacterManager : MonoBehaviour
             string[] jsonFiles = Directory.GetFiles(CharacterFolderPath, "*.json", SearchOption.AllDirectories);
             foreach (string jsonFilePath in jsonFiles) 
             {
-                string content = File.ReadAllText(jsonFilePath);
-                CharacterInfo Config = JsonUtility.FromJson<CharacterInfo>(content);
-                if (Validate(Config, jsonFilePath))
+                // one broken file should not stop the others from loading
+                try
                 {
-                    characters.Add(Config);
+                    CharacterInfo Config = Parse(File.ReadAllText(jsonFilePath));
+                    if (Validate(Config, jsonFilePath))
+                    {
+                        characters.Add(Config);
+                    }
+                }
+                catch (System.Exception e)
+                {
+                    Debug.LogError($"[Error] Could not load {jsonFilePath}: {e.Message}");
                 }
             }
         }
@@ -37,23 +95,34 @@ public class CharacterManager : MonoBehaviour
 
     }   
     
+    // JsonUtility can not choose a subclass, so read CharacterType first and then read the file as that class.
+    // A new character class needs a new case here.
+    private CharacterInfo Parse(string json)
+    {
+        string type = JsonUtility.FromJson<CharacterInfo>(json)?.CharacterType;
+        switch (type?.Trim().ToLowerInvariant())
+        {
+            case "customer": return JsonUtility.FromJson<CustomerInfo>(json);
+            case "resident": return JsonUtility.FromJson<ResidentInfo>(json);
+            case "npc":      return JsonUtility.FromJson<NpcInfo>(json);
+            default: throw new System.Exception($"unknown CharacterType '{type}', use customer, resident or npc");
+        }
+    }
+
     private bool Validate(CharacterInfo config, string filePath)
     {
         //character setting validation
         bool isValid = true;
-        if (string.IsNullOrEmpty(config.folderName))
+        List<string> errors = new List<string>();
+        config.Validate(errors);
+        if (config is ResidentInfo resident && !string.IsNullOrEmpty(resident.householdId)
+            && !households.Exists(h => h.id == resident.householdId))
         {
-            Debug.LogError($"[Error] missing data (folderPath) in: {filePath}");
-            isValid = false;
+            errors.Add($"householdId '{resident.householdId}' is not in households.json");
         }
-        if (string.IsNullOrEmpty(config.name))
+        foreach (string error in errors)
         {
-            Debug.LogError($"[Error] missing data (name) in: {filePath}");
-            isValid = false;
-        }
-        if (string.IsNullOrEmpty(config.CharacterType))
-        {
-            Debug.LogError($"[Error] missing data (CharacterType) in: {filePath}");
+            Debug.LogError($"[Error] {error} in: {filePath}");
             isValid = false;
         }
         if (!string.IsNullOrEmpty(config.folderName))
@@ -144,4 +213,4 @@ public class CharacterManager : MonoBehaviour
         if (!File.Exists(imgPath)) { isValid = false; }
         return isValid;
     }
-}
+}

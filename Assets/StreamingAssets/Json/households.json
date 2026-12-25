@@ -1,0 +1,20 @@
+{
+    "households": [
+        {
+            "id": "house_01",
+            "address": "1 Sample Street"
+        },
+        {
+            "id": "house_02",
+            "address": "7 Mill Lane"
+        },
+        {
+            "id": "house_03",
+            "address": "3 Dock Alley"
+        },
+        {
+            "id": "house_04",
+            "address": "12 River Road"
+        }
+    ]
+}

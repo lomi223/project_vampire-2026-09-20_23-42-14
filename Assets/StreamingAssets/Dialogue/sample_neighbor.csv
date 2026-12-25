@@ -1,0 +1,34 @@
+﻿block,type,speaker,state,text,condition,effect,next
+"# Shared by many residents, humans and vampires. 'self' is whoever opens the door.",,,,,,,
+start,jump,,,,like<=0,,closed
+,jump,,,,visits>=2,,again
+,line,,,The door opens. You see {shown:appearance}.,,clue:appearance,
+,line,self,default,Yes? It's a bit late for visitors.,,,
+,choice,,,Good evening! I have fresh bread from the corner shop.,,like+10,ask
+,choice,,,I have some questions for you.,,like-5,ask
+again,line,self,default,"Oh, the salesman again.",!tool:hand_mirror,,
+,line,self,default,You again. Did you bring that mirror?,tool:hand_mirror,,
+,choice,,,I brought you something from the shop.,,like+10,ask
+,choice,,,Just checking on you.,,like-5,ask
+ask,jump,,,,like<10,,slam
+,line,self,default,What do you want to know?,,,
+,choice,,,What do you do for fun?,once,,fun
+,choice,,,How old are you?,once,,years
+,choice,,,How many people live here?,once,,home
+,choice,,,What is your name again?,once,,name
+,choice,,,I have a contract here. Would you work with me?,once;like>=70;item:ancient_contract,,contract
+,choice,,,"Thank you, good night.",,,outside
+fun,line,self,default,I like {shown:hobbies}.,,clue:hobbies;like+10,ask
+years,line,self,default,"I'm {shown:age}. Why, do I look older?",,clue:age;like-10,ask
+home,line,self,default,"{shown:householdSize}, if you count me.",,clue:householdSize;like-15,ask
+name,line,self,default,{shown:name}. It's on the door.,,clue:name;like-5,ask
+contract,jump,,,,vampire,,sign
+,line,self,default,What is this old paper? Is this a joke?,,like-20,ask
+sign,line,self,default,So you know. And you still came to my door.,,,
+,line,,,The ink dries faster than it should.,,take:ancient_contract;sign,end
+slam,line,self,default,That is enough. Leave me alone.,,,
+,line,,,The door slams shut.,,,outside
+outside,line,,,You stand alone on the street.,,,
+,choice,,,(Move on.),,,end
+,choice,,,(Call the organization.),,report,end
+closed,line,,,"The light goes out when you knock. Nobody opens.",,like+10,end

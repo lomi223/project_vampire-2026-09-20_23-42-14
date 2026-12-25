@@ -1,0 +1,19 @@
+{
+    "id": "survey_form",
+    "name": "Customer Survey",
+    "description": "People tell a form things they would not tell a salesman.",
+    "ItemType": "tool",
+    "seller": "organization",
+    "price": 150,
+    "useText": "Ask them to fill in a survey.",
+    "usedUp": true,
+    "results": [
+        {
+            "lines": [
+                { "speaker": "self", "text": "How long is this thing?" },
+                { "text": "The form says: {shown:age} years old, {shown:householdSize} at home, likes {shown:hobbies}." }
+            ],
+            "effect": "clue:age;clue:householdSize;clue:hobbies;like-10"
+        }
+    ]
+}

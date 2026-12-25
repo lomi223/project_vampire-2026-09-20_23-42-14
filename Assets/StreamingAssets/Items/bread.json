@@ -1,0 +1,9 @@
+{
+    "id": "bread",
+    "name": "Bread",
+    "description": "Fresh this morning.",
+    "ItemType": "goods",
+    "seller": "supplier",
+    "price": 10,
+    "sellPrice": 15
+}

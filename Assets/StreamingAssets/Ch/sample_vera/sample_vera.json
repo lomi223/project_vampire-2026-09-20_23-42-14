@@ -1,0 +1,138 @@
+{
+    "folderName": "sample_vera",
+    "name": "Vera Lin",
+    "CharacterType": "resident",
+    "isVampire": true,
+    "shopEffects": [
+        {
+            "type": "stop_time",
+            "value": 1,
+            "durationInSeconds": 30
+        },
+        {
+            "type": "cashier",
+            "value": 1.5
+        }
+    ],
+    "needs": [
+        "blood_bag"
+    ],
+    "householdId": "house_02",
+    "age": 29,
+    "appearance": [
+        "long grey coat",
+        "silver hair"
+    ],
+    "hobbies": [
+        "painting",
+        "jogging"
+    ],
+    "dialogueId": "sample_vera",
+    "startLikeability": 30,
+    "shopNotes": [
+        "Only comes in after sunset.",
+        "Walks around the garlic shelf."
+    ],
+    "isSpecial": true,
+    "isStrongVampire": true,
+    "appearCondition": "flag:black_market_open",
+    "clues": [
+        {
+            "field": "age",
+            "shownValue": "52"
+        },
+        {
+            "field": "householdSize",
+            "shownValue": "2"
+        },
+        {
+            "field": "hobbies",
+            "shownValue": "stargazing"
+        }
+    ],
+    "toolReactions": [
+        {
+            "tool": "hand_mirror",
+            "lines": [
+                { "text": "The mirror shows a grey coat with nobody in it." },
+                { "speaker": "self", "state": "smile", "text": "So many years, and I still check if my collar is straight." }
+            ],
+            "effect": "like+10",
+            "note": "nobody in the glass"
+        },
+        {
+            "tool": "garlic_sample",
+            "lines": [
+                { "speaker": "self", "state": "annoyed", "text": "So you do watch me in the shop." }
+            ],
+            "effect": "flag:vera_garlic;like-15",
+            "note": "would not touch it"
+        },
+        {
+            "tool": "blood_bag",
+            "lines": [
+                { "speaker": "self", "state": "smile", "text": "A gift? People usually bring me questions." }
+            ],
+            "effect": "like+20",
+            "note": "took it"
+        }
+    ],
+    "Images": [
+        {
+            "state": "default",
+            "isAnimation": false,
+            "spriteSheetFileName": "vera.png",
+            "frames": [
+                {
+                    "x": 0,
+                    "y": 0,
+                    "width": 128,
+                    "height": 256,
+                    "durationInSeconds": 0
+                }
+            ]
+        },
+        {
+            "state": "smile",
+            "isAnimation": false,
+            "spriteSheetFileName": "vera.png",
+            "frames": [
+                {
+                    "x": 128,
+                    "y": 0,
+                    "width": 128,
+                    "height": 256,
+                    "durationInSeconds": 0
+                }
+            ]
+        },
+        {
+            "state": "annoyed",
+            "isAnimation": false,
+            "spriteSheetFileName": "vera.png",
+            "frames": [
+                {
+                    "x": 256,
+                    "y": 0,
+                    "width": 128,
+                    "height": 256,
+                    "durationInSeconds": 0
+                }
+            ]
+        },
+        {
+            "state": "hostile",
+            "isAnimation": false,
+            "spriteSheetFileName": "vera.png",
+            "frames": [
+                {
+                    "x": 384,
+                    "y": 0,
+                    "width": 128,
+                    "height": 256,
+                    "durationInSeconds": 0
+                }
+            ]
+        }
+    ]
+}

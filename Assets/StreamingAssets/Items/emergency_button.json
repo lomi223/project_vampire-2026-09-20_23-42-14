@@ -1,0 +1,9 @@
+{
+    "id": "emergency_button",
+    "name": "Emergency Button",
+    "description": "Calls the organization for backup.",
+    "ItemType": "tool",
+    "seller": "organization",
+    "price": 800,
+    "maxCount": 1
+}

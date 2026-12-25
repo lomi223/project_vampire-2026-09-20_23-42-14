@@ -1,0 +1,12 @@
+{
+    "id": "file_shop_notes",
+    "name": "Shop Surveillance",
+    "description": "Files show how the resident behaves as a customer.",
+    "ItemType": "upgrade",
+    "seller": "organization",
+    "price": 900,
+    "maxCount": 1,
+    "unlockFileFields": [
+        "shopNotes"
+    ]
+}

@@ -1,0 +1,29 @@
+{
+    "folderName": "sample_customer",
+    "name": "Sample Customer",
+    "CharacterType": "customer",
+    "SpawnWeight": 10,
+    "isSpecial": false,
+    "itemIds": [
+        "bread",
+        "milk",
+        "apple",
+        "coffee"
+    ],
+    "Images": [
+        {
+            "state": "default",
+            "isAnimation": false,
+            "spriteSheetFileName": "default.png",
+            "frames": [
+                {
+                    "x": 0,
+                    "y": 0,
+                    "width": 128,
+                    "height": 256,
+                    "durationInSeconds": 0
+                }
+            ]
+        }
+    ]
+}

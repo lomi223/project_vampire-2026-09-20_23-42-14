@@ -1,0 +1,12 @@
+{
+    "id": "speed_serum",
+    "name": "Speed Serum",
+    "description": "You move faster.",
+    "ItemType": "serum",
+    "seller": "organization",
+    "price": 300,
+    "priceIncrease": 200,
+    "maxCount": 5,
+    "stat": "speed",
+    "levels": 1
+}
