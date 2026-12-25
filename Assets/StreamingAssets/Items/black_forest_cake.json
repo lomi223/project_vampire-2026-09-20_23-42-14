@@ -1,0 +1,12 @@
+{
+    "id": "black_forest_cake",
+    "name": "Black Forest Cake",
+    "description": "From a forest where nobody comes back hungry. Needs a cake display.",
+    "ItemType": "goods",
+    "seller": "supplier",
+    "price": 30,
+    "sellPrice": 42,
+    "priceImpact": 1.2,
+    "storedIn": "cake_display",
+    "onlyIfOnShelf": true
+}

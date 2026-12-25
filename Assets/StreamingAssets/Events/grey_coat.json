@@ -1,0 +1,21 @@
+{
+    "id": "grey_coat",
+    "name": "The Man in the Grey Coat",
+    "scene": "Shop",
+    "picture": "grey_coat.png",
+    "text": "He is waiting at the door before you open, with a wooden crate. \"Keep it for a few days. Do not open it. 200 now, and no questions.\"",
+    "weight": 8,
+    "firstDay": 3,
+    "once": true,
+    "choices": [
+        {
+            "text": "Take the money and the crate",
+            "effect": "money+200; flag:kept_crate",
+            "result": "The crate goes behind the counter. It is heavier than it looks, and a little cold."
+        },
+        {
+            "text": "\"Not in my shop.\"",
+            "result": "He nods as if he had expected it. When you look again, the street is empty."
+        }
+    ]
+}

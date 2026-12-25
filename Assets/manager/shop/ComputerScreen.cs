@@ -57,13 +57,33 @@ public class ComputerScreen : ShopScreen
         amounts[item.id] = Mathf.Clamp(amount + change, 1, MostAtOnce);
     }
 
+    // One of each, and only if the shop has a place for it
+    private void AddFurnitureButton(FurnitureInfo furniture, float y)
+    {
+        int level = ShopLayout.FirstLevelFor(furniture.id);
+        string problem = Game.Owns(furniture.id) ? "Yours"
+            : level < 0 ? "No place for it"
+            : !ShopLayout.HasPlace(furniture.id, Game.shopLevel) ? $"From level {level}"
+            : shop.Day.Phase != ShopPhase.Prepare ? "Before opening"
+            : null;
+        AddButton(new Rect(Right - 150, y + 12, 150, 34), problem ?? $"Buy for {Game.player.NextPrice(furniture)}",
+            () => shop.BuyFurniture(furniture), problem == null && Game.player.CanBuy(furniture));
+    }
+
     private void AddItem(ItemInfo item, float y)
     {
         PlayerState player = Game.player;
         int amount = AmountOf(item);
         AddPicture(new Rect(Left, y + 4, 50, 50), item.Picture);
-        AddLabel(new Rect(Left + 60, y, 240, 24), $"{item.name}   {player.NextPrice(item)} each", 17, TextAnchor.MiddleLeft, true);
-        AddLabel(new Rect(Left + 60, y + 23, 240, 37), $"You have {player.HeldCount(item.id)}. {item.description}", 12);
+        float width = item is FurnitureInfo ? 420 : 240;
+        AddLabel(new Rect(Left + 60, y, width, 24), $"{item.name}   {(item is FurnitureInfo ? "" : player.NextPrice(item) + " each")}", 17, TextAnchor.MiddleLeft, true);
+        AddLabel(new Rect(Left + 60, y + 23, width, 37), item is FurnitureInfo ? item.description : $"You have {player.HeldCount(item.id)}. {item.description}", 12);
+
+        if (item is FurnitureInfo furniture)
+        {
+            AddFurnitureButton(furniture, y);
+            return;
+        }
 
         float x = Left + 306;
         AddAmountButton(item, "-10", -10, ref x, y, 38);
@@ -75,7 +95,13 @@ public class ComputerScreen : ShopScreen
         AddButton(new Rect(x, y + 12, 42, 34), "Max", () => amounts[item.id] = Mathf.Max(1, player.MostAffordable(item, MostAtOnce)));
         x += 46;
         string text = player.IsSoldOut(item) ? "Sold out" : $"Buy for {player.PriceOfMany(item, amount)}";
-        AddButton(new Rect(x, y + 12, Right - x, 34), text, () => shop.Day.BuyStock(item, AmountOf(item)), player.CanBuy(item, amount));
+        AddButton(new Rect(x, y + 12, Right - x, 34), text, () => Order(item, y), player.CanBuy(item, amount));
+    }
+
+    private void Order(ItemInfo item, float y)
+    {
+        int amount = AmountOf(item);
+        if (shop.Day.BuyStock(item, amount)) GameAnimations.PlayOnScreen("goods_ordered", new Vector2(Right - 60, y + 29), amount.ToString(), item);
     }
 
     private void AddAmountButton(ItemInfo item, string text, int change, ref float x, float y, float width)

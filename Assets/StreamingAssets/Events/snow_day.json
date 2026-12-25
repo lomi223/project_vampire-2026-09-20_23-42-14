@@ -1,0 +1,23 @@
+{
+    "id": "snow_day",
+    "name": "Snow Day",
+    "scene": "Shop",
+    "picture": "snow_day.png",
+    "text": "It snowed all night. Only a few people come out, and they would pay almost anything for hot coffee.",
+    "weight": 10,
+    "effects": [
+        { "type": "customers", "value": 0.7 },
+        { "type": "crave", "value": 0.5, "item": "coffee" },
+        { "type": "pay_more", "value": 1.6, "item": "coffee" },
+        { "type": "patience", "value": 1.3 }
+    ],
+    "light": "#D8E6FF",
+    "weather": {
+        "colors": ["#FFFFFF", "#DDE9FF"],
+        "count": 160,
+        "speed": 0.09,
+        "sway": 0.04,
+        "size": 6,
+        "length": 1
+    }
+}

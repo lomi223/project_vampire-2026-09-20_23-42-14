@@ -1,0 +1,28 @@
+{
+    "id": "uv_lamp",
+    "name": "UV Lamp",
+    "description": "A small piece of daylight. It works on everybody, and nobody likes it.",
+    "ItemType": "tool",
+    "seller": "organization",
+    "price": 900,
+    "maxCount": 1,
+    "useText": "Switch on the lamp.",
+    "results": [
+        {
+            "condition": "vampire",
+            "lines": [
+                { "text": "The purple light touches a hand. It smells like burnt paper." },
+                { "speaker": "self", "text": "Turn that off. Now." }
+            ],
+            "effect": "like-35",
+            "note": "their skin smoked"
+        },
+        {
+            "lines": [
+                { "speaker": "self", "text": "My eyes! Who sells lamps like that at night?" }
+            ],
+            "effect": "like-15",
+            "note": "only blinked"
+        }
+    ]
+}

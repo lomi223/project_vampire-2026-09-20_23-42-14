@@ -1,0 +1,75 @@
+{
+    "folderName": "sample_corvin",
+    "name": "Mr. Corvin",
+    "CharacterType": "customer",
+    "isVampire": true,
+    "isSpecial": true,
+    "chancePerDay": 0.6,
+    "appearCondition": "day>=2",
+    "dialogueId": "sample_corvin",
+    "itemIds": [
+        "coffee"
+    ],
+    "itemsWanted": 1,
+    "patience": 2,
+    "priceImpact": 0,
+    "tip": 1,
+    "reactions": [
+        {
+            "when": "soldOut",
+            "lines": [
+                "No coffee. How... human."
+            ]
+        },
+        {
+            "when": "paid",
+            "lines": [
+                "Until next time."
+            ]
+        }
+    ],
+    "Images": [
+        {
+            "state": "default",
+            "isAnimation": false,
+            "spriteSheetFileName": "default.png",
+            "frames": [
+                {
+                    "x": 0,
+                    "y": 0,
+                    "width": 128,
+                    "height": 256,
+                    "durationInSeconds": 0
+                }
+            ]
+        },
+        {
+            "state": "smile",
+            "isAnimation": false,
+            "spriteSheetFileName": "default.png",
+            "frames": [
+                {
+                    "x": 128,
+                    "y": 0,
+                    "width": 128,
+                    "height": 256,
+                    "durationInSeconds": 0
+                }
+            ]
+        },
+        {
+            "state": "secret",
+            "isAnimation": false,
+            "spriteSheetFileName": "default.png",
+            "frames": [
+                {
+                    "x": 256,
+                    "y": 0,
+                    "width": 128,
+                    "height": 256,
+                    "durationInSeconds": 0
+                }
+            ]
+        }
+    ]
+}

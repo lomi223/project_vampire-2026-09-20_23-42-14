@@ -1,0 +1,23 @@
+{
+    "id": "floor_lamp",
+    "name": "Floor Lamp",
+    "description": "In the dark, vampire staff is 40% faster, but 15% fewer customers come in.",
+    "ItemType": "furniture",
+    "seller": "supplier",
+    "price": 150,
+    "kind": "boost",
+    "useText": "Turn off the light",
+    "stopText": "Turn on the light",
+    "activePicture": "floor_lamp_on.png",
+    "effects": [
+        {
+            "type": "staff_speed",
+            "value": 1.4
+        },
+        {
+            "type": "more_customers",
+            "value": 0.85
+        }
+    ],
+    "seconds": 0
+}

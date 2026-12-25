@@ -4,6 +4,8 @@ using UnityEngine;
 // Fills the camera with a background picture of the current UiPack, behind everything else.
 public class PackBackground : MonoBehaviour
 {
+    public static Color Tint = Color.white;     // changed by special events, see EventLook
+
     private Func<UiPack, Texture2D> choosePicture;
     private Camera view;
     private SpriteRenderer picture;
@@ -23,6 +25,7 @@ public class PackBackground : MonoBehaviour
         Texture2D texture = choosePicture(UiPack.Current);
         if (picture.sprite == null || picture.sprite.texture != texture) ChangePicture(texture);
         if (picture.sprite == null) return;
+        picture.color = Tint;
 
         // as small as possible without leaving a gap, and always in the middle of the screen
         Vector2 size = picture.sprite.bounds.size;

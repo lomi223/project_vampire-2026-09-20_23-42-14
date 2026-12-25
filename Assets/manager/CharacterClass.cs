@@ -21,6 +21,21 @@ public class ImageInfo
     public string spriteSheetFileName;
     public List<FrameData> frames = new List<FrameData>();
 
+    // Which frame to show this many seconds after the picture appeared. An animation starts again after its last frame.
+    public int FrameAt(float seconds)
+    {
+        if (!isAnimation || frames.Count == 0) return 0;
+        float total = 0;
+        foreach (FrameData f in frames) total += f.durationInSeconds;
+        if (total <= 0) return 0;
+        float left = seconds % total;
+        for (int i = 0; i < frames.Count; i++)
+        {
+            left -= frames[i].durationInSeconds;
+            if (left < 0) return i;
+        }
+        return frames.Count - 1;
+    }
 }
 
 // Something the vampire can do for the shop after joining the player.
@@ -33,10 +48,31 @@ public class ShopEffect
     public const string Restock = "restock";                // refills shelves, value 1.5 = works 50% faster
     public const string Cashier = "cashier";                // scans items, value 1.5 = works 50% faster
     public static readonly List<string> Types = new List<string> { MoreCustomers, StopTime, Restock, Cashier };
+    public static readonly List<string> Jobs = new List<string> { Restock, Cashier };       // done by walking around in the shop
 
     public string type;                 // one of Types
     public float value;
     public float durationInSeconds;
+
+    public bool IsJob => Jobs.Contains(type);
+
+    // For the staff window
+    public string Description
+    {
+        get
+        {
+            switch (type)
+            {
+                case MoreCustomers:
+                    string time = durationInSeconds > 0 ? $" for {durationInSeconds:0.#} s after opening" : "";
+                    return $"x{value:0.##} customers{time}";
+                case StopTime: return $"stops the clock for {durationInSeconds:0.#} s";
+                case Restock:  return "refills shelves";
+                case Cashier:  return "serves customers";
+                default:       return type;
+            }
+        }
+    }
 
     public void Validate(List<string> errors)
     {
@@ -54,14 +90,14 @@ public class CharacterInfo
 {
     public string folderName;
     public string name;
-    public string CharacterType;        // "customer", "resident" or "npc"
+    public string CharacterType;        // "player", "customer", "resident" or "npc"
     public bool isVampire;
     public List<ShopEffect> shopEffects = new List<ShopEffect>();   // empty = can not help in the shop
     public List<string> needs = new List<string>();     // item ids a vampire with a job may ask for, empty = never asks
     public List<ImageInfo> Images = new List<ImageInfo>();
 
     // Walks around in the shop as staff
-    public bool HasShopJob => shopEffects.Exists(e => e.type == ShopEffect.Cashier || e.type == ShopEffect.Restock);
+    public bool HasShopJob => shopEffects.Exists(e => e.IsJob);
 
     // For {field} in dialogue: what is known about this character. null if there is no such field.
     public virtual string GetRecord(string field) => field == "name" ? name : null;
@@ -78,27 +114,63 @@ public class CharacterInfo
     }
 }
 
+// The player in the shop. Only the pictures are used, how fast they walk is in gameDefaults.json.
+[System.Serializable]
+public class PlayerInfo : CharacterInfo
+{
+    public override void Validate(List<string> errors)
+    {
+        base.Validate(errors);
+        if (!Images.Exists(i => i.state == "default")) errors.Add("the player needs an image with the state 'default'");
+    }
+}
+
 // Store phase
 [System.Serializable]
 public class CustomerInfo : CharacterInfo
 {
     public int SpawnWeight = 0;         // normal customers only
-    public bool isSpecial;              // true = triggers dialogue, false = scans items
-    public string dialogueId;           // special customers only
-    public List<string> itemIds = new List<string>();   // items a normal customer may buy
+    public List<string> itemIds = new List<string>();   // items they may want
+
+    // How they behave. Every customer can use these.
+    public int itemsWanted;             // always wants this many items, 0 = "buyChance" and "maxItems" in gameDefaults.json
+    public float speed = 1;             // 1.5 = walks 50% faster
+    public float patience = 1;          // 2 = waits twice as long in line
+    public float priceImpact = 1;       // 0.5 = cares half as much about high prices, 0 = pays anything
+    public float tip;                   // 0.2 = pays 20% more than they have to
+    public bool steals;                 // does not go to the counter, runs away with the goods
+    public List<CustomerReaction> reactions = new List<CustomerReaction>();
+
+    // Special customers come at most once a day, on top of the normal ones
+    public bool isSpecial;
+    public float chancePerDay;          // 0.3 = comes on 30% of the days, 1 = every day
+    public string appearCondition;      // e.g. "day>=3;!flag:thief_reformed", same as in dialogue. Empty = always
+    public string dialogueId;           // the player can talk to them with E, empty = no conversation
+    public bool leavesAfterTalk;        // goes straight to the door after the conversation
 
     public override void Validate(List<string> errors)
     {
         base.Validate(errors);
         if (isSpecial)
         {
-            if (string.IsNullOrEmpty(dialogueId)) errors.Add("special customer is missing dialogueId");
+            if (string.IsNullOrEmpty(dialogueId) && itemIds.Count == 0) errors.Add("special customer needs dialogueId, itemIds or both");
+            if (chancePerDay <= 0 || chancePerDay > 1) errors.Add("chancePerDay must be above 0 and not above 1");
+            List<string> problems = new List<string>();
+            DialogueTerm.CheckOutsideDialogue(appearCondition, "", problems);
+            foreach (string problem in problems) errors.Add("appearCondition: " + problem);
         }
         else
         {
             if (SpawnWeight <= 0) errors.Add("SpawnWeight must be above 0");
             if (itemIds.Count == 0) errors.Add("itemIds is empty");
         }
+        if (itemsWanted < 0) errors.Add("itemsWanted can not be below 0");
+        if (speed <= 0) errors.Add("speed must be above 0");
+        if (patience <= 0) errors.Add("patience must be above 0");
+        if (priceImpact < 0) errors.Add("priceImpact can not be below 0");
+        if (tip < 0) errors.Add("tip can not be below 0");
+        if (steals && itemIds.Count == 0) errors.Add("steals also needs itemIds");
+        foreach (CustomerReaction reaction in reactions) reaction.Validate(errors);
     }
 }
 

@@ -1,0 +1,28 @@
+{
+    "id": "photo_album",
+    "name": "Old Photo Album",
+    "description": "The neighborhood, 1890 to today. Look who smiles at which page.",
+    "ItemType": "tool",
+    "seller": "black_market",
+    "price": 400,
+    "maxCount": 1,
+    "useText": "Show them the album.",
+    "results": [
+        {
+            "condition": "vampire",
+            "lines": [
+                { "text": "{shown:name} stops at a page from 1890 and smiles at somebody." },
+                { "speaker": "self", "text": "She never could stand still for a picture. I mean... so I have read." }
+            ],
+            "effect": "like+10",
+            "note": "knew people from 1890"
+        },
+        {
+            "lines": [
+                { "speaker": "self", "text": "My grandmother had one of these. Look at the hats!" }
+            ],
+            "effect": "like+10",
+            "note": "laughed at the hats"
+        }
+    ]
+}

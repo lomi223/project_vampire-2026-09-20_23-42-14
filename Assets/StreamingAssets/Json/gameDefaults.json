@@ -2,7 +2,8 @@
     "player": {
         "startMoney": 1000,
         "speed": { "defaultValue": 5, "coefficient": 0.2 },
-        "charm": { "defaultValue": 0, "coefficient": 5 }
+        "charm": { "defaultValue": 0, "coefficient": 5 },
+        "bargain": { "defaultValue": 0, "coefficient": 0.1 }
     },
     "shop": {
         "startLevel": 0,
@@ -32,6 +33,11 @@
             "No {item} left?",
             "I came here for {item}..."
         ]
+    },
+    "specialCustomers": {
+        "mostPerDay": 2,
+        "talkSeconds": 15,
+        "thiefSpeed": 0.8
     },
     "pricing": {
         "highestPrice": 3,
@@ -73,10 +79,16 @@
         "filesPerNight": { "defaultValue": 3, "coefficient": 1 },
         "salaryPerNight": 500,
         "bonusPerVampire": 300,
+        "bonusIncrease": 100,
         "finePerHuman": 1000,
         "humansUntilFired": 3,
         "strongVampiresToEnd": 5,
         "canRetryAfterDeath": false
+    },
+    "events": {
+        "shopChance": 0.4,
+        "nightChance": 0.35,
+        "firstDay": 2
     },
     "save": {
         "slots": 3,

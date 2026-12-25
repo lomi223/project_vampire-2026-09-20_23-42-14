@@ -1,0 +1,11 @@
+{
+    "id": "midnight_tea",
+    "name": "Midnight Tea",
+    "description": "Tastes best when everybody else is asleep.",
+    "ItemType": "goods",
+    "seller": "supplier",
+    "price": 10,
+    "sellPrice": 16,
+    "priceImpact": 0.9,
+    "onlyIfOnShelf": true
+}

@@ -1,0 +1,63 @@
+{
+    "folderName": "sample_finn",
+    "name": "Finn",
+    "CharacterType": "customer",
+    "isSpecial": true,
+    "chancePerDay": 0.35,
+    "appearCondition": "day>=2;!flag:finn_gave_up",
+    "itemIds": [
+        "coffee",
+        "milk",
+        "bread",
+        "apple"
+    ],
+    "itemsWanted": 4,
+    "speed": 1.1,
+    "steals": true,
+    "reactions": [
+        {
+            "when": "enter",
+            "lines": [
+                "Just looking..."
+            ]
+        },
+        {
+            "when": "steal",
+            "lines": [
+                "*whistles*"
+            ]
+        },
+        {
+            "when": "caught",
+            "condition": "like>=20",
+            "lines": [
+                "Three times! I give up."
+            ],
+            "effect": "money+30;flag:finn_gave_up"
+        },
+        {
+            "when": "caught",
+            "lines": [
+                "Ow! Fine, take it back!",
+                "Alright, alright!"
+            ],
+            "effect": "money+30;like+10"
+        }
+    ],
+    "Images": [
+        {
+            "state": "default",
+            "isAnimation": false,
+            "spriteSheetFileName": "default.png",
+            "frames": [
+                {
+                    "x": 0,
+                    "y": 0,
+                    "width": 128,
+                    "height": 256,
+                    "durationInSeconds": 0
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,11 @@
+{
+    "id": "supplier_sale",
+    "name": "Warehouse Sale",
+    "scene": "Shop",
+    "picture": "supplier_sale.png",
+    "text": "Night Owl Wholesale bought too much of everything. All orders are cheaper today, and storage never goes bad.",
+    "weight": 8,
+    "effects": [
+        { "type": "buy_price", "value": 0.6 }
+    ]
+}

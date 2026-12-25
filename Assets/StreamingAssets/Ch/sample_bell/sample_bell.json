@@ -1,0 +1,73 @@
+{
+    "folderName": "sample_bell",
+    "name": "Auguste Bell",
+    "CharacterType": "customer",
+    "isSpecial": true,
+    "chancePerDay": 0.25,
+    "appearCondition": "day>=3",
+    "itemIds": [
+        "bread",
+        "apple",
+        "coffee"
+    ],
+    "itemsWanted": 3,
+    "speed": 0.8,
+    "priceImpact": 1.5,
+    "tip": 0.5,
+    "reactions": [
+        {
+            "when": "enter",
+            "lines": [
+                "I review shops. Impress me."
+            ]
+        },
+        {
+            "when": "soldOut",
+            "lines": [
+                "No {item}? One star."
+            ],
+            "customerRate": 0.7,
+            "rateSeconds": 40
+        },
+        {
+            "when": "tooExpensive",
+            "lines": [
+                "{price}? I will write about this."
+            ],
+            "customerRate": 0.8,
+            "rateSeconds": 40
+        },
+        {
+            "when": "tiredOfWaiting",
+            "lines": [
+                "The line is a disgrace!"
+            ],
+            "customerRate": 0.6,
+            "rateSeconds": 40
+        },
+        {
+            "when": "paid",
+            "lines": [
+                "Magnificent! Five stars!"
+            ],
+            "customerRate": 1.8,
+            "rateSeconds": 60
+        }
+    ],
+    "Images": [
+        {
+            "state": "default",
+            "isAnimation": false,
+            "spriteSheetFileName": "default.png",
+            "frames": [
+                {
+                    "x": 0,
+                    "y": 0,
+                    "width": 128,
+                    "height": 256,
+                    "durationInSeconds": 0
+                }
+            ]
+        }
+    ]
+}

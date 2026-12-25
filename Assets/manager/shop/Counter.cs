@@ -37,12 +37,17 @@ public class Counter : ShopObject
     {
         ShopCustomer customer = ReadyCustomer;
         if (customer == null) return;
-        shop.Day.SellOne(customer.ScanOne());
+        ItemInfo item = customer.NextItem;
+        int price = customer.ScanOne();
+        shop.Day.SellOne(price);
+        GameAnimations.Play("item_sold", this, null, price.ToString(), item);
         // the next customer moves up as soon as this one has paid
         if (customer.ItemsLeft == 0)
         {
             Leave(customer);
             shop.Day.Report.customersPaid++;
+            customer.HasPaid();
+            GameAnimations.Play("customer_paid", customer);
         }
     }
 }

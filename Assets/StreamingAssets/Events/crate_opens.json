@@ -1,0 +1,28 @@
+{
+    "id": "crate_opens",
+    "name": "Something in the Crate",
+    "scene": "Shop",
+    "picture": "crate_opens.png",
+    "text": "The man in the grey coat never came back. This morning the crate is making a sound, like someone knocking politely from the inside.",
+    "mustHappen": true,
+    "once": true,
+    "firstDay": 5,
+    "condition": "flag:kept_crate",
+    "choices": [
+        {
+            "text": "Open it",
+            "effect": "!flag:kept_crate; flag:opened_crate; give:blood_bag; give:blood_bag; give:blood_bag",
+            "result": "Ice, three blood bags and an old clock that strikes every few minutes. You keep the blood bags. The clock stops as soon as you touch it."
+        },
+        {
+            "text": "Call the organization",
+            "effect": "!flag:kept_crate; flag:reported_crate; money+150",
+            "result": "Two people carry it away without a word. One of them leaves an envelope with 150 on the counter."
+        },
+        {
+            "text": "Put it back on the street",
+            "effect": "!flag:kept_crate",
+            "result": "After lunch it is gone. You decide not to think about who took it."
+        }
+    ]
+}

@@ -25,9 +25,14 @@ public class ShopReport
     public int customersLostWaiting;    // waited too long in line
     public int inspectorFine;
     public int needsMet;
+    public int eventMoney;              // won or paid through the special event
+    public int extraIncome;             // tips, and money from reactions and conversations. Can be below 0
+    public int thievesCaught;
+    public int itemsStolen;
+    public int furnitureCost;           // furniture bought today, and using it
 
-    public int Cost => stockCost + upgradeCost + rent + inspectorFine;
-    public int Net => income - Cost;
+    public int Cost => stockCost + upgradeCost + furnitureCost + rent + inspectorFine;
+    public int Net => income + extraIncome + eventMoney - Cost;
 }
 
 // What one customer plans to do
@@ -49,17 +54,31 @@ public class ShopDay
     public Inspection Inspection { get; private set; }              // null before opening
     public List<StaffNeed> Needs { get; private set; } = new List<StaffNeed>();
 
+    public FurnitureDay Furniture { get; }                          // boosts, machines and the tip jar
+
     // For the UI, music, light and later the staff
     public event Action<ShopPhase> PhaseChanged;
+
+    private const float ShortestDay = 30;       // an event can not make it shorter
 
     private readonly GameState state;
     private List<CustomerInfo> customers = new List<CustomerInfo>();
     private List<ShopEffect> effects = new List<ShopEffect>();     // from the staff
+    private List<SpecialVisit> specialVisits = new List<SpecialVisit>();     // still to come today
+    private readonly List<RateChange> rateChanges = new List<RateChange>();
     private float openSeconds;          // time since opening
     private int visitorNumber;
     private Random visitorRandom;
     private float arrival;              // grows with time, a customer comes when it reaches arrivalNeeded
     private float arrivalNeeded;
+
+    // A customer who attracts others or scares them away
+    private class RateChange
+    {
+        public ShopVisit visit;
+        public float factor;
+        public float until;             // compared with openSeconds, 0 = until the customer has left
+    }
 
     private static ShopDefaults Shop => GameDefaults.Current.shop;
     private static CustomerDefaults Customer => GameDefaults.Current.customer;
@@ -67,6 +86,7 @@ public class ShopDay
     public ShopDay(GameState state)
     {
         this.state = state;
+        Furniture = new FurnitureDay(state);
         TimeLeft = Shop.openPhaseSeconds.AtLevel(state.shopLevel);
     }
 
@@ -75,15 +95,16 @@ public class ShopDay
     public void Open(List<CustomerInfo> allCustomers, List<CharacterInfo> staff)
     {
         if (Phase != ShopPhase.Prepare) return;
-        // special customers need dialogue, they are added later
         customers = allCustomers.Where(c => !c.isSpecial)
             .OrderBy(c => c.folderName, StringComparer.Ordinal).ToList();
         effects = staff.SelectMany(s => s.shopEffects).ToList();
+        TimeLeft = System.Math.Max(ShortestDay, Shop.openPhaseSeconds.AtLevel(state.shopLevel) + GameEvents.Sum("open_time"));
         // the clock standing still is the same as more time on it
         TimeLeft += effects.Where(e => e.type == ShopEffect.StopTime).Sum(e => e.durationInSeconds);
         PrepareNextVisitor();
         Inspection = new Inspection(state, TimeLeft);
         Needs = StaffNeed.ForToday(state, staff, TimeLeft);
+        specialVisits = SpecialVisit.ForToday(state, allCustomers, TimeLeft);
         SetPhase(ShopPhase.Open);
     }
 
@@ -92,6 +113,7 @@ public class ShopDay
     {
         if (Phase != ShopPhase.Open) return;
         TimeLeft = 0;
+        GameEvents.SetTime(1);
         Inspection.CancelIfNotAnnounced();
         SetPhase(ShopPhase.Closing);
         FinishIfEmpty();
@@ -99,18 +121,22 @@ public class ShopDay
 
     public void Tick(float deltaTime)
     {
+        if (Phase != ShopPhase.Result) Furniture.Tick(deltaTime);
         if (Phase == ShopPhase.Open || Phase == ShopPhase.Closing) Inspection.Tick(deltaTime);
         if (Phase != ShopPhase.Open) return;
         arrival += deltaTime * CustomersPerMinute() / 60f;
         TimeLeft -= deltaTime;
         openSeconds += deltaTime;
+        GameEvents.SetTime(openSeconds / (openSeconds + Math.Max(0, TimeLeft)));
         if (TimeLeft <= 0) StopEntry();
     }
 
     private void FinishIfEmpty()
     {
         if (Phase != ShopPhase.Closing || CustomersInside > 0 || Inspection.IsActive) return;
-        Report.rent = Shop.rentPerDay.CountAtLevel(state.shopLevel);
+        TakeTips();
+        Report.rent = (int)Math.Round(Shop.rentPerDay.CountAtLevel(state.shopLevel) * GameEvents.Factor("rent"));
+        Report.eventMoney = GameEvents.MoneyChange;
         Report.loansDue = state.LoansDueToday;
         PayBills();
         SetPhase(ShopPhase.Result);
@@ -134,6 +160,7 @@ public class ShopDay
     private void SetPhase(ShopPhase phase)
     {
         Phase = phase;
+        if (phase == ShopPhase.Result) Furniture.EndDay();
         PhaseChanged?.Invoke(phase);
     }
 
@@ -151,7 +178,9 @@ public class ShopDay
         {
             if (e.durationInSeconds == 0 || openSeconds < e.durationInSeconds) factor *= e.value;
         }
-        return Shop.customersPerMinute.AtLevel(state.shopLevel) * factor;
+        foreach (RateChange r in rateChanges.Where(r => r.until == 0 || openSeconds < r.until)) factor *= r.factor;
+        float shopRate = Shop.customersPerMinute.AtLevel(state.shopLevel) + Furniture.MoreCustomersPerMinute;
+        return shopRate * factor * Furniture.BoostOf(FurnitureEffect.MoreCustomers) * GameEvents.Factor("customers");
     }
 
     private bool IsOnShelf(string itemId)
@@ -163,27 +192,71 @@ public class ShopDay
     // Every visit returned here needs one CustomerLeft later.
     public ShopVisit TryLetIn()
     {
-        if (Phase != ShopPhase.Open || customers.Count == 0) return null;
-        if (arrival < arrivalNeeded || CustomersInside >= Shop.customerLimit.CountAtLevel(state.shopLevel)) return null;
+        if (Phase != ShopPhase.Open || CustomersInside >= Math.Max(1, (int)(Shop.customerLimit.CountAtLevel(state.shopLevel) * GameEvents.Factor("customer_limit")))) return null;
 
-        ShopVisit visit = new ShopVisit { customer = PickCustomer(visitorRandom), random = visitorRandom };
-        if (visit.customer.itemIds.Count > 0 && visitorRandom.NextDouble() < Customer.buyChance)
+        SpecialVisit special = specialVisits.Find(s => openSeconds >= s.comeAt);
+        if (special != null)
         {
-            int amount = visitorRandom.Next(1, Customer.maxItems + 1);
-            for (int i = 0; i < amount; i++)
-            {
-                visit.wants.Add(visit.customer.itemIds[visitorRandom.Next(visit.customer.itemIds.Count)]);
-            }
+            specialVisits.Remove(special);
+            state.GetCharacter(special.customer).visits++;
+            CustomersInside++;
+            return PlanVisit(special.customer, special.random);
         }
+
+        if (customers.Count == 0 || arrival < arrivalNeeded) return null;
+        ShopVisit visit = PlanVisit(PickCustomer(visitorRandom), visitorRandom);
         CustomersInside++;
         PrepareNextVisitor();
         return visit;
     }
 
-    public void CustomerLeft()
+    private ShopVisit PlanVisit(CustomerInfo customer, Random random)
     {
+        ShopVisit visit = new ShopVisit { customer = customer, random = random };
+        // nobody asks for ice cream in a shop without the machine for it
+        List<string> wishes = customer.itemIds.Where(state.CanOffer).ToList();
+        if (wishes.Count == 0) return visit;
+        int amount = customer.itemsWanted;
+        if (amount == 0 && random.NextDouble() < Customer.buyChance) amount = random.Next(1, Math.Max(1, Customer.maxItems + GameEvents.Sum("max_items")) + 1);
+        for (int i = 0; i < amount; i++)
+        {
+            string craving = customer.isSpecial ? null : GameEvents.GetCraving(random);
+            visit.wants.Add(craving != null && state.CanOffer(craving) ? craving : wishes[random.Next(wishes.Count)]);
+        }
+        return visit;
+    }
+
+    public void CustomerLeft(ShopVisit visit)
+    {
+        rateChanges.RemoveAll(r => r.visit == visit && r.until == 0);
         CustomersInside--;
         FinishIfEmpty();
+    }
+
+    // Does what the customer's JSON says for this moment. Returns the reaction for its lines, null = nothing special.
+    public CustomerReaction React(ShopVisit visit, string moment)
+    {
+        CustomerReaction reaction = visit.customer.reactions.Find(r => r.when == moment && r.IsTrue(state, visit.customer));
+        if (reaction == null) return null;
+        int moneyBefore = state.player.money;
+        foreach (DialogueTerm effect in DialogueTerm.ParseEffects(reaction.effect, new List<string>())) effect.Apply(state, visit.customer);
+        AddExtraIncome(moneyBefore);
+        if (reaction.customerRate > 0)
+        {
+            rateChanges.Add(new RateChange
+            {
+                visit = visit,
+                factor = reaction.customerRate,
+                until = reaction.rateSeconds == 0 ? 0 : openSeconds + reaction.rateSeconds
+            });
+        }
+        return reaction;
+    }
+
+    // For money that dialogue effects gave or took since then
+    public void AddExtraIncome(int moneyBefore)
+    {
+        Report.extraIncome += state.player.money - moneyBefore;
     }
 
     private void PrepareNextVisitor()
@@ -271,7 +344,7 @@ public class ShopDay
         TimeLeft = Shop.openPhaseSeconds.AtLevel(state.shopLevel);
         // shelves hold more now, so goods that did not fit before go on them
         foreach (ShelfStock s in state.shelves.Where(s => s.count > 0))
-            s.Fill(state.player, s.itemId, Shop.shelfCapacity.CountAtLevel(state.shopLevel));
+            s.Fill(state.player, s.itemId, state.CapacityOf(s.shelfId));
         return true;
     }
 
@@ -281,5 +354,41 @@ public class ShopDay
         state.player.money += price;
         Report.income += price;
         Report.itemsSold++;
+        Furniture.AddTip(price);
+    }
+
+    // ---- furniture ----
+
+    // Only before opening, because something new may stand where people walk
+    public bool BuyFurniture(FurnitureInfo furniture)
+    {
+        int price = state.player.NextPrice(furniture);
+        if (Phase != ShopPhase.Prepare || !ShopLayout.HasPlace(furniture.id, state.shopLevel) || !state.player.Buy(furniture)) return false;
+        Report.furnitureCost += price;
+        return true;
+    }
+
+    public bool UseBoost(BoostInfo boost)
+    {
+        if (Phase != ShopPhase.Open || !Furniture.SwitchOn(boost)) return false;
+        Report.furnitureCost += boost.costPerUse;
+        return true;
+    }
+
+    // Returns how much was in the jar
+    public int TakeTips()
+    {
+        int tips = Furniture.TakeTips();
+        state.player.money += tips;
+        Report.extraIncome += tips;
+        return tips;
+    }
+
+    // paid = what all their items cost
+    public void PayTip(ShopVisit visit, int paid)
+    {
+        int tip = (int)Math.Round(paid * visit.customer.tip);
+        state.player.money += tip;
+        Report.extraIncome += tip;
     }
 }

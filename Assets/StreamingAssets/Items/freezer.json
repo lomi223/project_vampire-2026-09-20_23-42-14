@@ -1,0 +1,14 @@
+{
+    "id": "freezer",
+    "name": "Freezer",
+    "description": "Holds frozen goods, which sell for more. Customers ask for them once it is there.",
+    "ItemType": "furniture",
+    "seller": "supplier",
+    "price": 350,
+    "kind": "storage",
+    "capacity": {
+        "defaultValue": 12,
+        "coefficient": 5
+    },
+    "moreCustomersPerMinute": 1.5
+}

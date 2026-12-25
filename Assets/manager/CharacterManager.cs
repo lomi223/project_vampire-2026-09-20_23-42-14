@@ -102,10 +102,11 @@ public class CharacterManager : MonoBehaviour
         string type = JsonUtility.FromJson<CharacterInfo>(json)?.CharacterType;
         switch (type?.Trim().ToLowerInvariant())
         {
+            case "player":   return JsonUtility.FromJson<PlayerInfo>(json);
             case "customer": return JsonUtility.FromJson<CustomerInfo>(json);
             case "resident": return JsonUtility.FromJson<ResidentInfo>(json);
             case "npc":      return JsonUtility.FromJson<NpcInfo>(json);
-            default: throw new System.Exception($"unknown CharacterType '{type}', use customer, resident or npc");
+            default: throw new System.Exception($"unknown CharacterType '{type}', use player, customer, resident or npc");
         }
     }
 
@@ -175,6 +176,12 @@ public class CharacterManager : MonoBehaviour
                 }
             }
 
+
+            if (i.isAnimation && (i.frames == null || i.frames.Count == 0))
+            {
+                Debug.LogError($"[Error] isAnimation is true, but there are no frames in state '{i.state}' of character '{config.name}'");
+                isValid = false;
+            }
 
             if (i.frames != null)
             {

@@ -164,6 +164,9 @@ public class DialogueFile
             else if (row.state != "" && !speaker.Images.Exists(i => i.state == row.state))
                 errors.Add($"{where}: {row.speaker} has no image state '{row.state}'");
         }
+        // nobody to show, so it is an animation
+        else if (row.speaker != Self && row.state != "" && !AnimationData.Current.HasMoment(row.state))
+            errors.Add($"{where}: there is no moment '{row.state}' in animations.json");
         foreach (DialogueTerm term in row.conditions.Concat(row.effects)) CheckReferences(term, where, errors);
     }
 

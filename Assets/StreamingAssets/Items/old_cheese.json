@@ -1,0 +1,11 @@
+{
+    "id": "old_cheese",
+    "name": "Very Old Cheese",
+    "description": "Aged since 1742. The maker still checks on it.",
+    "ItemType": "goods",
+    "seller": "supplier",
+    "price": 32,
+    "sellPrice": 46,
+    "priceImpact": 1.4,
+    "onlyIfOnShelf": true
+}

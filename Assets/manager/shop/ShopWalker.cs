@@ -8,6 +8,13 @@ public abstract class ShopWalker : MonoBehaviour
 {
     protected ShopManager shop;
 
+    public CharacterInfo Character { get; protected set; }
+
+    void Start()
+    {
+        MotionPlayer.AddPerson(gameObject, Character, shop.CharacterPixelsPerUnit);
+    }
+
     protected IEnumerator Walk(List<Vector2Int> path, float speed)
     {
         if (path == null)

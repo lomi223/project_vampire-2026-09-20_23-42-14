@@ -1,0 +1,23 @@
+{
+    "id": "heat_wave",
+    "name": "Heat Wave",
+    "scene": "Shop",
+    "picture": "heat_wave.png",
+    "text": "The street is melting. Nobody wants to walk far, but everybody wants something cold to drink.",
+    "weight": 10,
+    "effects": [
+        { "type": "crave", "value": 0.5, "item": "milk" },
+        { "type": "pay_more", "value": 1.4, "item": "milk" },
+        { "type": "customer_speed", "value": 0.8 },
+        { "type": "patience", "value": 0.8 }
+    ],
+    "light": "#FFDFA0",
+    "weather": {
+        "colors": ["#FFE9A855"],
+        "count": 40,
+        "speed": -0.05,
+        "sway": 0.04,
+        "size": 5,
+        "length": 1
+    }
+}

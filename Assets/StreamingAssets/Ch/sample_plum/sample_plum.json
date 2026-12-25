@@ -1,0 +1,62 @@
+{
+    "folderName": "sample_plum",
+    "name": "Mrs. Plum",
+    "CharacterType": "customer",
+    "isSpecial": true,
+    "chancePerDay": 0.4,
+    "dialogueId": "sample_plum",
+    "itemIds": [
+        "milk",
+        "apple",
+        "bread"
+    ],
+    "itemsWanted": 2,
+    "speed": 0.6,
+    "patience": 3,
+    "tip": 0.3,
+    "reactions": [
+        {
+            "when": "soldOut",
+            "lines": [
+                "No {item}? I can come back, dear."
+            ]
+        },
+        {
+            "when": "paid",
+            "lines": [
+                "Keep the change, dear."
+            ],
+            "effect": "like+2"
+        }
+    ],
+    "Images": [
+        {
+            "state": "default",
+            "isAnimation": false,
+            "spriteSheetFileName": "default.png",
+            "frames": [
+                {
+                    "x": 0,
+                    "y": 0,
+                    "width": 128,
+                    "height": 256,
+                    "durationInSeconds": 0
+                }
+            ]
+        },
+        {
+            "state": "smile",
+            "isAnimation": false,
+            "spriteSheetFileName": "default.png",
+            "frames": [
+                {
+                    "x": 128,
+                    "y": 0,
+                    "width": 128,
+                    "height": 256,
+                    "durationInSeconds": 0
+                }
+            ]
+        }
+    ]
+}

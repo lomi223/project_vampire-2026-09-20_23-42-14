@@ -15,7 +15,7 @@ public class PlayerState
 {
     public int money;
     public List<ItemCount> held = new List<ItemCount>();        // goods, tools and serums not taken yet
-    public List<ItemCount> active = new List<ItemCount>();      // serums taken and upgrades bought
+    public List<ItemCount> active = new List<ItemCount>();      // serums taken, upgrades and furniture bought
 
     public static PlayerState NewGame()
     {
@@ -24,8 +24,9 @@ public class PlayerState
 
     // ---- values used by the game ----
 
-    public float Speed => GameDefaults.Current.player.speed.AtLevel(GetStatLevel("speed"));
+    public float Speed => GameDefaults.Current.player.speed.AtLevel(GetStatLevel("speed")) * GameEvents.Factor("player_speed");
     public int Charm => GameDefaults.Current.player.charm.CountAtLevel(GetStatLevel("charm"));
+    public int BonusPerVampire => GameDefaults.Current.night.bonusPerVampire + GameDefaults.Current.night.bonusIncrease * GetStatLevel("bonus");
     public int FilesPerNight => GameDefaults.Current.night.filesPerNight.CountAtLevel(GetStatLevel("filesPerNight"));
 
     // For the strong vampires' comments. Changes nothing else.
@@ -46,7 +47,7 @@ public class PlayerState
 
     public bool FileShows(string field)
     {
-        if (field == "name" || GameDefaults.Current.night.startFileFields.Contains(field)) return true;
+        if (field == "name" || GameDefaults.Current.night.startFileFields.Contains(field) || GameEvents.ShowsField(field)) return true;
         return active.Any(a => ItemDatabase.Get(a.id) is UpgradeInfo upgrade && upgrade.unlockFileFields.Contains(field));
     }
 
@@ -64,11 +65,20 @@ public class PlayerState
     // Held and used together. Decides the next price and the limit.
     public int OwnedCount(string id) => CountIn(held, id) + CountIn(active, id);
 
-    public int NextPrice(ItemInfo item) => item.PriceAt(OwnedCount(item.id));
+    public int NextPrice(ItemInfo item) => PriceOfMany(item, 1);
 
     public bool IsSoldOut(ItemInfo item) => item.maxCount > 0 && OwnedCount(item.id) >= item.maxCount;
 
-    public int PriceOfMany(ItemInfo item, int amount) => item.PriceOfMany(OwnedCount(item.id), amount);
+    public int PriceOfMany(ItemInfo item, int amount)
+    {
+        int count = OwnedCount(item.id);
+        float factor = GameEvents.Factor("buy_price", item.id);
+        if (item.seller == "supplier") factor *= 1 - System.Math.Min(0.9f, GameDefaults.Current.player.bargain.AtLevel(GetStatLevel("bargain")));
+        if (factor == 1) return item.PriceOfMany(count, amount);
+        int total = 0;
+        for (int i = 0; i < amount; i++) total += System.Math.Max(1, (int)System.Math.Round(item.PriceAt(count + i) * (double)factor));
+        return total;
+    }
 
     public bool CanBuy(ItemInfo item, int amount = 1)
     {
@@ -88,7 +98,7 @@ public class PlayerState
     {
         if (!CanBuy(item, amount)) return false;
         money -= PriceOfMany(item, amount);
-        Change(item is UpgradeInfo ? active : held, item.id, amount);
+        Change(item is UpgradeInfo || item is FurnitureInfo ? active : held, item.id, amount);
         return true;
     }
 

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Text.RegularExpressions;
 using UnityEngine;
 
@@ -17,6 +18,8 @@ public class DialogueTerm
         { "visits", (state, character) => state.GetCharacter(character).visits },
         { "day",    (state, character) => state.day },
         { "serums", (state, character) => state.player.SerumsTaken },
+        { "staff",  (state, character) => state.characters.Count(c => c.fate == CharacterFate.Signed) },
+        { "money",  (state, character) => state.player.money },
     };
 
     // With an id: "flag:met_vera". "!" in front turns it around.
@@ -43,6 +46,7 @@ public class DialogueTerm
         = new Dictionary<string, Action<GameState, CharacterInfo, int>>
     {
         { "like", (state, character, number) => state.GetCharacter(character).ChangeLikeability(number) },
+        { "money", (state, character, number) => state.player.money += number },
     };
 
     // With an id: "give:bread"
@@ -64,6 +68,8 @@ public class DialogueTerm
 
     // These depend on the conversation, so Conversation.cs does them. A new one needs a case there.
     private const string Once = "once";
+    // These ask or change the character of the conversation, so special events can not use them
+    private static readonly List<string> CharacterTerms = new List<string> { "like", "visits", "clue", "tool", "vampire", Once };
     private static readonly List<string> EndEffects = new List<string> { "report", "sign", "die" };
 
     public bool not;                    // starts with "!"
@@ -74,6 +80,7 @@ public class DialogueTerm
 
     public bool UsesItem => name == "item" || name == "tool" || name == "give" || name == "take";
     public bool EndsVisit => EndEffects.Contains(name);
+    public bool NeedsCharacter => EndsVisit || CharacterTerms.Contains(name);
 
     // ---- reading ----
 
@@ -102,6 +109,16 @@ public class DialogueTerm
             else terms.Add(term);
         }
         return terms;
+    }
+
+    // For conditions and effects in JSON that do not belong to a conversation
+    public static void CheckOutsideDialogue(string conditions, string effects, List<string> errors)
+    {
+        if (ParseConditions(conditions, errors).Exists(c => c.name == Once)) errors.Add("'once' only works for a choice");
+        foreach (DialogueTerm e in ParseEffects(effects, errors))
+        {
+            if (e.EndsVisit) errors.Add($"'{e.name}' only works in a conversation at night");
+        }
     }
 
     private static DialogueTerm ReadCondition(string text)

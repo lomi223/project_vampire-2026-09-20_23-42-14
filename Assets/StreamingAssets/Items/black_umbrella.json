@@ -1,0 +1,11 @@
+{
+    "id": "black_umbrella",
+    "name": "Black Umbrella",
+    "description": "For rain, and for sunny days.",
+    "ItemType": "goods",
+    "seller": "supplier",
+    "price": 28,
+    "sellPrice": 41,
+    "priceImpact": 1.4,
+    "onlyIfOnShelf": true
+}

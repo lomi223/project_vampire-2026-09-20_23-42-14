@@ -1,0 +1,20 @@
+{
+    "id": "organization_quota",
+    "name": "A Call from Above",
+    "scene": "Night",
+    "picture": "organization_quota.png",
+    "text": "\"The office needs better numbers this week. We pay more for every vampire tonight. But if you bring us a human, you pay more too. Are you in?\"",
+    "weight": 8,
+    "firstDay": 3,
+    "choices": [
+        {
+            "text": "\"I am in.\"",
+            "effects": [
+                { "type": "bonus", "value": 1.5 },
+                { "type": "fine", "value": 1.5 }
+            ],
+            "result": "\"Good. Do not disappoint us.\" The line goes dead."
+        },
+        { "text": "\"I will do it my way.\"", "result": "A long pause. \"As you like. The usual conditions, then.\"" }
+    ]
+}

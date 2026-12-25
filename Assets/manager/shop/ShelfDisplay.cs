@@ -16,6 +16,9 @@ public class ShelfDisplay : MonoBehaviour
     private SpriteRenderer[] items;
     private string shownItem;
     private int shownPlaces;
+    private int shownCount;
+    private float[] placedAt;                       // when each item was put there
+    private float takenAt = float.NegativeInfinity;
 
     void Start()
     {
@@ -23,6 +26,7 @@ public class ShelfDisplay : MonoBehaviour
         // the shelf and its goods are sorted as one thing, so people in front of the shelf cover both
         if (GetComponent<SortingGroup>() == null) gameObject.AddComponent<SortingGroup>();
         items = new SpriteRenderer[Places.Length];
+        placedAt = new float[Places.Length];
         for (int i = 0; i < Places.Length; i++)
         {
             items[i] = new GameObject("Goods " + (i + 1)).AddComponent<SpriteRenderer>();
@@ -31,14 +35,33 @@ public class ShelfDisplay : MonoBehaviour
             items[i].sharedMaterial = GetComponent<SpriteRenderer>().sharedMaterial;
             items[i].sortingOrder = i + 1;
             items[i].enabled = false;
+            placedAt[i] = float.NegativeInfinity;
         }
+        ShowStock(false);       // what was on it before stands there without an animation
     }
 
     void Update()
     {
+        ShowStock(true);
+        for (int i = 0; i < shownPlaces; i++)
+        {
+            // the last item moves when a customer takes one, the others when they are put on the shelf
+            bool isTaken = i == shownPlaces - 1 && takenAt > placedAt[i];
+            MotionPose pose = isTaken ? GameAnimations.GetPose("goods_taken", Time.time - takenAt)
+                : GameAnimations.GetPose("goods_placed", Time.time - placedAt[i]);
+            pose.ApplyTo(items[i].transform, Places[i]);
+        }
+    }
+
+    private void ShowStock(bool animate)
+    {
+        const float delay = 0.07f;          // one item after the other
         ShelfStock stock = shelf.Stock;
-        int places = Mathf.Min(Places.Length, Mathf.CeilToInt((float)stock.count * Places.Length / Shelf.Capacity));
+        if (animate && stock.itemId == shownItem && stock.count < shownCount) takenAt = Time.time;
+        shownCount = stock.count;
+        int places = Mathf.Min(Places.Length, Mathf.CeilToInt((float)stock.count * Places.Length / shelf.Capacity));
         if (places == shownPlaces && stock.itemId == shownItem) return;
+        for (int i = stock.itemId == shownItem ? shownPlaces : 0; animate && i < places; i++) placedAt[i] = Time.time + delay * i;
         shownPlaces = places;
         shownItem = stock.itemId;
 

@@ -1,0 +1,12 @@
+{
+    "id": "bargain_serum",
+    "name": "Silver Tongue Serum",
+    "description": "Suppliers can not say no to you. Everything from them costs 10% less.",
+    "ItemType": "serum",
+    "seller": "organization",
+    "price": 350,
+    "priceIncrease": 250,
+    "maxCount": 3,
+    "stat": "bargain",
+    "levels": 1
+}

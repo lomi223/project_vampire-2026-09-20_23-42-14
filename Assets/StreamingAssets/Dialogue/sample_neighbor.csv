@@ -2,7 +2,7 @@
 "# Shared by many residents, humans and vampires. 'self' is whoever opens the door.",,,,,,,
 start,jump,,,,like<=0,,closed
 ,jump,,,,visits>=2,,again
-,line,,,The door opens. You see {shown:appearance}.,,clue:appearance,
+,line,,door_opens,The door opens. You see {shown:appearance}.,,clue:appearance,
 ,line,self,default,Yes? It's a bit late for visitors.,,,
 ,choice,,,Good evening! I have fresh bread from the corner shop.,,like+10,ask
 ,choice,,,I have some questions for you.,,like-5,ask
@@ -27,8 +27,8 @@ contract,jump,,,,vampire,,sign
 sign,line,self,default,So you know. And you still came to my door.,,,
 ,line,,,The ink dries faster than it should.,,take:ancient_contract;sign,end
 slam,line,self,default,That is enough. Leave me alone.,,,
-,line,,,The door slams shut.,,,outside
-outside,line,,,You stand alone on the street.,,,
+,line,,door_closes,The door slams shut.,,,outside
+outside,line,,door_closes,You stand alone on the street.,,,
 ,choice,,,(Move on.),,,end
 ,choice,,,(Call the organization.),,report,end
 closed,line,,,"The light goes out when you knock. Nobody opens.",,like+10,end

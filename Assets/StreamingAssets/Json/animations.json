@@ -1,0 +1,507 @@
+{
+    "speed": 1,
+    "lettersPerSecond": 60,
+    "motions": [
+        {
+            "name": "walk",
+            "loops": true,
+            "keys": [
+                { "at": 0 },
+                { "at": 0.12, "y": 0.06, "turn": 3, "stretchY": 0.02 },
+                { "at": 0.24 },
+                { "at": 0.36, "y": 0.06, "turn": -3, "stretchY": 0.02 },
+                { "at": 0.48 }
+            ]
+        },
+        {
+            "name": "breathe",
+            "loops": true,
+            "keys": [
+                { "at": 0 },
+                { "at": 1.1, "stretchX": -0.01, "stretchY": 0.02 },
+                { "at": 2.2 }
+            ]
+        },
+        {
+            "name": "talk",
+            "loops": true,
+            "keys": [
+                { "at": 0 },
+                { "at": 0.12, "y": 0.05, "stretchY": 0.012 },
+                { "at": 0.26 }
+            ]
+        },
+        {
+            "name": "hop",
+            "keys": [
+                { "at": 0 },
+                { "at": 0.07, "stretchX": 0.12, "stretchY": -0.12 },
+                { "at": 0.2, "y": 0.25, "stretchX": -0.08, "stretchY": 0.1 },
+                { "at": 0.33, "stretchX": 0.1, "stretchY": -0.1 },
+                { "at": 0.42 }
+            ]
+        },
+        {
+            "name": "bump",
+            "keys": [
+                { "at": 0 },
+                { "at": 0.08, "stretchX": 0.1, "stretchY": -0.12 },
+                { "at": 0.2, "stretchX": -0.05, "stretchY": 0.08 },
+                { "at": 0.3 }
+            ]
+        },
+        {
+            "name": "nudge",
+            "keys": [
+                { "at": 0 },
+                { "at": 0.1, "stretchX": 0.03, "stretchY": 0.05 },
+                { "at": 0.24 }
+            ]
+        },
+        {
+            "name": "shake",
+            "keys": [
+                { "at": 0 },
+                { "at": 0.07, "x": -0.08, "turn": 4 },
+                { "at": 0.17, "x": 0.08, "turn": -4 },
+                { "at": 0.27, "x": -0.06, "turn": 3 },
+                { "at": 0.37, "x": 0.04, "turn": -2 },
+                { "at": 0.46 }
+            ]
+        },
+        {
+            "name": "pop_in",
+            "keys": [
+                { "at": 0, "stretchX": -0.9, "stretchY": -0.9, "fade": 1 },
+                { "at": 0.16, "stretchX": 0.12, "stretchY": 0.15 },
+                { "at": 0.26, "stretchX": -0.04, "stretchY": -0.04 },
+                { "at": 0.34 }
+            ]
+        },
+        {
+            "name": "fade_in",
+            "keys": [
+                { "at": 0, "fade": 1, "y": -0.1 },
+                { "at": 0.35 }
+            ]
+        },
+        {
+            "name": "fade_out",
+            "keys": [
+                { "at": 0 },
+                { "at": 0.35, "fade": 1, "y": -0.1 }
+            ]
+        },
+        {
+            "name": "grow_from_floor",
+            "keys": [
+                { "at": 0, "stretchX": 0.3, "stretchY": -0.95, "fade": 0.5 },
+                { "at": 0.25, "stretchX": -0.1, "stretchY": 0.2 },
+                { "at": 0.4, "stretchX": 0.05, "stretchY": -0.06 },
+                { "at": 0.52 }
+            ]
+        },
+        {
+            "name": "vanish_spinning",
+            "keys": [
+                { "at": 0 },
+                { "at": 0.15, "stretchX": 0.2, "stretchY": -0.2 },
+                { "at": 0.5, "y": 0.6, "stretchX": -0.95, "stretchY": -0.8, "turn": 360, "fade": 0.6 }
+            ]
+        },
+        {
+            "name": "float_up",
+            "keys": [
+                { "at": 0, "stretchX": -0.5, "stretchY": -0.5, "fade": 0.3 },
+                { "at": 0.15, "y": 0.15 },
+                { "at": 0.8, "y": 0.6 },
+                { "at": 1.15, "y": 0.8, "fade": 1 }
+            ]
+        },
+        {
+            "name": "fly_away",
+            "keys": [
+                { "at": 0 },
+                { "at": 0.3, "x": 0.3, "y": 0.5, "turn": -12 },
+                { "at": 0.6, "x": -0.2, "y": 1.1, "turn": 12 },
+                { "at": 1, "x": 0.6, "y": 2.2, "stretchX": -0.4, "stretchY": -0.4, "fade": 1 }
+            ]
+        },
+        {
+            "name": "arc",
+            "keys": [
+                { "at": 0, "stretchX": -0.3, "stretchY": -0.3 },
+                { "at": 0.22, "y": 0.5, "turn": 20 },
+                { "at": 0.45, "stretchX": -0.4, "stretchY": -0.4, "turn": 40, "fade": 0.4 }
+            ]
+        },
+        {
+            "name": "burst",
+            "keys": [
+                { "at": 0, "stretchX": -0.8, "stretchY": -0.8 },
+                { "at": 0.25, "y": 0.5, "turn": 40 },
+                { "at": 0.8, "y": 0.1, "stretchX": -0.3, "stretchY": -0.3, "turn": 120, "fade": 1 }
+            ]
+        },
+        {
+            "name": "puff",
+            "keys": [
+                { "at": 0, "stretchX": -0.6, "stretchY": -0.6 },
+                { "at": 0.18, "stretchX": 0.3, "stretchY": 0.3 },
+                { "at": 0.6, "y": 0.2, "stretchX": 0.7, "stretchY": 0.7, "fade": 1 }
+            ]
+        },
+        {
+            "name": "alert",
+            "keys": [
+                { "at": 0, "stretchX": -0.6, "stretchY": -0.9 },
+                { "at": 0.12, "y": 0.15, "stretchX": 0.3, "stretchY": 0.4 },
+                { "at": 0.25 },
+                { "at": 0.9 },
+                { "at": 1.1, "fade": 1 }
+            ]
+        },
+        {
+            "name": "sign",
+            "keys": [
+                { "at": 0, "stretchY": -0.95, "fade": 0.5 },
+                { "at": 0.18, "y": 0.1, "stretchY": 0.2 },
+                { "at": 0.3 },
+                { "at": 1.3 },
+                { "at": 1.7, "y": 0.3, "fade": 1 }
+            ]
+        },
+        {
+            "name": "stamp",
+            "keys": [
+                { "at": 0, "stretchX": 1.6, "stretchY": 1.6, "fade": 1 },
+                { "at": 0.13, "stretchX": -0.06, "stretchY": -0.06 },
+                { "at": 0.2 },
+                { "at": 1.2 },
+                { "at": 1.5, "fade": 1 }
+            ]
+        },
+        {
+            "name": "window_open",
+            "keys": [
+                { "at": 0, "stretchX": -0.12, "stretchY": -0.12, "fade": 1 },
+                { "at": 0.12, "stretchX": 0.015, "stretchY": 0.015 },
+                { "at": 0.18 }
+            ]
+        },
+        {
+            "name": "paper",
+            "keys": [
+                { "at": 0, "x": 1.5, "y": 5, "turn": -18, "fade": 1 },
+                { "at": 0.3, "turn": 2.5 },
+                { "at": 0.42 }
+            ]
+        },
+        {
+            "name": "slide_in",
+            "keys": [
+                { "at": 0, "x": 0.6, "fade": 1 },
+                { "at": 0.16 }
+            ]
+        },
+        {
+            "name": "door_open",
+            "keys": [
+                { "at": 0 },
+                { "at": 0.08, "stretchX": 0.02 },
+                { "at": 0.5, "stretchX": -0.88 }
+            ]
+        },
+        {
+            "name": "door_slam",
+            "keys": [
+                { "at": 0, "stretchX": -0.88 },
+                { "at": 0.16 },
+                { "at": 0.2, "x": 0.04 },
+                { "at": 0.25, "x": -0.03 },
+                { "at": 0.32 }
+            ]
+        },
+        {
+            "name": "lunge",
+            "keys": [
+                { "at": 0 },
+                { "at": 0.25, "y": -0.2, "stretchX": 0.05, "stretchY": -0.06 },
+                { "at": 0.6, "y": -9, "stretchX": 1.9, "stretchY": 1.9 },
+                { "at": 1.1, "y": -11.5, "stretchX": 2.6, "stretchY": 2.6, "turn": 3, "fade": 1 }
+            ]
+        },
+        {
+            "name": "step_back",
+            "keys": [
+                { "at": 0 },
+                { "at": 1, "x": 0.1, "stretchX": -0.05, "stretchY": -0.05 },
+                { "at": 1.5, "x": 0.1, "stretchX": -0.05, "stretchY": -0.05, "fade": 1 }
+            ]
+        },
+        {
+            "name": "nod",
+            "keys": [
+                { "at": 0 },
+                { "at": 0.2, "y": -0.12, "stretchY": -0.03 },
+                { "at": 0.4 },
+                { "at": 0.6, "y": -0.12, "stretchY": -0.03 },
+                { "at": 0.8 },
+                { "at": 1.4 }
+            ]
+        },
+        {
+            "name": "wait",
+            "keys": [
+                { "at": 0 },
+                { "at": 0.35 }
+            ]
+        }
+    ],
+    "moments": [
+        { "name": "person_walks", "motion": "walk" },
+        { "name": "person_walks_drawn" },
+        { "name": "person_stands", "motion": "breathe" },
+        { "name": "customer_enters", "motion": "fade_in" },
+        { "name": "customer_leaves", "motion": "fade_out" },
+        {
+            "name": "special_enters", "motion": "fade_in",
+            "effects": [
+                { "picture": "star.png", "motion": "float_up", "size": 28, "height": 1.3, "count": 3, "spread": 0.35, "delay": 0.12 }
+            ]
+        },
+        {
+            "name": "customer_steals", "motion": "hop",
+            "effects": [
+                { "picture": "alert.png", "motion": "alert", "size": 40, "height": 1.4 }
+            ]
+        },
+        {
+            "name": "thief_caught", "motion": "shake",
+            "effects": [
+                { "picture": "puff.png", "motion": "puff", "size": 70, "height": 0.4 },
+                { "picture": "coin.png", "motion": "float_up", "size": 26, "height": 1.1, "count": 3, "spread": 0.3, "delay": 0.1 }
+            ]
+        },
+        {
+            "name": "item_taken", "motion": "nudge",
+            "effects": [
+                { "picture": "{item}", "motion": "arc", "size": 34, "height": 0.7, "fliesToTarget": true }
+            ]
+        },
+        {
+            "name": "too_expensive", "motion": "shake",
+            "effects": [
+                { "picture": "anger.png", "motion": "alert", "size": 30, "height": 1.25 }
+            ]
+        },
+        { "name": "sold_out", "motion": "shake" },
+        {
+            "name": "customer_angry", "motion": "shake",
+            "effects": [
+                { "picture": "anger.png", "motion": "float_up", "size": 30, "height": 1.3, "count": 3, "spread": 0.35, "delay": 0.12 }
+            ]
+        },
+        {
+            "name": "customer_paid", "motion": "hop",
+            "effects": [
+                { "picture": "heart.png", "motion": "float_up", "size": 24, "height": 1.3 }
+            ]
+        },
+        {
+            "name": "item_sold", "motion": "bump",
+            "effects": [
+                { "picture": "{item}", "motion": "burst", "size": 32, "height": 0.7 },
+                { "picture": "coin.png", "motion": "float_up", "size": 26, "height": 0.9, "spread": 0.25 },
+                { "text": "+{value}", "color": "#FFD15C", "motion": "float_up", "size": 22, "height": 1.2, "delay": 0.1 }
+            ]
+        },
+        { "name": "goods_placed", "motion": "pop_in" },
+        { "name": "goods_taken", "motion": "bump" },
+        {
+            "name": "staff_restocks", "motion": "hop",
+            "effects": [
+                { "picture": "{item}", "motion": "arc", "size": 34, "height": 0.7, "count": 3, "delay": 0.12, "fliesToTarget": true }
+            ]
+        },
+        {
+            "name": "staff_hides", "motion": "vanish_spinning",
+            "effects": [
+                { "picture": "puff.png", "motion": "puff", "size": 80, "height": 0.5 },
+                { "picture": "bat.png", "motion": "fly_away", "size": 46, "height": 0.7, "count": 3, "spread": 0.3, "delay": 0.1 }
+            ]
+        },
+        {
+            "name": "staff_returns", "motion": "pop_in",
+            "effects": [
+                { "picture": "puff.png", "motion": "puff", "size": 80, "height": 0.5 }
+            ]
+        },
+        {
+            "name": "need_met", "motion": "hop",
+            "effects": [
+                { "picture": "{item}", "motion": "float_up", "size": 34, "height": 1 },
+                { "picture": "heart.png", "motion": "float_up", "size": 28, "height": 1.3, "count": 4, "spread": 0.4, "delay": 0.13 }
+            ]
+        },
+        {
+            "name": "inspector_enters", "motion": "fade_in",
+            "effects": [
+                { "picture": "alert.png", "motion": "alert", "size": 40, "height": 1.8 }
+            ]
+        },
+        { "name": "inspector_leaves", "motion": "fade_out" },
+        {
+            "name": "vampire_seen", "motion": "hop", "flashColor": "#C01F38",
+            "effects": [
+                { "picture": "alert.png", "motion": "alert", "size": 52, "height": 1.8 }
+            ]
+        },
+        { "name": "object_near", "motion": "nudge" },
+        { "name": "object_used", "motion": "bump" },
+        {
+            "name": "cat_petted", "motion": "hop",
+            "effects": [
+                { "picture": "heart.png", "motion": "float_up", "size": 28, "height": 0.7, "count": 5, "spread": 0.4, "delay": 0.12 }
+            ]
+        },
+        {
+            "name": "radio_starts", "motion": "shake",
+            "effects": [
+                { "picture": "star.png", "motion": "float_up", "size": 24, "height": 1, "count": 3, "spread": 0.4, "delay": 0.15 }
+            ]
+        },
+        {
+            "name": "tips_taken", "motion": "hop",
+            "effects": [
+                { "picture": "coin.png", "motion": "burst", "size": 24, "height": 0.7, "count": 6, "spread": 0.4, "delay": 0.04 },
+                { "text": "{value}", "color": "#FFD15C", "motion": "float_up", "size": 24, "height": 1 }
+            ]
+        },
+        {
+            "name": "machine_ready", "motion": "hop",
+            "effects": [
+                { "picture": "{item}", "motion": "float_up", "size": 40, "height": 1.2 },
+                { "text": "{value}", "color": "#FFD15C", "motion": "float_up", "size": 22, "height": 0.9 }
+            ]
+        },
+        {
+            "name": "furniture_appears", "motion": "grow_from_floor",
+            "effects": [
+                { "picture": "puff.png", "motion": "puff", "size": 70, "height": 0.2 }
+            ]
+        },
+        {
+            "name": "shop_opens", "motion": "bump",
+            "effects": [
+                { "text": "OPEN", "isStamp": true, "color": "#8BE28B", "motion": "sign", "size": 24, "height": 0.7 }
+            ]
+        },
+        {
+            "name": "shop_closes", "motion": "bump",
+            "effects": [
+                { "text": "CLOSED", "isStamp": true, "color": "#FF6B6B", "motion": "sign", "size": 24, "height": 0.7 }
+            ]
+        },
+        {
+            "name": "shop_upgraded",
+            "effects": [
+                { "text": "Shop level {value}!", "color": "#FFD15C", "motion": "sign", "size": 44, "height": 1.5 },
+                { "picture": "star.png", "motion": "burst", "size": 34, "height": 1.2, "count": 14, "spread": 3.5, "delay": 0.05 }
+            ]
+        },
+        {
+            "name": "goods_ordered",
+            "effects": [
+                { "picture": "{item}", "motion": "float_up", "size": 46 },
+                { "text": "+{value}", "color": "#FFD15C", "motion": "float_up", "size": 22, "height": -0.3 }
+            ]
+        },
+        { "name": "window_opens", "motion": "window_open" },
+        { "name": "report_opens", "motion": "window_open" },
+        { "name": "file_appears", "motion": "paper" },
+        { "name": "option_appears", "motion": "slide_in" },
+        {
+            "name": "item_bought",
+            "effects": [
+                { "picture": "{item}", "motion": "sign", "size": 130 }
+            ]
+        },
+        {
+            "name": "serum_taken", "flashColor": "#7BE0EF",
+            "effects": [
+                { "picture": "{item}", "motion": "float_up", "size": 130 },
+                { "picture": "star.png", "motion": "burst", "size": 30, "count": 8, "spread": 1.4, "delay": 0.05 }
+            ]
+        },
+        {
+            "name": "visit_starts",
+            "effects": [
+                { "text": "Knock, knock", "color": "#FFFFFF", "motion": "alert", "size": 30, "height": 0.6 }
+            ]
+        },
+        { "name": "door_opens", "motion": "door_open" },
+        { "name": "door_closes", "motion": "door_slam" },
+        { "name": "portrait_changes", "motion": "hop" },
+        { "name": "portrait_talks", "motion": "talk" },
+        { "name": "portrait_waits", "motion": "breathe" },
+        {
+            "name": "likes_more",
+            "effects": [
+                { "picture": "heart.png", "motion": "float_up", "size": 40, "height": 0.6, "count": 2, "spread": 0.8, "delay": 0.1 },
+                { "text": "{value}", "color": "#8BE28B", "motion": "float_up", "size": 30, "height": 1 }
+            ]
+        },
+        {
+            "name": "likes_less",
+            "effects": [
+                { "picture": "anger.png", "motion": "float_up", "size": 40, "height": 0.6, "spread": 0.8 },
+                { "text": "{value}", "color": "#FF6B6B", "motion": "float_up", "size": 30, "height": 1 }
+            ]
+        },
+        {
+            "name": "tool_used",
+            "effects": [
+                { "picture": "{item}", "motion": "sign", "size": 150 }
+            ]
+        },
+        { "name": "visit_over", "motion": "wait" },
+        {
+            "name": "visit_reported", "motion": "step_back", "flashColor": "#3A6BFF",
+            "effects": [
+                { "text": "REPORTED", "isStamp": true, "color": "#FF6B6B", "motion": "stamp", "size": 40 }
+            ]
+        },
+        {
+            "name": "visit_signed", "motion": "nod",
+            "effects": [
+                { "text": "SIGNED", "isStamp": true, "color": "#8BE28B", "motion": "stamp", "size": 40, "delay": 0.3 },
+                { "picture": "bat.png", "motion": "fly_away", "size": 54, "count": 4, "spread": 1.2, "delay": 0.12 }
+            ]
+        },
+        {
+            "name": "event_festival", "flashColor": "#FFD98A",
+            "effects": [
+                { "picture": "star.png", "motion": "fly_away", "size": 56, "count": 8, "spread": 3.5, "delay": 0.06 }
+            ]
+        },
+        {
+            "name": "event_dark", "flashColor": "#000000",
+            "effects": [
+                { "picture": "bat.png", "motion": "fly_away", "size": 48, "count": 3, "spread": 2, "delay": 0.15 }
+            ]
+        },
+        {
+            "name": "event_blood_moon", "flashColor": "#A00018",
+            "effects": [
+                { "picture": "bat.png", "motion": "fly_away", "size": 60, "count": 9, "spread": 4, "delay": 0.07 }
+            ]
+        },
+        {
+            "name": "visit_killed", "motion": "lunge", "flashColor": "#A00018",
+            "effects": [
+                { "picture": "bat.png", "motion": "fly_away", "size": 60, "count": 6, "spread": 1.8, "delay": 0.08 }
+            ]
+        }
+    ]
+}

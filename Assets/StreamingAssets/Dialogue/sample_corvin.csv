@@ -1,0 +1,24 @@
+﻿block,type,speaker,state,text,condition,effect,next
+# PLACEHOLDER STORY. The regular customer who may turn out to be the vampire king or a strong vampire.,,,,,,,
+# Flag corvin_trusts_you is not used by anything yet. Use it in the appearCondition of a resident to meet him at night.,,,,,,,
+start,jump,,,,flag:corvin_trusts_you,,after
+,jump,,,,visits>=4;like>=30,,secret
+,jump,,,,visits>=2,,again
+,line,self,default,One coffee. Black. I do not sleep much.,,,
+,choice,,,Night shift?,,like+10,night
+,choice,,,You look pale. Are you ill?,,like-5,pale
+night,line,self,smile,You could say that. A very long one.,,,end
+pale,line,self,default,I have been told so. For quite some time.,,,end
+again,line,self,default,The same as always. I like things that stay the same.,,,
+,choice,,,This one is on the house.,item:coffee,take:coffee;like+15,house
+,choice,,,You never drink it here.,,like+10,drink
+,choice,,,Do you know anything about vampires?,,like-10,vampires
+house,line,self,smile,A gift without a question. That has become rare.,,,end
+drink,line,self,smile,I like the smell. It reminds me of mornings.,,,end
+vampires,line,self,default,I know that they signed a peace. And that somebody does not keep it.,,,end
+secret,line,self,default,"You go out at night, and the next day somebody on my street is missing.",,,
+,line,self,secret,"I signed something once, in 2000. I have wondered ever since who reads the small print.",,,
+,choice,,,Who are you?,,,who
+,choice,,,Your coffee is getting cold.,,like+10,who
+who,line,self,smile,"A customer. For now, that is the nicest thing I have been in centuries.",,flag:corvin_trusts_you,end
+after,line,self,smile,No questions today. Only coffee.,,,end

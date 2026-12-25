@@ -1,0 +1,11 @@
+{
+    "id": "blood_orange_tart",
+    "name": "Blood Orange Tart",
+    "description": "The name scares nobody. Mostly. Needs a cake display.",
+    "ItemType": "goods",
+    "seller": "supplier",
+    "price": 24,
+    "sellPrice": 35,
+    "storedIn": "cake_display",
+    "onlyIfOnShelf": true
+}

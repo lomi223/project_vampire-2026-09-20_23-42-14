@@ -1,0 +1,11 @@
+{
+    "id": "cake_display",
+    "name": "Cake Display",
+    "description": "Holds cakes, which sell for a lot. Customers ask for them once they see them.",
+    "ItemType": "furniture",
+    "seller": "supplier",
+    "price": 650,
+    "kind": "storage",
+    "capacity": { "defaultValue": 8, "coefficient": 4 },
+    "moreCustomersPerMinute": 1
+}

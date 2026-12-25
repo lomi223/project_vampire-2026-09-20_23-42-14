@@ -1,0 +1,20 @@
+{
+    "id": "rainy_night",
+    "name": "Rainy Night",
+    "scene": "Night",
+    "picture": "rainy_night.png",
+    "text": "You are soaked before the first door. People feel sorry for a salesman in this weather, and some of them even smile.",
+    "weight": 10,
+    "effects": [
+        { "type": "like", "value": 8 }
+    ],
+    "light": "#93A6D0",
+    "weather": {
+        "colors": ["#B8CCFF66"],
+        "count": 170,
+        "speed": 1.5,
+        "sway": 0,
+        "size": 2,
+        "length": 18
+    }
+}

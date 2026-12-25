@@ -27,6 +27,7 @@ public class PlayerDefaults
     public int startMoney;
     public LevelValue speed = new LevelValue();                 // Unity units per second, level = speed serums taken
     public LevelValue charm = new LevelValue();                 // extra likeability at the first visit, level = charm serums taken
+    public LevelValue bargain = new LevelValue();               // 0.1 = everything from the supplier costs 10% less, level = bargain serums taken
 }
 
 // Uses the shop level
@@ -86,6 +87,15 @@ public class CustomerDefaults
     public List<string> soldOutLines = new List<string>();         // said when no shelf has what they want
 }
 
+// Customers with "isSpecial", see CustomerInfo
+[System.Serializable]
+public class SpecialCustomerDefaults
+{
+    public int mostPerDay = 2;          // 0 = none
+    public float talkSeconds = 15;      // someone with a conversation waits this long for the player before leaving
+    public float thiefSpeed = 0.8f;     // how fast a thief runs to the door, 1 = as fast as they walk
+}
+
 // Staff in the shop. The value of their shopEffect multiplies the speed and divides the seconds.
 [System.Serializable]
 public class StaffDefaults
@@ -128,6 +138,7 @@ public class NightDefaults
     public LevelValue filesPerNight = new LevelValue();         // level = upgrades bought
     public int salaryPerNight;
     public int bonusPerVampire;         // for each vampire turned in that night
+    public int bonusIncrease;           // added to it for each level of the stat "bonus"
     public int finePerHuman;
     public int humansUntilFired;        // fired after turning in this many humans in total, 0 = never
     public int strongVampiresToEnd;     // the game ends the day after this many are turned in or signed, 0 = never
@@ -143,6 +154,15 @@ public class SaveDefaults
     public bool endingDeletesAutosave = true;   // false = "Continue" goes back to the start of the last day or night after an ending
 }
 
+// How often a day or night is special. The events are in StreamingAssets/Events, see DayEvent.
+[System.Serializable]
+public class EventDefaults
+{
+    public float shopChance;            // 0.4 = an event on 40% of the shop days, 0 = only events with days or mustHappen
+    public float nightChance;
+    public int firstDay;                // no event by chance before this day
+}
+
 // Starting values of a game, read from StreamingAssets/Json/gameDefaults.json.
 // No GameObject needed. Example:
 //   int rent = GameDefaults.Current.shop.rentPerDay.CountAtLevel(shopLevel);
@@ -154,12 +174,14 @@ public class GameDefaults
     public PlayerDefaults player = new PlayerDefaults();
     public ShopDefaults shop = new ShopDefaults();
     public CustomerDefaults customer = new CustomerDefaults();
+    public SpecialCustomerDefaults specialCustomers = new SpecialCustomerDefaults();
     public PricingDefaults pricing = new PricingDefaults();
     public StaffDefaults staff = new StaffDefaults();
     public InspectorDefaults inspector = new InspectorDefaults();
     public LoanDefaults loan = new LoanDefaults();
     public NightDefaults night = new NightDefaults();
     public SaveDefaults save = new SaveDefaults();
+    public EventDefaults events = new EventDefaults();
 
     // Unity calls this every time the game starts, before any Awake or Start.
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -205,6 +227,9 @@ public class GameDefaults
         CheckAboveZero(customer.buyChance, "customer.buyChance", errors);
         CheckAboveZero(customer.maxItems, "customer.maxItems", errors);
         CheckAboveZero(customer.patienceSeconds, "customer.patienceSeconds", errors);
+        if (specialCustomers.mostPerDay < 0) errors.Add("specialCustomers.mostPerDay can not be below 0");
+        if (specialCustomers.talkSeconds < 0) errors.Add("specialCustomers.talkSeconds can not be below 0");
+        CheckAboveZero(specialCustomers.thiefSpeed, "specialCustomers.thiefSpeed", errors);
         foreach (string seller in shop.orderSellers)
         {
             if (!ItemInfo.Sellers.Contains(seller)) errors.Add($"unknown seller '{seller}' in shop.orderSellers");
@@ -232,6 +257,8 @@ public class GameDefaults
         {
             if (!UpgradeInfo.FileFields.Contains(field)) errors.Add($"unknown field '{field}' in night.startFileFields");
         }
+        if (events.shopChance < 0 || events.shopChance > 1) errors.Add("events.shopChance must be 0 to 1");
+        if (events.nightChance < 0 || events.nightChance > 1) errors.Add("events.nightChance must be 0 to 1");
         if (save.slots < 0 || save.slots > SaveDefaults.MostSlots) errors.Add($"save.slots must be from 0 to {SaveDefaults.MostSlots}");
     }
 

@@ -2,7 +2,7 @@ using System.Linq;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-// Moves the player and interacts with the closest furniture or vampire.
+// Moves the player and interacts with the closest furniture, vampire or special customer.
 // Uses the project's own "Move" and "Interact" actions (WASD/arrows and E by default).
 public class ShopPlayer : MonoBehaviour
 {
@@ -18,9 +18,16 @@ public class ShopPlayer : MonoBehaviour
         interact = InputSystem.actions.FindAction("Player/Interact", true);
     }
 
+    // Called by ShopManager when the characters are loaded.
+    // null = no character in the JSON files, then the picture from the scene stays.
+    public void SetCharacter(CharacterInfo character)
+    {
+        MotionPlayer.AddPerson(gameObject, character, shop.CharacterPixelsPerUnit);
+    }
+
     void Update()
     {
-        if (GameMenu.UsesInput()) return;
+        if (GameMenu.UsesInput() || shop.Talk != null) return;
         if (shop.Day.Phase == ShopPhase.Result)
         {
             Nearby = null;
@@ -36,19 +43,26 @@ public class ShopPlayer : MonoBehaviour
             transform.position = shop.Map.CenterOf(shop.Entrance.Cells[0]);
             return;
         }
-        if (shop.Screen != null && !shop.ScreenOwner.IsInReach(cell)) shop.CloseScreen();     // walked away
+        if (shop.Screen != null && shop.ScreenOwner != null && !shop.ScreenOwner.IsInReach(cell)) shop.CloseScreen();     // walked away
+        IShopInteractable before = Nearby;
         Nearby = shop.Screen != null ? shop.ScreenOwner : FindNearby(cell);
+        if (Nearby != before) GameAnimations.Play("object_near", Nearby as Component);
 
         // "Interact" has a Hold in the project's settings. WasPressedThisFrame ignores it, so a short press is enough.
-        if (Nearby == null || !interact.WasPressedThisFrame()) return;
+        if (!interact.WasPressedThisFrame()) return;
         if (shop.Screen != null) shop.CloseScreen();
-        else Nearby.Interact(shop);
+        else if (Nearby != null)
+        {
+            GameAnimations.Play("object_used", Nearby as Component);     // first, so Interact can play something else instead
+            Nearby.Interact(shop);
+        }
     }
 
     private IShopInteractable FindNearby(Vector2Int cell)
     {
-        return shop.Map.Objects.Concat<IShopInteractable>(shop.Staff).Where(o => o.IsInReach(cell))
-            .OrderBy(o => o is ShopStaff ? 0 : 1)      // hiding someone at the door must not close the shop
+        return shop.Map.Objects.Concat<IShopInteractable>(shop.Staff).Concat(shop.Customers).Where(o => o.IsInReach(cell))
+            .OrderBy(o => o is ShopObject ? 1 : 0)     // hiding someone at the door must not close the shop
+            .ThenBy(o => o is ShopObject furniture && !furniture.IsBeside(cell) ? 1 : 0)    // straight ahead before around the corner
             .ThenBy(o => (o.transform.position - transform.position).sqrMagnitude).FirstOrDefault();
     }
 

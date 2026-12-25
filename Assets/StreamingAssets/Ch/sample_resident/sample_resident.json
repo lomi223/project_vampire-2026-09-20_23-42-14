@@ -16,6 +16,17 @@
     "shopNotes": [
         "Buys bread every morning."
     ],
+    "toolReactions": [
+        {
+            "tool": "thermometer",
+            "condition": "like>=45",
+            "lines": [
+                { "text": "It beeps. The display says 29 degrees." },
+                { "speaker": "self", "text": "I was in the garden until now. My roses do not care that it is freezing." }
+            ],
+            "note": "29 degrees"
+        }
+    ],
     "Images": [
         {
             "state": "default",

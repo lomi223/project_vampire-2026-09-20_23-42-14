@@ -8,13 +8,14 @@ public class ItemInfo
 {
     public static readonly List<string> Sellers = new List<string>
     {
-        "supplier", "organization", "black_market"
+        "supplier", "organization", "black_market",
+        "machine"       // nobody sells it, a machine makes it, see MachineInfo
     };
 
     public string id;                   // used by CustomerInfo.itemIds and by "item:" in dialogue
     public string name;
     public string description;
-    public string ItemType;             // "goods", "tool", "serum" or "upgrade"
+    public string ItemType;             // "goods", "ingredient", "tool", "serum", "upgrade" or "furniture"
     public string seller;               // one of Sellers
     public int price;
     public int priceIncrease;           // added to the price for each one the player already has or used
@@ -33,7 +34,7 @@ public class ItemInfo
     }
 
     // null if the file is missing
-    public Texture2D Picture => GamePictures.Get("Items/Pictures/" + (string.IsNullOrEmpty(picture) ? id + ".png" : picture));
+    public virtual Texture2D Picture => GamePictures.Get("Items/Pictures/" + (string.IsNullOrEmpty(picture) ? id + ".png" : picture));
 
     // Adds one message to errors for each problem. Subclasses add their own checks.
     public virtual void Validate(List<string> errors)
@@ -53,6 +54,8 @@ public class ItemInfo
 public class GoodsInfo : ItemInfo
 {
     public int sellPrice;               // the normal price, the player can ask for more or less
+    public string storedIn;             // id of furniture such as a freezer, left out = on ordinary shelves
+    public bool onlyIfOnShelf;          // true = customers only want it while it is on a shelf, so nobody misses it
     public float priceImpact = 1;       // how much customers care about the price: 2 = twice as much, 0 = they pay anything
 
     public override void Validate(List<string> errors)
@@ -61,6 +64,12 @@ public class GoodsInfo : ItemInfo
         if (sellPrice <= 0) errors.Add("sellPrice must be above 0");
         if (priceImpact < 0) errors.Add("priceImpact can not be below 0");
     }
+}
+
+// Used up by a machine in the shop, see MachineInfo.
+[System.Serializable]
+public class IngredientInfo : ItemInfo
+{
 }
 
 // Held until it is used, e.g. hand mirror, emergency button, ancient contract, blood bag.
@@ -86,7 +95,7 @@ public class ToolInfo : ItemInfo
 public abstract class StatItemInfo : ItemInfo
 {
     // A new stat needs a name here and a line in PlayerState that uses it.
-    public static readonly List<string> Stats = new List<string> { "speed", "charm", "filesPerNight" };
+    public static readonly List<string> Stats = new List<string> { "speed", "charm", "filesPerNight", "bargain", "bonus" };
 
     public string stat;
     public int levels = 1;              // e.g. 2 for a stronger serum

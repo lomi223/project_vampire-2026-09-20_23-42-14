@@ -4,7 +4,7 @@ using UnityEngine;
 // The window of one shelf: what can be put on it, and what each kind of goods costs in the shop.
 public class ShelfScreen : ShopScreen
 {
-    private readonly Shelf shelf;
+    protected readonly Shelf shelf;
 
     public ShelfScreen(ShopManager shop, Shelf shelf) : base(shop)
     {
@@ -14,8 +14,8 @@ public class ShelfScreen : ShopScreen
     private ItemInfo OnShelf => shelf.Stock.count > 0 ? ItemDatabase.Get(shelf.Stock.itemId) : null;
 
     protected override string Title => OnShelf == null
-        ? $"Empty shelf, room for {Shelf.Capacity}"
-        : $"{OnShelf.name} {shelf.Stock.count} / {Shelf.Capacity}";
+        ? $"{(shelf.Info == null ? "Empty shelf" : shelf.Info.name + ", empty")}, room for {shelf.Capacity}"
+        : $"{OnShelf.name} {shelf.Stock.count} / {shelf.Capacity}";
 
     protected override void Build()
     {
@@ -24,10 +24,10 @@ public class ShelfScreen : ShopScreen
             AddButton(new Rect(Left, 168, 170, 32), "Take everything off", () => shelf.Stock.Clear(Game.player));
         }
         AddLabel(new Rect(Left + 180, 168, Right - Left - 180, 32), "A price is the same on every shelf", 14, TextAnchor.MiddleRight);
-        AddList(ItemDatabase.GetItems<GoodsInfo>(), AddGoods);
+        AddList(ItemDatabase.GetItems<GoodsInfo>().Where(shelf.Accepts).ToList(), AddGoods);
     }
 
-    private void AddGoods(GoodsInfo goods, float y)
+    protected void AddGoods(GoodsInfo goods, float y)
     {
         int held = Game.player.HeldCount(goods.id);
         int price = Game.PriceOf(goods);
@@ -45,9 +45,9 @@ public class ShelfScreen : ShopScreen
         AddMeter(new Rect(Left + 380, y + 34, 130, 8), chance, Color.Lerp(new Color(0.85f, 0.25f, 0.25f), new Color(0.35f, 0.8f, 0.45f), chance));
 
         bool isHere = OnShelf == goods;
-        bool isFull = isHere && shelf.Stock.count >= Shelf.Capacity;
+        bool isFull = isHere && shelf.Stock.count >= shelf.Capacity;
         string text = isFull ? "Full" : held == 0 ? "None left" : isHere ? "Refill" : "Put here";
         AddButton(new Rect(Left + 526, y + 10, Right - Left - 526, 38), text,
-            () => shelf.Stock.Fill(Game.player, goods.id, Shelf.Capacity), held > 0 && !isFull, isHere && !isFull);
+            () => shelf.Stock.Fill(Game.player, goods.id, shelf.Capacity), held > 0 && !isFull, isHere && !isFull);
     }
 }

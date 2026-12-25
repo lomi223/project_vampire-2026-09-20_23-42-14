@@ -1,0 +1,24 @@
+{
+    "id": "shop_cat",
+    "name": "Shop Cat",
+    "description": "Pet it, and customers wait longer in line and accept higher prices for 40 seconds.",
+    "ItemType": "furniture",
+    "seller": "supplier",
+    "price": 200,
+    "kind": "boost",
+    "useText": "Pet the cat",
+    "activePicture": "shop_cat_on.png",
+    "animation": "cat_petted",
+    "effects": [
+        {
+            "type": "patience",
+            "value": 1.5
+        },
+        {
+            "type": "buy_chance",
+            "value": 1.15
+        }
+    ],
+    "seconds": 40,
+    "restSeconds": 20
+}

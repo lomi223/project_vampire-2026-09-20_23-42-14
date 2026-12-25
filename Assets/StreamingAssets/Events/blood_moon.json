@@ -1,0 +1,24 @@
+{
+    "id": "blood_moon",
+    "moment": "event_blood_moon",
+    "name": "Blood Moon",
+    "scene": "Night",
+    "picture": "blood_moon.png",
+    "text": "The moon is red tonight. More vampires than usual are awake, the organization pays double for them, and nobody likes a knock at the door.",
+    "weight": 10,
+    "firstDay": 3,
+    "effects": [
+        { "type": "vampires", "value": 1 },
+        { "type": "bonus", "value": 2 },
+        { "type": "like", "value": -5 }
+    ],
+    "light": "#FF6A5A",
+    "weather": {
+        "colors": ["#FF5A3C", "#FF9A5C88"],
+        "count": 60,
+        "speed": -0.08,
+        "sway": 0.03,
+        "size": 4,
+        "length": 1
+    }
+}

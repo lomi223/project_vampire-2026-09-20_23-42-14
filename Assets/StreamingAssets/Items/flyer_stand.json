@@ -1,0 +1,21 @@
+{
+    "id": "flyer_stand",
+    "name": "Flyer Stand",
+    "description": "Hand out flyers for 20: twice as many customers for 40 seconds, 2 times a day.",
+    "ItemType": "furniture",
+    "seller": "supplier",
+    "price": 120,
+    "kind": "boost",
+    "useText": "Hand out flyers",
+    "activePicture": "flyer_stand_on.png",
+    "effects": [
+        {
+            "type": "more_customers",
+            "value": 2
+        }
+    ],
+    "seconds": 40,
+    "restSeconds": 10,
+    "usesPerDay": 2,
+    "costPerUse": 20
+}

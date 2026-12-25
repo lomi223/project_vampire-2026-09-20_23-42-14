@@ -1,0 +1,12 @@
+{
+    "id": "tip_jar",
+    "name": "Tip Jar",
+    "description": "Some customers leave a tip. Empty it before it is full.",
+    "ItemType": "furniture",
+    "seller": "supplier",
+    "price": 120,
+    "kind": "tips",
+    "chance": 0.25,
+    "part": 0.2,
+    "room": 25
+}

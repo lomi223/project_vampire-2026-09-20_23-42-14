@@ -89,6 +89,15 @@ public class CharacterState
     public List<string> heard = new List<string>();     // file fields they already talked about, see Clue.Fields
     public List<ToolUse> toolUses = new List<ToolUse>();    // one for each tool
     public CharacterFate fate;
+    public List<string> stoppedJobs = new List<string>();   // staff only: jobs from shopEffects they should not do
+
+    public bool DoesJob(string job) => !stoppedJobs.Contains(job);
+
+    public void SetJob(string job, bool on)
+    {
+        stoppedJobs.Remove(job);
+        if (!on) stoppedJobs.Add(job);
+    }
 
     public void ChangeLikeability(int amount)
     {
@@ -132,6 +141,7 @@ public class GameState
     public List<Loan> loans = new List<Loan>();
     public List<CharacterState> characters = new List<CharacterState>();
     public List<string> flags = new List<string>();                         // set by dialogue
+    public List<EventRecord> events = new List<EventRecord>();              // special events that happened
     public int humansTurnedIn;
     public int timesVampiresSeen;       // inspector visits where a vampire was not hidden
     public int finalDay;                // the story ends after this night, 0 = not known yet
@@ -169,6 +179,23 @@ public class GameState
         return shelf;
     }
 
+    // Most goods on this shelf, or in the furniture with this id
+    public int CapacityOf(string shelfId)
+    {
+        LevelValue capacity = ItemDatabase.Get(shelfId) is StorageInfo storage ? storage.capacity : GameDefaults.Current.shop.shelfCapacity;
+        return capacity.CountAtLevel(shopLevel);
+    }
+
+    public bool Owns(string furnitureId) => player.OwnedCount(furnitureId) > 0;
+
+    // False for goods that need furniture the player does not have, so customers do not ask for them yet
+    public bool CanOffer(string itemId)
+    {
+        if (!(ItemDatabase.Get(itemId) is GoodsInfo goods)) return true;
+        if (goods.onlyIfOnShelf && !shelves.Exists(s => s.itemId == itemId && s.count > 0)) return false;
+        return string.IsNullOrEmpty(goods.storedIn) || Owns(goods.storedIn);
+    }
+
     // ---- shop level ----
 
     public int ShopUpgradePrice => GameDefaults.Current.shop.upgradePrice.CountAtLevel(shopLevel);
@@ -202,10 +229,11 @@ public class GameState
     }
 
     // 0 to 1: how likely a customer who wants these goods takes them at the current price
-    public float ChanceToBuy(GoodsInfo goods)
+    // customerImpact = how much this customer cares about prices, see CustomerInfo.priceImpact
+    public float ChanceToBuy(GoodsInfo goods, float customerImpact = 1)
     {
-        float difference = (float)PriceOf(goods) / goods.sellPrice - 1;
-        return GameDefaults.Current.pricing.ChanceAt(1 + difference * goods.priceImpact);
+        float difference = PriceOf(goods) / (goods.sellPrice * GameEvents.Factor("pay_more", goods.id)) - 1;
+        return GameDefaults.Current.pricing.ChanceAt(1 + difference * goods.priceImpact * customerImpact);
     }
 
     // ---- characters and story ----
@@ -266,7 +294,7 @@ public class GameState
 
     // Random numbers that depend only on the seed, the day and the index (e.g. "customer number 5 of today").
     // What the player does can not change them, so the same seed gives the same customers.
-    // Used so far: 1, 2, 3... customers, -1 night files, -2 inspector, -3 staff needs
+    // Used so far: 1, 2, 3... customers, -1 night files, -2 inspector, -3 staff needs, -4 shop events, -5 night events, -9 tip jar, -10 and below special customers
     public System.Random RandomFor(int index)
     {
         unchecked

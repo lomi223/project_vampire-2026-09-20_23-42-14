@@ -6,9 +6,11 @@ public class ShopInspector : ShopWalker
 {
     private static InspectorDefaults Settings => GameDefaults.Current.inspector;
 
-    public void Begin(ShopManager shop)
+    public void Begin(ShopManager shop, CharacterInfo character)
     {
         this.shop = shop;
+        Character = character;
+        GameAnimations.Play("inspector_enters", this);
         StartCoroutine(Visit());
     }
 
@@ -22,6 +24,7 @@ public class ShopInspector : ShopWalker
             Vector2Int other = shop.Map.CellAt(staff.transform.position);
             if (Mathf.Abs(other.x - cell.x) > Settings.sightCells || Mathf.Abs(other.y - cell.y) > Settings.sightCells) continue;
             shop.Day.SeeVampire(staff.Character);
+            GameAnimations.Play("vampire_seen", this);
             return;
         }
     }
@@ -31,6 +34,7 @@ public class ShopInspector : ShopWalker
         foreach (Shelf shelf in shop.Shelves) yield return LookAt(shelf);
         yield return LookAt(shop.Counter);
         yield return Walk(shop.Map.PathTo(transform.position, shop.Entrance.Cells[0]), Settings.speed);
+        GameAnimations.PlayAndRemove("inspector_leaves", this);
         shop.Day.InspectorLeft();
         Destroy(gameObject);
     }

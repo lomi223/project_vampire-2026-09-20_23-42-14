@@ -1,0 +1,10 @@
+{
+    "id": "frozen_pizza",
+    "name": "Frozen Pizza",
+    "description": "Without garlic, by popular demand. Needs a freezer.",
+    "ItemType": "goods",
+    "seller": "supplier",
+    "price": 20,
+    "sellPrice": 34,
+    "storedIn": "freezer"
+}

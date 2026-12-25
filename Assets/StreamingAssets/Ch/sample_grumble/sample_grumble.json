@@ -1,0 +1,73 @@
+{
+    "folderName": "sample_grumble",
+    "name": "Mr. Grumble",
+    "CharacterType": "customer",
+    "isSpecial": true,
+    "chancePerDay": 0.35,
+    "dialogueId": "sample_grumble",
+    "leavesAfterTalk": true,
+    "itemIds": [
+        "bread"
+    ],
+    "itemsWanted": 1,
+    "priceImpact": 2,
+    "patience": 0.5,
+    "reactions": [
+        {
+            "when": "enter",
+            "condition": "like>=30",
+            "lines": [
+                "Best shop in town!"
+            ],
+            "customerRate": 1.3
+        },
+        {
+            "when": "enter",
+            "lines": [
+                "What a dump!",
+                "I want the manager!"
+            ],
+            "customerRate": 0.5
+        },
+        {
+            "when": "leave",
+            "condition": "flag:grumble_thrown_out",
+            "lines": [
+                "I will tell everyone!"
+            ],
+            "effect": "!flag:grumble_thrown_out",
+            "customerRate": 0.7,
+            "rateSeconds": 30
+        }
+    ],
+    "Images": [
+        {
+            "state": "default",
+            "isAnimation": false,
+            "spriteSheetFileName": "default.png",
+            "frames": [
+                {
+                    "x": 0,
+                    "y": 0,
+                    "width": 128,
+                    "height": 256,
+                    "durationInSeconds": 0
+                }
+            ]
+        },
+        {
+            "state": "smile",
+            "isAnimation": false,
+            "spriteSheetFileName": "default.png",
+            "frames": [
+                {
+                    "x": 128,
+                    "y": 0,
+                    "width": 128,
+                    "height": 256,
+                    "durationInSeconds": 0
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,10 @@
+{
+    "id": "ice_pop",
+    "name": "Ice Pop",
+    "description": "Blood orange. Really just orange. Needs a freezer.",
+    "ItemType": "goods",
+    "seller": "supplier",
+    "price": 9,
+    "sellPrice": 17,
+    "storedIn": "freezer"
+}

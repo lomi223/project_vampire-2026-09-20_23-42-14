@@ -1,0 +1,12 @@
+{
+    "id": "black_speed_serum",
+    "name": "Black Speed Serum",
+    "description": "Twice as strong as the official one. Do not ask who tested it.",
+    "ItemType": "serum",
+    "seller": "black_market",
+    "price": 500,
+    "priceIncrease": 400,
+    "maxCount": 2,
+    "stat": "speed",
+    "levels": 2
+}

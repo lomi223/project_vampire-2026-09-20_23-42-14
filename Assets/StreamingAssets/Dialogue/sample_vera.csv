@@ -1,7 +1,7 @@
 ﻿block,type,speaker,state,text,condition,effect,next
 # First visit starts at the first block. Later visits jump to 'again'.,,,,,,,
 start,jump,,,,visits>=2,,again
-,line,,,The door opens a hand's width. The hallway behind it is dark.,,,
+,line,,door_opens,The door opens a hand's width. The hallway behind it is dark.,,,
 ,line,sample_vera,default,It's late for a salesman. What are you selling?,,,
 ,choice,,,Fresh bread from the corner shop. The first loaf is free.,,like+10,ask
 ,choice,,,"Only a few questions, for our customer survey.",,,ask
@@ -47,8 +47,8 @@ saved,line,,,Your thumb finds the emergency button. Sirens answer from the end o
 sign,line,sample_vera,smile,"In all these years, nobody has ever asked.",,,
 ,line,,,She signs without reading it.,,take:ancient_contract;sign,end
 slam,line,sample_vera,annoyed,We're done here.,,,
-,line,,,The door slams shut.,,,outside
+,line,,door_closes,The door slams shut.,,,outside
 leave,line,sample_vera,default,"Good night, salesman.",,,outside
-outside,line,,,You stand alone on the street.,,,
+outside,line,,door_closes,You stand alone on the street.,,,
 ,choice,,,(Move on to the next house.),,,end
 ,choice,,,(Call the organization.),,report,end

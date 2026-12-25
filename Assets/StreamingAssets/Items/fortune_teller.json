@@ -1,0 +1,19 @@
+{
+    "id": "fortune_teller",
+    "name": "Fortune Teller",
+    "description": "Tells customers that today is a good day to spend money. 3 times a day, for 10 each.",
+    "ItemType": "furniture",
+    "seller": "supplier",
+    "price": 600,
+    "kind": "boost",
+    "useText": "Ask the cards",
+    "activePicture": "fortune_teller_on.png",
+    "animation": "radio_starts",
+    "effects": [
+        { "type": "buy_chance", "value": 1.3 }
+    ],
+    "seconds": 40,
+    "restSeconds": 15,
+    "usesPerDay": 3,
+    "costPerUse": 10
+}

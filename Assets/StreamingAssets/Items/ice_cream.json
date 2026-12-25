@@ -1,0 +1,11 @@
+{
+    "id": "ice_cream",
+    "name": "Ice Cream",
+    "description": "Made by the ice cream machine.",
+    "ItemType": "goods",
+    "seller": "machine",
+    "price": 5,
+    "sellPrice": 14,
+    "priceImpact": 0.8,
+    "storedIn": "ice_cream_machine"
+}

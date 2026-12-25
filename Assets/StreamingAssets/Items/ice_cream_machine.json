@@ -1,0 +1,18 @@
+{
+    "id": "ice_cream_machine",
+    "name": "Ice Cream Machine",
+    "description": "Turns ice cream mix into cones. Customers take them by themselves.",
+    "ItemType": "furniture",
+    "seller": "supplier",
+    "price": 800,
+    "kind": "machine",
+    "capacity": {
+        "defaultValue": 20,
+        "coefficient": 5
+    },
+    "makes": "ice_cream",
+    "from": "ice_cream_mix",
+    "amount": 10,
+    "seconds": 8,
+    "moreCustomersPerMinute": 2.5
+}

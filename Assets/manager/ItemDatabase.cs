@@ -69,10 +69,32 @@ public static class ItemDatabase
         switch (type?.Trim().ToLowerInvariant())
         {
             case "goods":   return JsonUtility.FromJson<GoodsInfo>(json);
+            case "ingredient": return JsonUtility.FromJson<IngredientInfo>(json);
             case "tool":    return JsonUtility.FromJson<ToolInfo>(json);
             case "serum":   return JsonUtility.FromJson<SerumInfo>(json);
             case "upgrade": return JsonUtility.FromJson<UpgradeInfo>(json);
-            default: throw new System.Exception($"unknown ItemType '{type}', use goods, tool, serum or upgrade");
+            case "furniture": return ParseFurniture(json);
+            default: throw new System.Exception($"unknown ItemType '{type}', use goods, ingredient, tool, serum, upgrade or furniture");
+        }
+    }
+
+    [System.Serializable]
+    private class FurnitureKind
+    {
+        public string kind;
+    }
+
+    private static ItemInfo ParseFurniture(string json)
+    {
+        string kind = JsonUtility.FromJson<FurnitureKind>(json).kind;
+        switch (kind?.Trim().ToLowerInvariant())
+        {
+            case "storage":      return JsonUtility.FromJson<StorageInfo>(json);
+            case "machine":      return JsonUtility.FromJson<MachineInfo>(json);
+            case "boost":        return JsonUtility.FromJson<BoostInfo>(json);
+            case "tips":         return JsonUtility.FromJson<TipJarInfo>(json);
+            case "hiding_place": return JsonUtility.FromJson<HidingPlaceInfo>(json);
+            default: throw new System.Exception($"unknown kind '{kind}', use storage, machine, boost, tips or hiding_place");
         }
     }
 }

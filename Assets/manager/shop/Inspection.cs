@@ -27,7 +27,7 @@ public class Inspection
     public Inspection(GameState state, float openSeconds)
     {
         Random random = state.RandomFor(RandomIndex);
-        bool comes = random.NextDouble() < Settings.chancePerDay;
+        bool comes = random.NextDouble() < GameEvents.Get("inspector_chance", Settings.chancePerDay);
         float part = 0.2f + 0.5f * (float)random.NextDouble();      // not right after opening, not at the very end
         if (!comes || state.day < Settings.firstDay) return;
         Stage = InspectionStage.Waiting;

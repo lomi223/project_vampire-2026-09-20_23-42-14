@@ -1,0 +1,10 @@
+{
+    "id": "candles",
+    "name": "Candles",
+    "description": "Burn for eight hours. Coffins not included.",
+    "ItemType": "goods",
+    "seller": "supplier",
+    "price": 14,
+    "sellPrice": 21,
+    "onlyIfOnShelf": true
+}

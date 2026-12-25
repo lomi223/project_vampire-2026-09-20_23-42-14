@@ -1,0 +1,11 @@
+{
+    "id": "chocolate",
+    "name": "Bat Chocolate",
+    "description": "Shaped like little bats. The ears go first.",
+    "ItemType": "goods",
+    "seller": "supplier",
+    "price": 6,
+    "sellPrice": 12,
+    "priceImpact": 1.3,
+    "onlyIfOnShelf": true
+}

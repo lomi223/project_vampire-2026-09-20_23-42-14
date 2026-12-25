@@ -1,0 +1,23 @@
+{
+    "id": "thick_fog",
+    "name": "Thick Fog",
+    "scene": "Night",
+    "picture": "thick_fog.png",
+    "text": "You can not see your own shoes. There is only time for two doors tonight, so read the files well before you choose.",
+    "weight": 10,
+    "effects": [
+        { "type": "files", "value": 1 },
+        { "type": "visit_limit", "value": 2 },
+        { "type": "salary", "value": 1.2 }
+    ],
+    "light": "#A8B4C4",
+    "weather": {
+        "colors": ["#FFFFFF38"],
+        "count": 30,
+        "speed": 0.01,
+        "sway": 0.12,
+        "size": 520,
+        "length": 0.45,
+        "soft": true
+    }
+}

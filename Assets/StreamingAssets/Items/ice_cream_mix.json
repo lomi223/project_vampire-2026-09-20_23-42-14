@@ -1,0 +1,8 @@
+{
+    "id": "ice_cream_mix",
+    "name": "Ice Cream Mix",
+    "description": "One bag makes 10 cones in the ice cream machine.",
+    "ItemType": "ingredient",
+    "seller": "supplier",
+    "price": 50
+}

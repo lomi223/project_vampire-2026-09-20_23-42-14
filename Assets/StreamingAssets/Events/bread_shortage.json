@@ -1,0 +1,13 @@
+{
+    "id": "bread_shortage",
+    "name": "Bread Shortage",
+    "scene": "Shop",
+    "picture": "bread_shortage.png",
+    "text": "The mill burned down last night. Bread costs more to order, but people are asking for it everywhere, and they do not look at the price.",
+    "weight": 8,
+    "effects": [
+        { "type": "buy_price", "value": 1.5, "item": "bread" },
+        { "type": "crave", "value": 0.4, "item": "bread" },
+        { "type": "pay_more", "value": 2, "item": "bread" }
+    ]
+}

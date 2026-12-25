@@ -1,0 +1,35 @@
+{
+    "id": "thermometer",
+    "name": "Forehead Thermometer",
+    "description": "Vampires are cold. So are people who were just outside.",
+    "ItemType": "tool",
+    "seller": "organization",
+    "price": 800,
+    "maxCount": 1,
+    "useText": "Measure their temperature.",
+    "results": [
+        {
+            "condition": "like<45",
+            "lines": [
+                { "speaker": "self", "text": "Do not point that thing at me. I hardly know you." }
+            ],
+            "effect": "like-5"
+        },
+        {
+            "condition": "vampire",
+            "lines": [
+                { "text": "It beeps. The display says 14 degrees." },
+                { "speaker": "self", "text": "I have always had cold hands." }
+            ],
+            "effect": "like-5",
+            "note": "14 degrees"
+        },
+        {
+            "lines": [
+                { "text": "It beeps. The display says 36.6 degrees." },
+                { "speaker": "self", "text": "Am I going to live, doctor?" }
+            ],
+            "note": "36.6 degrees"
+        }
+    ]
+}

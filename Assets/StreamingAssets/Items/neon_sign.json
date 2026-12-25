@@ -1,0 +1,20 @@
+{
+    "id": "neon_sign",
+    "name": "Neon Sign",
+    "description": "Power costs 25 a day. While it is on, 35% more customers come, but the buzzing makes them impatient.",
+    "ItemType": "furniture",
+    "seller": "supplier",
+    "price": 380,
+    "kind": "boost",
+    "useText": "Switch on the sign",
+    "stopText": "Switch off the sign",
+    "activePicture": "neon_sign_on.png",
+    "animation": "radio_starts",
+    "effects": [
+        { "type": "more_customers", "value": 1.35 },
+        { "type": "patience", "value": 0.85 }
+    ],
+    "seconds": 0,
+    "usesPerDay": 1,
+    "costPerUse": 25
+}

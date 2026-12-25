@@ -58,7 +58,10 @@ public class GameMenu : MonoBehaviour
     public static bool IsOpen => menu != null && menu.isOpen;
 
     // True = this click or key is not for the screens below
-    public static bool UsesInput()
+    public static bool UsesInput() => IsInFront() || EventView.IsOpen;
+
+    // Only the menu, the title card and the menu button
+    public static bool IsInFront()
     {
         return menu != null && (menu.isOpen || menu.IsCardWaiting || PackUI.IsClicked(ButtonRect));
     }
@@ -104,6 +107,7 @@ public class GameMenu : MonoBehaviour
 
     private void SceneStarted(string scene)
     {
+        timeScaleBefore = 1;        // the last scene may have stopped the time, e.g. for a conversation in the shop
         if (isOpen) Close();        // the menu stays open until the new scene is there
         onTitle = scene == GameFlow.TitleScene;
         if (onTitle)

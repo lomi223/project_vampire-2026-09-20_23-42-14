@@ -1,0 +1,24 @@
+{
+    "id": "street_festival",
+    "moment": "event_festival",
+    "name": "Street Festival",
+    "scene": "Shop",
+    "picture": "street_festival.png",
+    "text": "Drums, lanterns and hungry people from three districts. They will walk past your door until late, so fill the shelves while you can.",
+    "weight": 10,
+    "effects": [
+        { "type": "customers", "value": 1.6 },
+        { "type": "customer_limit", "value": 1.5 },
+        { "type": "max_items", "value": 1 },
+        { "type": "open_time", "value": 30 }
+    ],
+    "light": "#FFF0D0",
+    "weather": {
+        "colors": ["#F25C78", "#FFD166", "#5BC0EB", "#9BE564"],
+        "count": 90,
+        "speed": 0.16,
+        "sway": 0.03,
+        "size": 7,
+        "length": 1.4
+    }
+}

@@ -1,0 +1,12 @@
+{
+    "id": "census_night",
+    "name": "Census Night",
+    "scene": "Night",
+    "picture": "census_night.png",
+    "text": "The city counted everybody this week, and the organization has copied the forms. For one night your files say more than usual.",
+    "weight": 10,
+    "effects": [
+        { "type": "show_field", "field": "hobbies" },
+        { "type": "show_field", "field": "shopNotes" }
+    ]
+}

@@ -1,0 +1,13 @@
+﻿block,type,speaker,state,text,condition,effect,next
+# A bad customer. While he is in the shop fewer people come in. Be nice often enough and he changes.,,,,,,,
+start,jump,,,,like>=30,,friend
+,line,self,default,You call this a shop? I have seen better shelves in a graveyard!,,,
+,choice,,,"Have a coffee, it is free.",item:coffee,take:coffee;like+15,calm
+,choice,,,Here is 20 for the trouble.,money>=20,money-20;like+10,calm
+,choice,,,"I am sorry, we do our best.",,like+5,hmpf
+,choice,,,The door is behind you.,,like-10;flag:grumble_thrown_out,out
+calm,line,self,smile,Oh. Well. That is... decent of you.,,,end
+hmpf,line,self,default,"Hmpf. Do it better, then.",,,end
+out,line,self,default,Nobody throws ME out! I am leaving!,,,end
+friend,line,self,smile,"Do not tell anyone, but I like it here.",,,
+,line,self,smile,Take this. For all the coffee.,,money+25,end

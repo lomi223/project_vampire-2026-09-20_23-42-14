@@ -83,19 +83,26 @@ public abstract class ShopScreen
         drawings.Add(() => PackUI.DrawPicture(rect, picture));
     }
 
+    protected void AddSprite(Rect rect, Sprite sprite)
+    {
+        if (sprite != null) drawings.Add(() => PackUI.DrawSprite(rect, sprite));
+    }
+
     protected void AddMeter(Rect rect, float part, Color color)
     {
         drawings.Add(() => PackUI.DrawMeter(rect, part, UiPack.Current.panel, color));
     }
 
     // Calls addRow(item, y) for the items of the current page, and adds buttons if there are more pages
-    protected void AddList<T>(List<T> items, Action<T, float> addRow)
+    // Higher rows = fewer of them on a page
+    protected void AddList<T>(List<T> items, Action<T, float> addRow, float rowHeight = RowHeight)
     {
-        int pages = Mathf.Max(1, (items.Count + RowsPerPage - 1) / RowsPerPage);
+        int rows = Mathf.Max(1, Mathf.FloorToInt(RowsPerPage * RowHeight / rowHeight));
+        int pages = Mathf.Max(1, (items.Count + rows - 1) / rows);
         page = Mathf.Clamp(page, 0, pages - 1);
-        for (int i = 0; i < RowsPerPage && page * RowsPerPage + i < items.Count; i++)
+        for (int i = 0; i < rows && page * rows + i < items.Count; i++)
         {
-            addRow(items[page * RowsPerPage + i], ListTop + i * RowHeight);
+            addRow(items[page * rows + i], ListTop + i * rowHeight);
         }
         if (pages == 1) return;
         float y = ListTop + RowsPerPage * RowHeight + 8;

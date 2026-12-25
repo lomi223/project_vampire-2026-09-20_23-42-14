@@ -1,0 +1,15 @@
+{
+    "id": "coffee_machine",
+    "name": "Coffee Machine",
+    "description": "Turns one pack of coffee beans into 8 hot cups. Customers take them by themselves.",
+    "ItemType": "furniture",
+    "seller": "supplier",
+    "price": 450,
+    "kind": "machine",
+    "capacity": { "defaultValue": 12, "coefficient": 3 },
+    "makes": "hot_coffee",
+    "from": "coffee",
+    "amount": 8,
+    "seconds": 6,
+    "moreCustomersPerMinute": 1
+}

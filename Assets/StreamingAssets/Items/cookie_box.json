@@ -1,0 +1,29 @@
+{
+    "id": "cookie_box",
+    "name": "Box of Cookies",
+    "description": "Everybody likes a present. Watch what they do with it.",
+    "ItemType": "tool",
+    "seller": "supplier",
+    "price": 25,
+    "useText": "Give them the cookies.",
+    "usedUp": true,
+    "results": [
+        {
+            "condition": "vampire",
+            "lines": [
+                { "speaker": "self", "text": "How kind. I will... save them for later." },
+                { "text": "{shown:name} holds the box as if it were a strange animal." }
+            ],
+            "effect": "like+15",
+            "note": "did not open the cookies"
+        },
+        {
+            "lines": [
+                { "speaker": "self", "text": "Are those butter cookies?" },
+                { "text": "Three of them are gone before you can answer." }
+            ],
+            "effect": "like+15",
+            "note": "ate three cookies"
+        }
+    ]
+}

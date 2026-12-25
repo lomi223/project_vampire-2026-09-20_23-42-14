@@ -1,0 +1,10 @@
+{
+    "id": "tomato_juice",
+    "name": "Tomato Juice",
+    "description": "Just tomatoes. Some customers look disappointed.",
+    "ItemType": "goods",
+    "seller": "supplier",
+    "price": 9,
+    "sellPrice": 15,
+    "onlyIfOnShelf": true
+}

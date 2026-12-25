@@ -1,0 +1,11 @@
+{
+    "id": "sunscreen",
+    "name": "Sunscreen 500",
+    "description": "Sells best after dark, for some reason.",
+    "ItemType": "goods",
+    "seller": "supplier",
+    "price": 20,
+    "sellPrice": 30,
+    "priceImpact": 1.2,
+    "onlyIfOnShelf": true
+}

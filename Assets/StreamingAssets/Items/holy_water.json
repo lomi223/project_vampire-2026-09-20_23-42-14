@@ -1,0 +1,28 @@
+{
+    "id": "holy_water",
+    "name": "Holy Water",
+    "description": "One bottle, one splash, no doubt. Not for people you want to keep as friends.",
+    "ItemType": "tool",
+    "seller": "organization",
+    "price": 150,
+    "useText": "Splash them with holy water.",
+    "usedUp": true,
+    "results": [
+        {
+            "condition": "vampire",
+            "lines": [
+                { "text": "It hisses. A thin line of smoke climbs up to the lamp." },
+                { "speaker": "self", "text": "That was my favorite shirt." }
+            ],
+            "effect": "like-50",
+            "note": "it hissed"
+        },
+        {
+            "lines": [
+                { "speaker": "self", "text": "Did you just throw water at me?!" }
+            ],
+            "effect": "like-30",
+            "note": "only got wet"
+        }
+    ]
+}

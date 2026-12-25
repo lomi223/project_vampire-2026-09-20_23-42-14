@@ -1,0 +1,20 @@
+{
+    "id": "radio",
+    "name": "Radio",
+    "description": "Music brings in 30% more customers for 45 seconds. Then it needs a break.",
+    "ItemType": "furniture",
+    "seller": "supplier",
+    "price": 180,
+    "kind": "boost",
+    "useText": "Turn on the radio",
+    "activePicture": "radio_on.png",
+    "animation": "radio_starts",
+    "effects": [
+        {
+            "type": "more_customers",
+            "value": 1.3
+        }
+    ],
+    "seconds": 45,
+    "restSeconds": 45
+}

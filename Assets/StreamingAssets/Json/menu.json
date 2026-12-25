@@ -10,6 +10,7 @@
     "controls": [
         { "keys": "WASD / arrows", "action": "Walk in the shop" },
         { "keys": "E", "action": "Use what is next to you" },
+        { "keys": "T", "action": "Manage the staff in the shop" },
         { "keys": "1 - 9", "action": "Choose the button with this number" },
         { "keys": "Click, Space, Enter", "action": "Go on in a conversation" },
         { "keys": "Esc", "action": "Pause, or go back" },

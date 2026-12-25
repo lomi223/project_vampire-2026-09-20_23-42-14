@@ -1,0 +1,13 @@
+{
+    "id": "stolen_archive",
+    "name": "Stolen Archive",
+    "description": "Files show hobbies and how residents behave in the shop. Cheaper than asking officially.",
+    "ItemType": "upgrade",
+    "seller": "black_market",
+    "price": 1200,
+    "maxCount": 1,
+    "unlockFileFields": [
+        "hobbies",
+        "shopNotes"
+    ]
+}

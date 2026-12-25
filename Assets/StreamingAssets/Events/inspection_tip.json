@@ -1,0 +1,29 @@
+{
+    "id": "inspection_tip",
+    "name": "A Friendly Warning",
+    "scene": "Shop",
+    "picture": "inspection_tip.png",
+    "text": "A friend at the office calls: \"An inspector has your address on the list for today. Hide whatever you need to hide.\"",
+    "weight": 8,
+    "firstDay": 4,
+    "condition": "staff>=1",
+    "effects": [
+        { "type": "inspector_chance", "value": 1 }
+    ],
+    "choices": [
+        {
+            "text": "\"Lose the list.\" (300)",
+            "condition": "money>=300",
+            "effect": "money-300",
+            "stopsEvent": true,
+            "effects": [
+                { "type": "inspector_chance", "value": 0 }
+            ],
+            "result": "\"What list?\" Nobody will come today."
+        },
+        {
+            "text": "\"Thank you. We will be ready.\"",
+            "result": "Somebody will come today. Stay close to your vampires."
+        }
+    ]
+}

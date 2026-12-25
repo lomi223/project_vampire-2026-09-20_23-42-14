@@ -1,0 +1,12 @@
+{
+    "id": "field_training",
+    "name": "Field Training",
+    "description": "The organization pays 100 more for every vampire you turn in.",
+    "ItemType": "upgrade",
+    "seller": "organization",
+    "price": 700,
+    "priceIncrease": 500,
+    "maxCount": 3,
+    "stat": "bonus",
+    "levels": 1
+}

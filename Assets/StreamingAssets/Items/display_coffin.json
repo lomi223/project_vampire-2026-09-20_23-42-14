@@ -1,0 +1,11 @@
+{
+    "id": "display_coffin",
+    "name": "Display Coffin",
+    "description": "\"Decoration.\" Hides 2 vampires at once when the inspector comes.",
+    "ItemType": "furniture",
+    "seller": "supplier",
+    "price": 400,
+    "kind": "hiding_place",
+    "useText": "Into the coffin",
+    "room": 2
+}

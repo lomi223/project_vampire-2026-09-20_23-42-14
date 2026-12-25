@@ -34,11 +34,17 @@ Made with Unity 6 (`6000.6.2f1`). Characters are JSON files and dialogue is CSV 
 | Night tools that work at every door, such as a mirror or garlic | Written as JSON, see [night tools](#night-tools-json) |
 | Going from the shop to the night and back | Works. Play `Assets/Scenes/Title.unity`, see [day and night](#day-and-night) |
 | Vampire staff in the shop: more customers, stopped time, refilling, scanning | Works, see [staff](#staff) |
+| Staff window: choose jobs. Staff pictures for the shop | Works, see [staff](#staff) and [clothes for the shop](#clothes-for-the-shop) |
 | Inspector who looks for vampire staff | Works, see [inspector](#inspector) |
 | Staff needs: vampires ask for something | Works, see [staff needs](#staff-needs) |
-| Special customers, hired humans, new machines | Planned |
+| Special customers: good and bad ones, thieves, conversations in the shop | Works, see [special customers](#special-customers) |
+| Furniture to buy: freezer, ice cream machine, tip jar, radio, cat, flyers, lamp, coffin, coffee machine, cake display, aquarium, neon sign, fortune teller | Works, see [furniture](#furniture-json) |
+| Hired humans | Planned |
 | UI packs: change the look by adding a folder | Works, see [UI packs](#6-change-the-look-ui-packs) |
 | Pause menu, settings, case book, day and night title cards | Works, see [menu](#menu-and-title-cards) |
+| Special events: a festival, a power cut, a blood moon and 11 more | Works, see [special events](#special-events) |
+| Animations: walking, selling, hiding vampires, the door at night and more | Works, see [animations](#animations-json) |
+| The player's picture in JSON, and pictures drawn frame by frame for walking | Works. See [images](#images) |
 | Saving, loading, title screen | Works, see [save and load](#save-and-load) |
 | Ending scenes | Planned. The endings are only detected and shown as one line of text |
 
@@ -76,6 +82,7 @@ Night:  prepare -> investigate -> result
 - The store level limits how many customers fit inside. The level and the items on sale affect how often customers come.
 - After 3 minutes by default, or when the player interacts with the entrance, nobody new comes in. The phase ends when the customers inside are done. Interacting again sends everyone out.
 - A customer who waits in line too long leaves without paying, and the items go back to storage.
+- Special customers come now and then. Good ones tip, bring presents or attract others. Bad ones scare others away or steal. The player can talk to them, and stop a thief before the door.
 - Sometimes an inspector comes. The player must hide the vampire staff by interacting with them. A vampire who is seen costs a fine the first time, and ends the game the second time.
 
 **Result**
@@ -83,7 +90,7 @@ Night:  prepare -> investigate -> result
 - The shop has a rent, which grows with its level.
 
 **Upgrades and staff**
-- Money buys a larger store, more shelves, and things like freezers or an ice cream machine.
+- Money buys a larger store, more shelves, and furniture such as a freezer, an ice cream machine or a cat, see [furniture](#furniture-json).
 - Hired humans restock or work at the register, but they are slow.
 - Vampire staff have better stats or a special ability, such as more customers or a longer open phase.
 - Vampire staff have needs. Meeting them is optional and raises their likeability.
@@ -161,6 +168,8 @@ Assets/
     shop/                        shop phase scripts
     dialogue/                    reads and plays the CSV files
     night/                       night phase scripts
+    events/                      special events
+    animation/                   plays the motions and effects
     ui/                          UI packs, title screen, pause menu, title cards
   StreamingAssets/
     Ch/<folderName>/             one folder per character
@@ -169,10 +178,14 @@ Assets/
     Items/<id>.json              one file per item
     Items/Pictures/<id>.png      its picture
     Shop/                        pictures of furniture
+    Events/<id>.json             one file per special event
+    Events/Pictures/             their pictures
     Json/households.json         homes in the neighborhood
     Json/gameDefaults.json       starting values and level bonuses
     Json/shopLayout.json         floor and furniture of each shop level
     Json/menu.json               title screen, pause menu, default settings, controls page, title cards
+    Json/animations.json         how things move, and what flies up when something happens
+    Effects/                     pictures for effects, such as the coin
     Dialogue/<dialogueId>.csv    one file per conversation
     UiPacks/<pack>/              pictures and colors of the UI
 ```
@@ -183,6 +196,7 @@ Every character is a `CharacterInfo`. `CharacterType` in the JSON decides which 
 
 ```
 CharacterInfo        folderName, name, isVampire, shopEffects, Images
+  PlayerInfo         "player"     the player in the shop
   CustomerInfo       "customer"   shop phase
   ResidentInfo       "resident"   night phase
   NpcInfo            "npc"        story only
@@ -202,14 +216,18 @@ ItemInfo             id, name, description, seller, price, priceIncrease, maxCou
   ToolInfo           "tool"       used at night or given to staff, such as a hand mirror, the emergency button or a blood bag
   SerumInfo          "serum"      raises a stat once taken
   UpgradeInfo        "upgrade"    works as soon as it is bought
+  IngredientInfo     "ingredient" used up by a machine in the shop
+  FurnitureInfo      "furniture"  stands in the shop once it is bought, see "Furniture" below
 ```
 
-- `seller` is `supplier`, `organization` or `black_market`.
+- `seller` is `supplier`, `organization` or `black_market`. `machine` means that nobody sells it, because a machine in the shop makes it.
+- Goods with `storedIn` need that furniture, e.g. `"storedIn": "freezer"`. Customers only ask for them once the player has it.
+- `onlyIfOnShelf` `true` means that customers only want these goods while they are on a shelf. Nobody asks for them or misses them before that. Use it for everything that is not a basic food, or customers want so many things that they find nothing.
 - `priceIncrease` is added to the price for each one the player already has or used. `maxCount` 0 means no limit.
 - `picture` is a file in `Items/Pictures/`. Left out, it is `<id>.png`. The pictures there are 128 x 128 pixels.
 - `priceImpact` is how much customers care about the price of these goods: 1 is normal, 2 is twice as much, 0 is not at all. Left out, it is 1.
 - A serum needs a `stat`. An upgrade needs a `stat`, `unlockFileFields` (what resident files show), or both.
-- `stat` is `speed`, `charm` (more likeability at a resident's first visit) or `filesPerNight`, and `levels` is how many levels it adds.
+- `stat` is `speed`, `charm` (more likeability at a resident's first visit), `filesPerNight`, `bargain` (lower prices at the supplier) or `bonus` (more money for each vampire turned in), and `levels` is how many levels it adds.
 - A customer's `itemIds` must be ids of goods.
 - A tool with `results` can be used at any door at night, see [night tools](#night-tools-json).
 
@@ -276,6 +294,95 @@ The saves are JSON files that can be opened and changed. On Windows they are in 
 
 `SaveGames` (in `manager/`) does all of this. **New data** that has to be saved goes in `GameState` or `PlayerState` as a public field of a simple type, and is then saved by itself. Old saves get the default value for it. If old saves can not work anymore, raise `Version` in `SaveGames`.
 
+### Special events
+
+Some days and nights are special: a festival fills the shop, the power goes out, or the moon is red. **An event is one JSON file in `StreamingAssets/Events/`**, so a new one needs no code. The easiest way is to copy a file that is already there.
+
+```json
+{
+    "id": "power_cut",
+    "name": "Power Cut",
+    "scene": "Shop",
+    "picture": "power_cut.png",
+    "text": "The lights will be off for a while around noon.",
+    "from": 0.35,
+    "to": 0.65,
+    "startText": "The lights go out!",
+    "effects": [
+        { "type": "customers", "value": 0.7 }
+    ],
+    "choices": [
+        { "text": "Rent a generator (150)", "condition": "money>=150", "effect": "money-150", "stopsEvent": true, "result": "It is loud, but the lights stay on." },
+        { "text": "Light a candle and wait", "result": "It will be dark." }
+    ],
+    "light": "#2A3050",
+    "lamp": 2.5
+}
+```
+
+**To try an event at once,** give it `"days": [1]` and start a new game.
+
+**When it happens.** The seed and the day decide, at most one event for each day and one for each night.
+
+| Field | Meaning |
+| --- | --- |
+| `scene` | `Shop` or `Night` |
+| `weight` | How often it is chosen, compared with the other events. Left out, it is 10. 0 = never by chance |
+| `firstDay`, `lastDay` | Not before or after this day. 0 = no limit |
+| `days` | Happens on exactly these days, and on no others |
+| `mustHappen` | `true` = happens as soon as everything else fits, without luck. For story events |
+| `once` | `true` = only one time in a game |
+| `waitDays` | Days before it can come again. Left out, it is 3 |
+| `condition` | The same as in [dialogue](#conditions), such as `flag:kept_crate` or `staff>=1` |
+
+**What it does.**
+
+| Field | Meaning |
+| --- | --- |
+| `effect` | Happens at once, the same as in [dialogue](#effects): `money+200; give:bread; flag:name` |
+| `effects` | Changes the rules for this day or night, see the next table |
+| `choices` | Up to 4 answers. Each has a `text` and can have `condition`, `effect`, `effects`, `result` (shown afterwards) and `stopsEvent` (`true` = the event itself does not happen). One choice must have no condition |
+| `from`, `to` | Only a part of the opening time: 0 is the start, 1 the end. Left out, the whole day. Only in the shop |
+| `startText`, `endText` | Shown when that part begins and ends |
+
+Conditions and effects that need a person, such as `like`, `clue` or `sign`, do not work here. A choice can set a flag that a later event asks for: `grey_coat` and `crate_opens` do this.
+
+| `type` in `effects` | `value` | Scene |
+| --- | --- | --- |
+| `customers`, `customer_limit`, `customer_speed`, `patience` | Multiplied: 1.5 = 50% more | Shop |
+| `max_items` | Added to the most items one customer wants | Shop |
+| `crave` | 0.5 = half of all wishes are this `item` | Shop |
+| `pay_more` | Multiplied: 1.5 = 50% more feels like the normal price. With `item`, only for this item | Shop |
+| `buy_price` | Multiplied: 0.6 = orders cost 40% less. With `item`, only for this item | Both |
+| `open_time` | Seconds, added. Below 0 = shorter | Shop |
+| `rent`, `staff_speed`, `player_speed` | Multiplied | Shop |
+| `inspector_chance` | 0 = no inspector today, 1 = comes for sure. Never before `inspector.firstDay` | Shop |
+| `files`, `vampires` | Added: more files, or more files that belong to a vampire | Night |
+| `visit_limit` | The most doors tonight | Night |
+| `like` | Added to the likeability at every door | Night |
+| `salary`, `bonus`, `fine` | Multiplied | Night |
+| `show_field` | No value, but a `field` that all files show tonight, such as `hobbies` | Night |
+
+**How it looks.**
+
+| Field | Meaning |
+| --- | --- |
+| `picture` | A file in `Events/Pictures/`, 480 x 300 pixels |
+| `light` | A color over the shop, or over the night background |
+| `lamp` | Radius of a lamp around the player, for a dark shop |
+| `weather` | Things that fall behind the shop: `colors`, `count`, `speed` (below 0 = they rise), `sway`, `size`, `length` (1 = square, 18 = rain), `soft` (`true` = soft edges, for fog) |
+| `moment` | An animation when it begins, a name from `moments` in `Json/animations.json` |
+
+How often events come is in `events` in `gameDefaults.json`. A save is made before the event, so loading brings the same event again and the player can answer differently.
+
+| Script (in `manager/events/`) | Job |
+| --- | --- |
+| `DayEvent` | The fields above and their checks. `EventEffect.Kinds` lists the types |
+| `GameEvents` | Loads the files, chooses the event and gives the rules their numbers |
+| `EventView`, `EventLook` | The window and its choices, the light and the weather |
+
+**A new type of effect** is one line in `EventEffect.Kinds`, and one `GameEvents.Factor("type")`, `Sum` or `Get` where the game uses the value.
+
 ### Shop scripts
 
 | Script | Job |
@@ -285,13 +392,16 @@ The saves are JSON files that can be opened and changed. On Windows they are in 
 | `ShopDay` | The rules: phases, timer, who comes, sales, rent and bills. Does not touch the scene |
 | `ShopManager` | Connects the rules to the scene and creates customers |
 | `ShopObject` | Main class of `Shelf`, `Counter`, `ShopComputer` and `Entrance` |
-| `ShopScreen` | Main class of the windows: `ComputerScreen` and `ShelfScreen` |
+| `ShopScreen` | Main class of the windows: `ComputerScreen`, `ShelfScreen` and `StaffScreen` |
 | `ShopLayout`, `ShopCamera` | Floor and furniture of the shop level, and a camera that shows all of it |
 | `ShelfDisplay` | The goods standing on a shelf |
 | `GamePictures` | Loads pictures of items and furniture |
 | `ShopCustomer`, `ShopPlayer` | Movement and actions |
+| `SpecialVisit`, `CustomerReaction` | Which special customers come today, and what a customer says or causes |
+| `TalkView` | The conversation with a customer on the screen |
 | `ShopMap`, `GridPath` | Where people can walk, and the shortest way |
-| `CharacterSprites` | Turns a character's picture into a sprite |
+| `CharacterSprites` | Turns the frames of a character's picture into sprites |
+| `WalkPicture` | Chooses the picture of someone who walks or stands |
 | `ShopTestUI` | The screen. Click a button or press its number |
 
 **Try it:** open `Assets/Scenes/Title.unity`, or go straight to the shop with `Assets/Scenes/Shop.unity`, and press Play. WASD moves, E interacts, a click chooses a button. Saving a script during Play mode breaks the running game, so stop and press Play again.
@@ -335,11 +445,60 @@ To build the test scene again, delete it and use the menu Tools > Vampire > Buil
 ```
 
 - (0, 0) is the front corner. `x` grows to the back right and `y` to the back left.
+- `"type": "furniture"` is a place for something the player can buy. `id` is the id of the item. The first level with a place for it is the level at which it can be bought, and every later level needs a place too.
 - A shelf `id` that is not in the scene makes a new shelf. The goods are saved under this `id`, so keep it the same in all levels.
 - `picture` is a file in `StreamingAssets/Shop/`: 128 pixels wide, with the middle of the floor tile 32 pixels above the bottom edge.
 - Leave a free cell in front of the counter and beside every shelf.
 - Furniture that is in the scene but not in the file stays where it is.
 - Without the file, the shop stays as it is in the scene.
+
+#### Furniture (JSON)
+
+Each piece of furniture is an item in `StreamingAssets/Items/` with `"ItemType": "furniture"`. The player buys it once, in the Furniture tab of the computer and before opening. It then stands at its place in [shopLayout.json](#the-size-of-the-shop). For a new one, add the item, a picture `Shop/<id>.png`, and a place in every level from the first one on. No code is needed.
+
+`kind` decides what it does:
+
+| `kind` | What E does | Fields |
+| --- | --- | --- |
+| `storage` | A shelf for goods with `storedIn` | `capacity` (grows with the shop level) |
+| `machine` | Turns one ingredient into goods, which customers take by themselves | `makes`, `from`, `amount`, `seconds`, `capacity` |
+| `boost` | Switches its `effects` on for a while | `effects`, `seconds`, `restSeconds`, `usesPerDay`, `costPerUse`, `useText`, `stopText`, `activePicture`, `animation` |
+| `tips` | Takes out the tips | `chance` (0.25 = for 25% of the items), `part` (of the price), `room` (most money in it) |
+| `hiding_place` | Hides several vampires from the inspector at once | `room`, `useText` |
+
+```json
+{
+    "id": "radio",
+    "name": "Radio",
+    "description": "Music brings in 30% more customers for 45 seconds. Then it needs a break.",
+    "ItemType": "furniture",
+    "seller": "supplier",
+    "price": 180,
+    "kind": "boost",
+    "useText": "Turn on the radio",
+    "activePicture": "radio_on.png",
+    "animation": "radio_starts",
+    "effects": [
+        { "type": "more_customers", "value": 1.3 }
+    ],
+    "seconds": 45,
+    "restSeconds": 45
+}
+```
+
+- `effects` types are `more_customers`, `patience` (time in line), `buy_chance` (accepting a price) and `staff_speed`. Everything is multiplied by `value`, so 1.3 is 30% more and 0.85 is 15% less.
+- `seconds` 0 means that it stays on until the player uses it again, like the lamp. `usesPerDay` 0 means no limit.
+- `moreCustomersPerMinute` works for every kind, all day and without pressing E.
+- `animation` is a moment in `Json/animations.json`.
+- Boosts only work while the shop is open. Tips left in the jar are taken out at the end of the day. A machine finishes what it started.
+- Goods in a freezer or machine are saved like goods on a shelf. Vampires who restock refill a freezer, but do not start machines.
+
+| Script | Job |
+| --- | --- |
+| `FurnitureClass.cs` | The kinds and their checks |
+| `FurnitureDay` | The rules: boosts, machines and tips. Part of `ShopDay` |
+| `BoostFurniture`, `ShopMachine`, `TipJar`, `HidingPlace` | What E does. A freezer is a normal `Shelf` |
+| `MachineScreen` | The window of a machine |
 
 #### Staff
 
@@ -350,10 +509,17 @@ A signed vampire helps with their `shopEffects`, see [the list](#shop-effects).
 - A vampire who restocks refills shelves from the storage, also before opening. The player still buys the goods and chooses what each shelf holds.
 - Staff costs nothing for now.
 
+**The staff window:** press T, or click Manage in the staff list on the right. It shows what everybody is doing, how much they like you and what they ask for.
+
+- Each job of a vampire can be switched on and off at any time. What they are doing right now is finished first.
+- The choices are kept in `CharacterState` (`stoppedJobs`), so they are saved with the game.
+- **To add a new job:** add it to `ShopEffect.Types` and `ShopEffect.Jobs`, and write the work in `ShopStaff`. The window gets its button by itself.
+
 | Script | Job |
 | --- | --- |
 | `ShopEffect` in `CharacterClass.cs` | The kinds of effects and their checks |
 | `ShopDay` | Uses `more_customers` and `stop_time` |
+| `StaffScreen` | The staff window |
 | `ShopStaff` | The two jobs. `ShopManager` creates one for each vampire with a job |
 | `ShopWalker` | Main class of `ShopStaff`, `ShopCustomer` and `ShopInspector` |
 | `StaffNeed` | Who asks for what today |
@@ -444,6 +610,7 @@ Levels start at 0, so a new game uses exactly `defaultValue`. Set `coefficient` 
 | `player.startMoney` | 1000 * | | |
 | `player.speed` (Unity units per second) | 5 * | +0.2 * | speed serums taken |
 | `player.charm` (extra likeability at the first visit) | 0 * | +5 * | charm serums taken |
+| `player.bargain` (0.1 = everything from the supplier costs 10% less) | 0 * | +0.1 * | bargain serums taken |
 | `shop.startLevel` | 0 * | | |
 | `shop.maxLevel` (0 = no limit) | 5 * | | |
 | `shop.upgradePrice` (price of the next level) | 300 * | +300 * | shop |
@@ -461,6 +628,9 @@ Levels start at 0, so a new game uses exactly `defaultValue`. Set `coefficient` 
 | `customer.lookSeconds` (time at each shelf) | 1.5 * | | |
 | `customer.patienceSeconds` (longest wait in line) | 30 * | | |
 | `customer.emptyShelfRate` (0.5 = half as many come if the shelves have nothing they want) | 0.5 * | | |
+| `specialCustomers.mostPerDay` (0 = none) | 2 * | | |
+| `specialCustomers.talkSeconds` (someone with a conversation waits this long before leaving) | 15 * | | |
+| `specialCustomers.thiefSpeed` (how fast a thief runs to the door, 1 = as fast as they walk) | 0.8 * | | |
 | `staff.speed` (Unity units per second) | 2 * | | |
 | `staff.restockSeconds` (time to refill one shelf) | 2 * | | |
 | `staff.scanSeconds` (time to scan one item) | 1.5 * | | |
@@ -483,10 +653,15 @@ Levels start at 0, so a new game uses exactly `defaultValue`. Set `coefficient` 
 | `night.filesPerNight` | 3 * | +1 * | upgrades bought |
 | `night.salaryPerNight` | 500 * | | |
 | `night.bonusPerVampire` (for each one turned in that night) | 300 * | | |
+| `night.bonusIncrease` (added to that bonus for each level of the stat `bonus`) | 100 * | | |
 | `night.finePerHuman` | 1000 * | | |
 | `night.humansUntilFired` (in the whole game, 0 = never) | 3 * | | |
 | `night.strongVampiresToEnd` (0 = the story never ends) | 5 | | |
 | `night.canRetryAfterDeath` | false | | |
+
+| `events.shopChance` (0.4 = a special event on 40% of the days, 0 = only events with `days` or `mustHappen`) | 0.4 * | | |
+| `events.nightChance` (the same for the nights) | 0.35 * | | |
+| `events.firstDay` (no event by chance before) | 2 * | | |
 
 \* Placeholder, not decided yet.
 
@@ -503,11 +678,15 @@ int rent = GameDefaults.Current.shop.rentPerDay.CountAtLevel(GameState.Current.s
 
 | Without code | Needs code |
 | --- | --- |
-| Characters, pictures, homes | A new `CharacterType` |
+| Characters, the player, their pictures and walking animations, homes | A new `CharacterType` |
 | Items, their pictures, prices, serums, upgrades | A new `ItemType` or stat |
+| Special customers: when they come, what they want, say and cause | A new moment for a reaction |
 | How much prices matter, what customers say about them | Another reason to buy or not to buy |
-| Size of the shop, number and place of shelves | New kinds of furniture |
+| Size of the shop, number and place of shelves | |
+| Furniture to buy, what it costs, makes and boosts | A new `kind` of furniture, or a new type of boost |
+| Animations, effects, and how fast text appears | An animation for something that has no moment yet |
 | Starting values and level bonuses | A new value |
+| Special events, their choices, chains of events, light and weather | A new type of effect |
 | Dialogue, choices, deaths, unlocks and when story characters appear | A new kind of condition or effect |
 | Night tools, what they do, and how one character reacts to them | A tool that works outside a conversation |
 | Which shop effects a vampire has, and how strong they are | A new kind of shop effect |
@@ -535,7 +714,7 @@ Notes for JSON:
 | --- | --- | --- |
 | `folderName` | yes | Name of the character's folder |
 | `name` | yes | Name shown in the game |
-| `CharacterType` | yes | `customer`, `resident` or `npc` |
+| `CharacterType` | yes | `player`, `customer`, `resident` or `npc` |
 | `isVampire` | no | `true` or `false`. Any type can be a vampire |
 | `shopEffects` | no | What the vampire does as staff. Leave it out if they can not help, see [below](#shop-effects) |
 | `needs` | no | Item ids a vampire with a job may ask for, such as `["milk", "blood_bag"]`. Empty means they never ask |
@@ -558,10 +737,62 @@ A character with an unknown `type`, or without a `value` or time where one is ne
 
 | Field | Required | Meaning |
 | --- | --- | --- |
-| `isSpecial` | no | `true`: starts dialogue. `false`: brings items to scan |
 | `SpawnWeight` | normal customer | Whole number above 0. Higher means they come more often |
 | `itemIds` | normal customer | Items they may buy, such as `["bread", "milk"]` |
-| `dialogueId` | special customer | Their conversation |
+| `itemsWanted` | no | Always wants this many items. Left out: `buyChance` and `maxItems` in `gameDefaults.json` decide |
+| `speed` | no | 1.5 = walks 50% faster. Left out: 1 |
+| `patience` | no | 2 = waits twice as long in line. Left out: 1 |
+| `priceImpact` | no | 0.5 = cares half as much about high prices, 0 = not at all. Left out: 1 |
+| `tip` | no | 0.2 = pays 20% more than the price |
+| `steals` | no | `true` = takes the items and runs to the door |
+| `reactions` | no | What they say and cause, see [reactions](#reactions) |
+| `isSpecial` | no | `true` for a [special customer](#special-customers) |
+
+#### Special customers
+
+A special customer comes at most once a day, on top of the normal ones. They do not use `SpawnWeight`. They can use every field above, and these:
+
+| Field | Required | Meaning |
+| --- | --- | --- |
+| `chancePerDay` | yes | 0.3 = comes on 30% of the days, 1 = every day. Someone with 1 is chosen first |
+| `appearCondition` | no | When they can come, written like a [condition](#conditions), such as `day>=3;!flag:finn_gave_up`. Empty means always |
+| `dialogueId` | this or `itemIds` | Their [conversation](#5-write-dialogue-csv). The player starts it with E, once per visit. Time stands still while they talk |
+| `leavesAfterTalk` | no | `true` = goes to the door right after the conversation |
+
+`specialCustomers` in `gameDefaults.json` limits how many come on one day. The same seed always gives the same visits.
+
+The name of someone who can be talked to is above their head. In the shop, `visits` counts how often they came, also when the player did not talk to them. `report`, `sign` and `die` do not work in the shop, and tools can not be used there.
+
+The samples, all ready to copy:
+
+| Folder | What happens |
+| --- | --- |
+| `sample_plum` | Good: slow and patient, tips, brings garlic from the third visit on |
+| `sample_bell` | Good or bad: a critic. More customers come if he gets what he wants, fewer if not. From day 3 |
+| `sample_finn` | Bad: a thief. Catch him with E before he reaches the door. After the third time he gives up. From day 2 |
+| `sample_grumble` | Bad at first: half as many customers come while he is inside. Talk to him, and he becomes a friend if the player stays nice |
+| `sample_corvin` | Placeholder story: the regular who may be the vampire king or a strong vampire. From day 2. His talks end with `flag:corvin_trusts_you`, which nothing uses yet |
+
+#### Reactions
+
+A reaction is what a customer says or causes at one moment:
+
+```json
+"reactions": [
+    { "when": "caught", "condition": "like>=20", "lines": ["Three times! I give up."], "effect": "money+30;flag:finn_gave_up" },
+    { "when": "caught", "lines": ["Ow! Fine, take it back!"], "effect": "money+30;like+10" },
+    { "when": "paid", "lines": ["Five stars!"], "customerRate": 1.8, "rateSeconds": 60 }
+]
+```
+
+| Field | Meaning |
+| --- | --- |
+| `when` | The moment: `enter`, `soldOut`, `tooExpensive`, `paid`, `tiredOfWaiting`, `steal`, `caught`, `escape` or `leave` |
+| `condition` | Same as in [dialogue](#conditions). Empty means always. Only the first reaction that fits the moment happens |
+| `lines` | One of them is said. `soldOut` and `tooExpensive` can use `{item}` and `{price}` |
+| `effect` | Same as in [dialogue](#effects) |
+| `customerRate` | 1.5 = 50% more customers come, 0.5 = half as many |
+| `rateSeconds` | How long `customerRate` works. Left out: until this customer has left |
 
 ### Extra fields for a resident
 
@@ -609,7 +840,54 @@ Each entry in `Images` is one `state`, such as `default` or `smile`. A character
 
 Each frame has `x` and `y` (its bottom left corner, in pixels), `width` and `height` (above 0), and `durationInSeconds` (above 0 for an animation, 0 for a still picture).
 
-`x` and `y` count from the bottom left corner of the picture: `x` to the right, `y` to the top. For now only the first frame is shown, animation is not coded yet.
+`x` and `y` count from the bottom left corner of the picture: `x` to the right, `y` to the top. An animation starts again after its last frame. `speed` in `Json/animations.json` makes all of them faster or slower.
+
+Every character needs the state `default`. In the shop, 160 pixels are as wide as one floor tile, and the middle of the bottom edge of a frame stands on the floor.
+
+#### Walking
+
+The player, customers, vampire staff and the inspector use these states in the shop. All of them are optional.
+
+| State | Shown while they walk |
+| --- | --- |
+| `walk` | In every direction that has no state of its own |
+| `walk_right`, `walk_left` | To that side, also diagonally. If only one of them exists, the other side is its mirror image |
+| `walk_up`, `walk_down` | Straight up or down the screen. In practice only the player does this, everybody else follows the tiles |
+
+Without any of these, the `default` picture hops along. How the picture moves as a whole is the moment `person_walks` in `animations.json`. Someone with a walking picture uses `person_walks_drawn` instead, which has no motion, because their legs already move.
+
+```json
+{
+    "state": "walk",
+    "isAnimation": true,
+    "spriteSheetFileName": "default.png",
+    "frames": [
+        { "x": 128, "y": 0, "width": 128, "height": 256, "durationInSeconds": 0.13 },
+        { "x": 256, "y": 0, "width": 128, "height": 256, "durationInSeconds": 0.13 }
+    ]
+}
+```
+
+Examples: `sample_customer` has `walk`, `sample_vera` has only `walk_right`, and `player` has three directions.
+
+#### Clothes for the shop
+
+A character with the state `InShop` looks different in the shop than at night, so staff are easy to recognize. `default` and the other states are still used at the door and in conversations.
+
+| State | Used instead of |
+| --- | --- |
+| `InShop` | `default` |
+| `InShop_walk`, `InShop_walk_right`, `InShop_walk_left`, `InShop_walk_up`, `InShop_walk_down` | The same state without `InShop_`. All optional |
+
+Someone with `InShop` never uses the normal walking states in the shop, so their clothes do not change while they walk. Without any `InShop_walk` state, the `InShop` picture hops along. Without `InShop`, nothing changes.
+
+Examples: `sample_vera` and `sample_nora` have `InShop` and `InShop_walk_right` in `in_shop.png`. The windows of the shop use these pictures too.
+
+#### The player
+
+The player is the folder `Ch/player`, with `"CharacterType": "player"`. Replace `player.png` or change the frames in `player.json` to change how they look. There must be exactly one character of this type. If it is missing or broken, the Console says so and the player keeps the old picture from the scene, `Assets/Obj/shop/player.png`.
+
+How fast the player walks is `player.speed` in `Json/gameDefaults.json`.
 
 ### Example: a vampire resident
 
@@ -708,7 +986,7 @@ What happens:
 | `block` | Name of the block. Fill it in on the first row only. An empty cell belongs to the block above |
 | `type` | `line`: someone speaks. `choice`: a button for the player. `jump`: shows nothing and only moves to `next` |
 | `speaker` | `self` for whoever this conversation belongs to, a `folderName` for another character, `player`, or empty for narration |
-| `state` | Which picture to show, a `state` from `Images`. Empty keeps the current one |
+| `state` | Which picture to show, a `state` from `Images`. Empty keeps the current one. For a line without a character it is a [moment](#animations-json) to play, such as `door_opens` or `door_closes` |
 | `text` | What is shown |
 | `condition` | When the row is used. Empty means always |
 | `effect` | What happens after the line is clicked or the choice is picked |
@@ -728,6 +1006,8 @@ Separate several conditions or effects with `;`. All conditions must be true. Fo
 | `item:ancient_contract` | The player has the item |
 | `tool:hand_mirror` | The player used this [tool](#night-tools-json) on this resident, now or on an earlier visit |
 | `serums>=3` | The player took 3 or more serums |
+| `staff>=1` | At least one vampire works for the player |
+| `money>=100` | The player has 100 or more |
 | `vampire` | This resident is a vampire. Only for files that humans and vampires share |
 | `once` | This choice was not picked yet during this visit |
 
@@ -738,6 +1018,7 @@ Numbers can use `>=`, `<=`, `>`, `<` or `=`. Put `!` in front of `clue`, `flag`,
 | Write | What it does |
 | --- | --- |
 | `like+10`, `like-10` | Changes this resident's likeability |
+| `money+50`, `money-50` | Gives or takes money. Check `money>=50` first. The shop's result shows it under "Tips and deals", the night's result does not show it |
 | `clue:age` | Writes what the resident said about their age into their file. Works for humans too |
 | `flag:name`, `!flag:name` | Sets or clears a flag. The whole story shares flags, so give them clear names |
 | `give:item`, `take:item` | Adds or removes one item |
@@ -852,6 +1133,12 @@ Each result has:
 | `garlic_sample` | supplier | Cheap, but some humans can not stand garlic either |
 | `survey_form` | organization | Gives age, household size and hobbies at once |
 | `blood_bag` | supplier | A vampire likes the player a lot more. A human is horrified |
+| `cookie_box` | supplier | Everybody likes it. Most vampires do not eat them, but Nora does |
+| `thermometer` | organization | Vampires are cold. Needs some likeability, and a human who comes from the garden is cold too |
+| `uv_lamp` | organization | Works on everybody, but costs a lot of likeability |
+| `holy_water` | organization | Cheap and sure, used up, and nearly ruins the friendship. Deadly with a strong vampire such as Vera |
+| `photo_album` | black_market | Vampires know people from 1890. Everybody likes to look at it |
+| `vintage_wine` | black_market | A lot of likeability, for example before the ancient contract |
 
 ### Change the format
 
@@ -864,10 +1151,10 @@ Each result has:
 | An effect that ends the visit, like `sign` | `EndEffects` in `DialogueTerm.cs`, a case in `Conversation.ApplyEffects`, and what `NightShift` does with the result |
 | A new column or a new `type` | `DialogueFile.ReadRow` reads it, `Conversation` uses it |
 
-For example, these two lines add `money>=100` and `money+50`:
+For example, these two lines are all that `money>=100` and `money+50` need:
 
 ```csharp
-{ "money", (state, character) => state.player.money },                      // in NumberConditions
+{ "money",  (state, character) => state.player.money },                     // in NumberConditions
 { "money", (state, character, number) => state.player.money += number },    // in NumberEffects
 ```
 
@@ -930,6 +1217,65 @@ Backgrounds fill the screen and are cut at the sides if they have another shape.
 
 ---
 
+### Animations (JSON)
+
+`StreamingAssets/Json/animations.json` has everything that moves. Animations are only for the eyes. They never change what happens in the game, and they stand still in the pause menu.
+
+| Field | Meaning |
+| --- | --- |
+| `speed` | 1 = normal, 2 = twice as fast, 0 = no animations at all |
+| `lettersPerSecond` | How fast the text of a conversation appears, 0 = all at once. A click shows the rest |
+| `motions` | Movements with a name, such as `hop` or `shake` |
+| `moments` | Things that happen in the game, such as `item_sold`, and what is shown then |
+
+**A motion** is a list of `keys`. Each key says how the picture looks `at` that many seconds, and the game fills in everything between them. All values are differences from standing still, so leave out what does not change. `"loops": true` starts it again and again.
+
+```json
+{
+    "name": "hop",
+    "keys": [
+        { "at": 0 },
+        { "at": 0.1, "y": 0.25, "stretchX": -0.08, "stretchY": 0.1 },
+        { "at": 0.3 }
+    ]
+}
+```
+
+| Key field | Meaning |
+| --- | --- |
+| `x`, `y` | To the right and up. 1 is one floor tile in the shop, or 100 pixels in a window |
+| `stretchX`, `stretchY` | 0.2 = 20% larger, -0.5 = half as large |
+| `turn` | Degrees to the left |
+| `fade` | 0 = visible, 1 = invisible |
+
+**A moment** has the `motion` of the person or thing itself, a `flashColor` for the whole screen, and `effects` that fly up from there. All three can be left out. To switch a moment off, keep only its `name`.
+
+```json
+{
+    "name": "customer_paid",
+    "motion": "hop",
+    "effects": [
+        { "picture": "heart.png", "motion": "float_up", "size": 24, "height": 1.3 }
+    ]
+}
+```
+
+| Effect field | Meaning |
+| --- | --- |
+| `picture` | A file in `StreamingAssets/Effects`, or `{item}` for the picture of the item |
+| `text`, `color` | Words instead of a picture. `{value}` is filled in by the game, such as the price |
+| `isStamp` | `true` = the text gets a frame like a rubber stamp |
+| `motion` | Also decides how long the effect is there |
+| `size`, `height` | Height in pixels, and how far above the feet it starts (1 = one floor tile) |
+| `count`, `spread`, `delay` | How many, how far to the sides, and seconds before the first one and between them |
+| `fliesToTarget` | `true` = flies to the other person or thing, such as from the shelf to the customer |
+
+In a dialogue CSV for the night, a line without a character can play a moment: write its name in the `state` column. `door_opens` and `door_closes` also move the door. It opens by itself when somebody speaks.
+
+A new moment in code is one line, `GameAnimations.Play("cat_petted", cat);`, and an entry with that name in the file. More examples are at the top of `GameAnimations.cs`.
+
+---
+
 ## 7. Still to decide
 
 **Open questions**
@@ -940,9 +1286,8 @@ Backgrounds fill the screen and are cut at the sides if they have another shape.
 - What are the real numbers for the placeholders in `gameDefaults.json`?
 
 **Ideas, not decided**
-- A regular customer turns out to be the vampire king or the first strong vampire.
+- A regular customer turns out to be the vampire king or the first strong vampire. `sample_corvin` is a placeholder for this.
 - A former agent who knows the secret tells part of the story.
-- Special customers: good ones buy more or sell special items, bad ones steal or break things.
 - Some items sell better or worse for a while.
 
 **Suggestions from Claude, not accepted yet**

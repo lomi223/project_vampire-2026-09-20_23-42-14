@@ -9,7 +9,14 @@
                 { "type": "shelf", "id": "shelf_3", "x": 6, "y": 7 },
                 { "type": "counter", "x": 7, "y": 3 },
                 { "type": "computer", "x": 7, "y": 1, "picture": "computer.png" },
-                { "type": "entrance", "x": 0, "y": 0 }
+                { "type": "entrance", "x": 0, "y": 0 },
+                { "type": "furniture", "id": "freezer", "x": 0, "y": 5 },
+                { "type": "furniture", "id": "radio", "x": 7, "y": 5 },
+                { "type": "furniture", "id": "tip_jar", "x": 7, "y": 2 },
+                { "type": "furniture", "id": "shop_cat", "x": 0, "y": 3 },
+                { "type": "furniture", "id": "floor_lamp", "x": 5, "y": 0 },
+                { "type": "furniture", "id": "flyer_stand", "x": 3, "y": 0 },
+                { "type": "furniture", "id": "coffee_machine", "x": 7, "y": 7 }
             ]
         },
         {
@@ -22,7 +29,17 @@
                 { "type": "shelf", "id": "shelf_4", "x": 7, "y": 8 },
                 { "type": "counter", "x": 8, "y": 3 },
                 { "type": "computer", "x": 8, "y": 1, "picture": "computer.png" },
-                { "type": "entrance", "x": 0, "y": 0 }
+                { "type": "entrance", "x": 0, "y": 0 },
+                { "type": "furniture", "id": "freezer", "x": 0, "y": 4 },
+                { "type": "furniture", "id": "display_coffin", "x": 0, "y": 6 },
+                { "type": "furniture", "id": "ice_cream_machine", "x": 8, "y": 8 },
+                { "type": "furniture", "id": "radio", "x": 8, "y": 5 },
+                { "type": "furniture", "id": "tip_jar", "x": 8, "y": 2 },
+                { "type": "furniture", "id": "shop_cat", "x": 0, "y": 3 },
+                { "type": "furniture", "id": "floor_lamp", "x": 5, "y": 0 },
+                { "type": "furniture", "id": "flyer_stand", "x": 3, "y": 0 },
+                { "type": "furniture", "id": "coffee_machine", "x": 6, "y": 6 },
+                { "type": "furniture", "id": "aquarium", "x": 3, "y": 5 }
             ]
         },
         {
@@ -36,7 +53,19 @@
                 { "type": "shelf", "id": "shelf_5", "x": 9, "y": 7 },
                 { "type": "counter", "x": 9, "y": 3 },
                 { "type": "computer", "x": 9, "y": 1, "picture": "computer.png" },
-                { "type": "entrance", "x": 0, "y": 0 }
+                { "type": "entrance", "x": 0, "y": 0 },
+                { "type": "furniture", "id": "freezer", "x": 0, "y": 5 },
+                { "type": "furniture", "id": "display_coffin", "x": 0, "y": 7 },
+                { "type": "furniture", "id": "ice_cream_machine", "x": 9, "y": 9 },
+                { "type": "furniture", "id": "radio", "x": 9, "y": 5 },
+                { "type": "furniture", "id": "tip_jar", "x": 9, "y": 2 },
+                { "type": "furniture", "id": "shop_cat", "x": 0, "y": 3 },
+                { "type": "furniture", "id": "floor_lamp", "x": 5, "y": 0 },
+                { "type": "furniture", "id": "flyer_stand", "x": 3, "y": 0 },
+                { "type": "furniture", "id": "coffee_machine", "x": 9, "y": 6 },
+                { "type": "furniture", "id": "aquarium", "x": 3, "y": 5 },
+                { "type": "furniture", "id": "cake_display", "x": 6, "y": 6 },
+                { "type": "furniture", "id": "neon_sign", "x": 6, "y": 0 }
             ]
         },
         {
@@ -51,7 +80,20 @@
                 { "type": "shelf", "id": "shelf_6", "x": 10, "y": 7 },
                 { "type": "counter", "x": 10, "y": 3 },
                 { "type": "computer", "x": 10, "y": 1, "picture": "computer.png" },
-                { "type": "entrance", "x": 0, "y": 0 }
+                { "type": "entrance", "x": 0, "y": 0 },
+                { "type": "furniture", "id": "freezer", "x": 0, "y": 6 },
+                { "type": "furniture", "id": "display_coffin", "x": 0, "y": 8 },
+                { "type": "furniture", "id": "ice_cream_machine", "x": 10, "y": 10 },
+                { "type": "furniture", "id": "radio", "x": 10, "y": 5 },
+                { "type": "furniture", "id": "tip_jar", "x": 10, "y": 2 },
+                { "type": "furniture", "id": "shop_cat", "x": 0, "y": 3 },
+                { "type": "furniture", "id": "floor_lamp", "x": 5, "y": 0 },
+                { "type": "furniture", "id": "flyer_stand", "x": 3, "y": 0 },
+                { "type": "furniture", "id": "coffee_machine", "x": 10, "y": 6 },
+                { "type": "furniture", "id": "aquarium", "x": 4, "y": 6 },
+                { "type": "furniture", "id": "cake_display", "x": 7, "y": 7 },
+                { "type": "furniture", "id": "neon_sign", "x": 7, "y": 0 },
+                { "type": "furniture", "id": "fortune_teller", "x": 0, "y": 4 }
             ]
         },
         {
@@ -67,7 +109,20 @@
                 { "type": "shelf", "id": "shelf_7", "x": 11, "y": 6 },
                 { "type": "counter", "x": 11, "y": 3 },
                 { "type": "computer", "x": 11, "y": 1, "picture": "computer.png" },
-                { "type": "entrance", "x": 0, "y": 0 }
+                { "type": "entrance", "x": 0, "y": 0 },
+                { "type": "furniture", "id": "freezer", "x": 0, "y": 7 },
+                { "type": "furniture", "id": "display_coffin", "x": 0, "y": 9 },
+                { "type": "furniture", "id": "ice_cream_machine", "x": 11, "y": 10 },
+                { "type": "furniture", "id": "radio", "x": 7, "y": 0 },
+                { "type": "furniture", "id": "tip_jar", "x": 11, "y": 2 },
+                { "type": "furniture", "id": "shop_cat", "x": 0, "y": 3 },
+                { "type": "furniture", "id": "floor_lamp", "x": 5, "y": 0 },
+                { "type": "furniture", "id": "flyer_stand", "x": 3, "y": 0 },
+                { "type": "furniture", "id": "coffee_machine", "x": 11, "y": 5 },
+                { "type": "furniture", "id": "aquarium", "x": 4, "y": 7 },
+                { "type": "furniture", "id": "cake_display", "x": 8, "y": 7 },
+                { "type": "furniture", "id": "neon_sign", "x": 9, "y": 0 },
+                { "type": "furniture", "id": "fortune_teller", "x": 0, "y": 5 }
             ]
         },
         {
@@ -84,7 +139,20 @@
                 { "type": "shelf", "id": "shelf_8", "x": 12, "y": 6 },
                 { "type": "counter", "x": 12, "y": 3 },
                 { "type": "computer", "x": 12, "y": 1, "picture": "computer.png" },
-                { "type": "entrance", "x": 0, "y": 0 }
+                { "type": "entrance", "x": 0, "y": 0 },
+                { "type": "furniture", "id": "freezer", "x": 0, "y": 8 },
+                { "type": "furniture", "id": "display_coffin", "x": 0, "y": 10 },
+                { "type": "furniture", "id": "ice_cream_machine", "x": 12, "y": 10 },
+                { "type": "furniture", "id": "radio", "x": 7, "y": 0 },
+                { "type": "furniture", "id": "tip_jar", "x": 12, "y": 2 },
+                { "type": "furniture", "id": "shop_cat", "x": 0, "y": 3 },
+                { "type": "furniture", "id": "floor_lamp", "x": 5, "y": 0 },
+                { "type": "furniture", "id": "flyer_stand", "x": 3, "y": 0 },
+                { "type": "furniture", "id": "coffee_machine", "x": 12, "y": 5 },
+                { "type": "furniture", "id": "aquarium", "x": 5, "y": 7 },
+                { "type": "furniture", "id": "cake_display", "x": 8, "y": 8 },
+                { "type": "furniture", "id": "neon_sign", "x": 9, "y": 0 },
+                { "type": "furniture", "id": "fortune_teller", "x": 0, "y": 6 }
             ]
         }
     ]

@@ -32,11 +32,13 @@ public class NightManager : MonoBehaviour
     private void StartNight()
     {
         SaveGames.SceneStarted(GameFlow.NightScene, GameState.Current);     // first, before anything changes the game
+        GameEvents.Start(GameFlow.NightScene, GameState.Current);
         Night = new NightShift(GameState.Current, characterManager.GetCharacters<ResidentInfo>(), characterManager.GetCharacter);
         Night.PhaseChanged += phase =>
         {
             if (Night.Ending != NightEnding.None) SaveGames.GameEnded();
         };
+        EventView.Create(GameFlow.NightScene, () => Night.Conversation != null, Night.AddFiles);
     }
 
     // Problems that only show when characters, dialogue and items are all loaded

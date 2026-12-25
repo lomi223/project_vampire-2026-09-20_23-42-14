@@ -14,6 +14,11 @@ public class NightTestUI : MonoBehaviour
     private readonly List<(string text, Action action)> options = new List<(string, Action)>();
     private bool showShop;                  // prepare: items instead of files
     private bool showTools;                 // conversation: tools instead of choices
+    private int listPage;                   // of the items or tools, when they do not fit on one page
+    private readonly DoorScene door = new DoorScene();
+    private readonly Dictionary<ResidentInfo, float> filesShownAt = new Dictionary<ResidentInfo, float>();
+    private object optionsPage;             // the options slide in when this changes
+    private float optionsShownAt;
 
     private NightShift Night => manager.Night;
     private static PlayerState Player => GameState.Current.player;
@@ -30,9 +35,17 @@ public class NightTestUI : MonoBehaviour
     {
         FillOptions();
         if (GameMenu.UsesInput()) return;
+        if (door.IsLeaving)
+        {
+            if (PressedNext()) door.Skip();
+            return;
+        }
+        CheckOptionsPage();
         if (WaitsForClick)
         {
-            if (PressedNext()) Night.Next();
+            if (!PressedNext()) return;
+            if (door.IsTyping) door.ShowWholeText();
+            else Night.Next();
             return;
         }
         for (int i = 0; i < options.Count; i++)
@@ -42,6 +55,19 @@ public class NightTestUI : MonoBehaviour
             FillOptions();
             return;
         }
+    }
+
+    void LateUpdate()
+    {
+        door.Update(Night.Conversation);
+    }
+
+    private void CheckOptionsPage()
+    {
+        object page = (Night.Phase, Night.Conversation, Night.Conversation?.Line, Night.Conversation?.Choices.Count, showShop, showTools, listPage);
+        if (page.Equals(optionsPage)) return;
+        optionsPage = page;
+        optionsShownAt = Time.time;
     }
 
     private static bool PressedNext()
@@ -73,7 +99,7 @@ public class NightTestUI : MonoBehaviour
                 int index = i;
                 options.Add((Night.Conversation.TextOf(Night.Conversation.Choices[i]), () => Night.Choose(index)));
             }
-            if (tools.Count > 0) options.Add(("(Open your bag.)", () => showTools = true));
+            if (tools.Count > 0) options.Add(("(Open your bag.)", () => { showTools = true; listPage = 0; }));
         }
         else if (Night.KilledBy != null && Night.Phase == NightPhase.Investigate)
         {
@@ -84,13 +110,13 @@ public class NightTestUI : MonoBehaviour
         else if (Night.Phase == NightPhase.Prepare)
         {
             options.Add(("Start visiting", Night.StartInvestigation));
-            options.Add(("Buy items", () => showShop = true));
+            options.Add(("Buy items", () => { showShop = true; listPage = 0; }));
         }
         else if (Night.Phase == NightPhase.Investigate)
         {
             foreach (ResidentInfo r in Night.Tonight.Where(Night.CanVisit))
                 options.Add(($"Visit {r.name}, {manager.AddressOf(r)}", () => Night.Visit(r)));
-            options.Add(("Go home", Night.GoHome));
+            options.Add((Night.VisitsLeft > Night.Tonight.Count ? "Go home" : $"Go home (doors left tonight: {Night.VisitsLeft})", Night.GoHome));
         }
         else
         {
@@ -99,34 +125,65 @@ public class NightTestUI : MonoBehaviour
         }
     }
 
+    // ---- lists with pages ----
+
+    private const int PerPage = 6;
+
+    private static int PagesOf<T>(List<T> list) => Mathf.Max(1, (list.Count + PerPage - 1) / PerPage);
+
+    private List<T> OnPage<T>(List<T> list)
+    {
+        listPage = Mathf.Clamp(listPage, 0, PagesOf(list) - 1);
+        return list.Skip(listPage * PerPage).Take(PerPage).ToList();
+    }
+
+    private void AddNextPage<T>(List<T> list)
+    {
+        int pages = PagesOf(list);
+        if (pages > 1) options.Add(($"More (page {listPage + 1} of {pages})", () => listPage = (listPage + 1) % pages));
+    }
+
     private void FillTools(List<ToolInfo> tools)
     {
-        foreach (ToolInfo tool in tools)
+        foreach (ToolInfo tool in OnPage(tools))
         {
             string text = string.IsNullOrEmpty(tool.useText) ? $"Use {tool.name}" : tool.useText;
             if (tool.usedUp) text += $" (you have {Player.HeldCount(tool.id)})";
             options.Add((text, () =>
             {
                 showTools = false;
+                door.UseTool(tool);
                 Night.UseTool(tool);
             }));
         }
+        AddNextPage(tools);
         options.Add(("(Close your bag.)", () => showTools = false));
     }
+
+    private List<ItemInfo> ItemsForSale() => Night.OpenSellers().SelectMany(ItemDatabase.GetItemsFrom).ToList();
 
     private void FillShop()
     {
         options.Add(("Back to the files", () => showShop = false));
-        foreach (string seller in Night.OpenSellers())
+        List<ItemInfo> items = ItemsForSale();
+        foreach (ItemInfo item in OnPage(items))
         {
-            foreach (ItemInfo item in ItemDatabase.GetItemsFrom(seller))
-            {
-                string price = Player.IsSoldOut(item) ? "sold out" : Player.NextPrice(item).ToString();
-                options.Add(($"{item.name}: {price}", () => Night.Buy(item)));
-            }
+            string price = Player.IsSoldOut(item) ? "sold out" : Player.NextPrice(item).ToString();
+            options.Add(($"{item.name}: {price}", () => Buy(item)));
         }
+        AddNextPage(items);
         foreach (SerumInfo serum in ItemDatabase.GetItems<SerumInfo>().Where(s => Player.HeldCount(s.id) > 0))
-            options.Add(($"Take {serum.name} (you have {Player.HeldCount(serum.id)})", () => Player.TakeSerum(serum)));
+            options.Add(($"Take {serum.name} (you have {Player.HeldCount(serum.id)})", () => TakeSerum(serum)));
+    }
+
+    private void Buy(ItemInfo item)
+    {
+        if (Night.Buy(item)) GameAnimations.PlayOnScreen("item_bought", new Vector2(400, 380), null, item);
+    }
+
+    private static void TakeSerum(SerumInfo serum)
+    {
+        if (Player.TakeSerum(serum)) GameAnimations.PlayOnScreen("serum_taken", new Vector2(400, 380), null, serum);
     }
 
     // ---- drawing ----
@@ -144,13 +201,25 @@ public class NightTestUI : MonoBehaviour
         PackUI.DrawBar(PackUI.StatusRect, $"Day {GameState.Current.day}   {Night.Phase}   Money {Player.money}   Seed {GameState.Current.seed}");
         GameMenu.DrawButton();
 
+        if (door.IsLeaving)
+        {
+            door.Draw();
+            return;
+        }
         if (Night.Conversation != null) DrawConversation();
         else if (Night.Phase == NightPhase.Result) DrawPage("Result", ResultLines());
         else if (Night.KilledBy != null) DrawPage("The end", new List<string> { $"{Night.KilledBy.name} killed you." });
         else if (Night.Phase == NightPhase.Prepare && showShop) DrawPage("Items", ItemLines());
         else DrawFiles();
 
-        for (int i = 0; i < options.Count; i++) PackUI.DrawButton(OptionRect(i), i < 9 ? $"{i + 1}" : "", options[i].text);
+        for (int i = 0; i < options.Count; i++)
+        {
+            const float delay = 0.04f;      // one button after the other
+            Rect rect = OptionRect(i);
+            string key = i < 9 ? $"{i + 1}" : "", text = options[i].text;
+            PackUI.DrawMoved(GameAnimations.GetPose("option_appears", Time.time - optionsShownAt - i * delay), rect.center,
+                () => PackUI.DrawButton(rect, key, text));
+        }
     }
 
     private static void DrawPage(string title, List<string> lines)
@@ -167,8 +236,19 @@ public class NightTestUI : MonoBehaviour
         {
             ResidentInfo r = Night.Tonight[i];
             Rect place = new Rect(20 + i % 2 * 385, 66 + i / 2 * (height + 10), 375, height);
-            DrawFile(place, (r.isSpecial ? "★ " : "") + manager.AddressOf(r), FileLines(r));
+            PackUI.DrawMoved(GameAnimations.GetPose("file_appears", Time.time - ShownAt(r, i)), place.center,
+                () => DrawFile(place, (r.isSpecial ? "★ " : "") + manager.AddressOf(r), FileLines(r)));
         }
+    }
+
+    // Each file is put on the table once, not before the title card is gone
+    private float ShownAt(ResidentInfo resident, int number)
+    {
+        if (filesShownAt.TryGetValue(resident, out float time)) return time;
+        const float delay = 0.12f;
+        time = Time.time + number * delay;
+        if (!GameMenu.UsesInput()) filesShownAt.Add(resident, time);
+        return time;
     }
 
     private static void DrawFile(Rect rect, string title, List<string> lines)
@@ -191,25 +271,18 @@ public class NightTestUI : MonoBehaviour
     {
         Conversation talk = Night.Conversation;
         ResidentInfo resident = (ResidentInfo)talk.Character;
-        DrawPortrait(talk.Portrait, talk.PortraitState, new Rect(400, 66, 380, 434));
+        door.Draw();
 
         List<string> file = FileLines(resident);
         file.Add($"\nLikeability: {GameState.Current.GetCharacter(resident).likeability}");
         DrawFile(new Rect(20, 66, 370, 434), "File", file);
 
-        PackUI.DrawPanel(new Rect(20, 510, 1240, 190), UiPack.Current.dialogue, talk.SpeakerName, talk.Text + (WaitsForClick ? "   ▼" : ""), 22);
-    }
-
-    private static void DrawPortrait(CharacterInfo character, string state, Rect area)
-    {
-        if (!character.Images.Exists(i => i.state == state)) return;
-        Sprite sprite = CharacterSprites.Get(character, state, 160);    // 160 = same as in the shop, sprites are shared
-        if (sprite != null) PackUI.DrawSprite(area, sprite);
+        PackUI.DrawPanel(new Rect(20, 510, 1240, 190), UiPack.Current.dialogue, talk.SpeakerName, talk.Text + (WaitsForClick && !door.IsTyping ? "   ▼" : ""), 22, door.Letters);
     }
 
     private List<string> ItemLines()
     {
-        return Night.OpenSellers().SelectMany(ItemDatabase.GetItemsFrom)
+        return OnPage(ItemsForSale())
             .Select(item => $"{item.name} (you have {Player.OwnedCount(item.id)}): {item.description}\n").ToList();
     }
 
@@ -223,6 +296,7 @@ public class NightTestUI : MonoBehaviour
             $"Vampires signed: {r.signed.Count}   {Names(r.signed)}\n",
             $"Salary {r.salary}   Bonus {r.bonus}   Fines -{r.fines}   Items -{r.itemCost}   Net {r.Net}\n"
         };
+        if (r.eventMoney != 0) lines.Add($"{GameEvents.Today.name}: {r.eventMoney:+0;-0}\n");
         switch (Night.Ending)
         {
             case NightEnding.Killed: lines.Add("ENDING: you were killed"); break;

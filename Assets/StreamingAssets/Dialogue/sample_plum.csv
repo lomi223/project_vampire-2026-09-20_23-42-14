@@ -1,0 +1,18 @@
+﻿block,type,speaker,state,text,condition,effect,next
+# A kind customer in the shop. She gives a present on the third visit.,,,,,,,
+start,jump,,,,visits>=3;!flag:plum_present,,present
+,jump,,,,visits>=2,,again
+,line,self,default,"Oh, a new shop! My husband and I always wanted one.",,,
+,choice,,,"Take your time, look around.",,like+5,thanks
+,choice,,,What happened to your husband?,,like+5,husband
+husband,line,self,default,He went out for garlic one evening in 1999. The war took so many.,,,
+,line,self,smile,But listen to me talk. You have customers.,,,end
+thanks,line,self,smile,Such good manners. I will tell my friends.,,,end
+again,line,self,default,"There you are, dear. You look tired. Do you work at night too?",,,
+,choice,,,I sell things from door to door.,,like+5,careful
+,choice,,,I just sleep badly.,,,sleep
+,choice,,,"Take an apple, for you.",item:apple,take:apple;like+10,thanks
+careful,line,self,default,Then be careful at the doors where nobody asks you in.,,,end
+sleep,line,self,smile,"Warm milk, dear. You have it on the shelf.",,,end
+present,line,self,smile,I brought you something. My husband swore by it.,,,
+,line,,,She puts a small bag of garlic on the counter.,,give:garlic_sample;flag:plum_present;like+5,end

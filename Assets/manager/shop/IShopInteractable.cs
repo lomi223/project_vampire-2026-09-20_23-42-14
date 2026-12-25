@@ -1,6 +1,7 @@
 using UnityEngine;
 
-// Something the player can walk up to and use with E: furniture (ShopObject) and staff (ShopStaff).
+// Something the player can walk up to and use with E: furniture (ShopObject), staff (ShopStaff)
+// and special customers (ShopCustomer).
 public interface IShopInteractable
 {
     Transform transform { get; }                // every MonoBehaviour already has this

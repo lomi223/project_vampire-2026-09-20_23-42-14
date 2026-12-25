@@ -8,8 +8,11 @@ using UnityEngine;
 // The player can hide them from the inspector, and give them what they ask for.
 public class ShopStaff : ShopWalker, IShopInteractable
 {
-    public CharacterInfo Character { get; private set; }
     public bool IsHidden { get; private set; }
+    public string Doing { get; private set; }   // for the UI
+    public float Bonus => Mood;                 // 1.3 = everything that changes their speed makes them 30% faster now
+
+    private const string Waiting = "Waiting";
 
     private float cashierSpeed;         // 0 = does not do this job
     private float restockSpeed;
@@ -17,12 +20,14 @@ public class ShopStaff : ShopWalker, IShopInteractable
     private static StaffDefaults Settings => GameDefaults.Current.staff;
 
     // Works faster the more they like the player. Counts right away when a need is met.
-    private float Mood => 1 + Settings.likeabilitySpeedBonus * GameState.Current.GetCharacter(Character).likeability / 100f;
+    private float Mood => (1 + Settings.likeabilitySpeedBonus * GameState.Current.GetCharacter(Character).likeability / 100f)
+        * GameEvents.Factor("staff_speed") * shop.Day.Furniture.BoostOf(FurnitureEffect.StaffSpeed);
 
     public void Begin(ShopManager shop, CharacterInfo character)
     {
         this.shop = shop;
         Character = character;
+        Doing = Waiting;
         cashierSpeed = SpeedOf(character, ShopEffect.Cashier);
         restockSpeed = SpeedOf(character, ShopEffect.Restock);
         StartCoroutine(Work());
@@ -35,7 +40,7 @@ public class ShopStaff : ShopWalker, IShopInteractable
 
     // ---- player ----
 
-    private bool ShouldHide => !IsHidden && !shop.Day.IsCaught && shop.Day.Inspection != null
+    public bool ShouldHide => !IsHidden && !shop.Day.IsCaught && shop.Day.Inspection != null
         && shop.Day.Inspection.IsActive && shop.Day.Inspection.Seen == null;
 
     // What this vampire needs from the player now, null = nothing. The UI shows it above their head.
@@ -67,12 +72,19 @@ public class ShopStaff : ShopWalker, IShopInteractable
     public void Interact(ShopManager shop)
     {
         if (ShouldHide) SetHidden(true);
-        else if (CanGive()) shop.Day.MeetNeed(shop.Day.NeedOf(Character));
+        else if (CanGive())
+        {
+            StaffNeed need = shop.Day.NeedOf(Character);
+            if (shop.Day.MeetNeed(need)) GameAnimations.Play("need_met", this, null, null, ItemDatabase.Get(need.itemId));
+        }
     }
 
     // A hidden vampire does not work. They come back by themselves when the inspector is gone.
     private void SetHidden(bool hidden)
     {
+        Doing = hidden ? "Hiding" : Waiting;
+        if (hidden) GameAnimations.PlayAndRemove("staff_hides", this);
+        else GameAnimations.Play("staff_returns", this);
         IsHidden = hidden;
         GetComponent<SpriteRenderer>().enabled = !hidden;
         StopAllCoroutines();
@@ -86,14 +98,18 @@ public class ShopStaff : ShopWalker, IShopInteractable
         return character.shopEffects.Where(e => e.type == job).Select(e => e.value).DefaultIfEmpty(0).Max();
     }
 
+    // The player can stop a job in the staff window. What they are doing right now is finished first.
+    private bool Does(string job, float speed) => speed > 0 && GameState.Current.GetCharacter(Character).DoesJob(job);
+
     private IEnumerator Work()
     {
         while (shop.Day.Phase != ShopPhase.Result)
         {
             Shelf shelf;
-            if (cashierSpeed > 0 && shop.Counter.HasLine) yield return Serve();
-            else if (restockSpeed > 0 && (shelf = FindShelf()) != null) yield return Restock(shelf);
-            else if (cashierSpeed > 0) yield return GoToCounter();
+            Doing = Waiting;
+            if (Does(ShopEffect.Cashier, cashierSpeed) && shop.Counter.HasLine) yield return Serve();
+            else if (Does(ShopEffect.Restock, restockSpeed) && (shelf = FindShelf()) != null) yield return Restock(shelf);
+            else if (Does(ShopEffect.Cashier, cashierSpeed)) yield return GoToCounter();
             yield return null;
         }
     }
@@ -102,6 +118,7 @@ public class ShopStaff : ShopWalker, IShopInteractable
 
     private IEnumerator Serve()
     {
+        Doing = "Serving a customer";
         yield return GoToCounter();
         yield return new WaitForSeconds(Settings.scanSeconds / (cashierSpeed * Mood));
         shop.Counter.Interact(shop);        // does nothing if the player was faster
@@ -123,17 +140,19 @@ public class ShopStaff : ShopWalker, IShopInteractable
     {
         PlayerState player = GameState.Current.player;
         return shop.Shelves
-            .Where(s => !string.IsNullOrEmpty(s.Stock.itemId) && s.Stock.count < Shelf.Capacity && player.HeldCount(s.Stock.itemId) > 0)
+            .Where(s => !string.IsNullOrEmpty(s.Stock.itemId) && s.Stock.count < s.Capacity && player.HeldCount(s.Stock.itemId) > 0)
             .OrderBy(s => s.Stock.count)
             .FirstOrDefault(s => shop.Map.PathBeside(transform.position, s) != null);
     }
 
     private IEnumerator Restock(Shelf shelf)
     {
+        Doing = $"Refilling {ItemDatabase.Get(shelf.Stock.itemId)?.name}";
         yield return Walk(shop.Map.PathBeside(transform.position, shelf), Settings.speed * restockSpeed * Mood);
         yield return new WaitForSeconds(Settings.restockSeconds / (restockSpeed * Mood));
         // the player may have emptied the shelf, or the day may be over
-        if (shop.Day.Phase != ShopPhase.Result && !string.IsNullOrEmpty(shelf.Stock.itemId))
-            shelf.Stock.Fill(GameState.Current.player, shelf.Stock.itemId, Shelf.Capacity);
+        if (shop.Day.Phase == ShopPhase.Result || string.IsNullOrEmpty(shelf.Stock.itemId)) yield break;
+        GameAnimations.Play("staff_restocks", this, shelf, null, ItemDatabase.Get(shelf.Stock.itemId));
+        shelf.Stock.Fill(GameState.Current.player, shelf.Stock.itemId, shelf.Capacity);
     }
 }

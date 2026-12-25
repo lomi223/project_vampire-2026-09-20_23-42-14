@@ -1,0 +1,10 @@
+{
+    "id": "garlic_bread",
+    "name": "Garlic Bread",
+    "description": "Smells through the whole street. Some people cross it.",
+    "ItemType": "goods",
+    "seller": "supplier",
+    "price": 12,
+    "sellPrice": 19,
+    "onlyIfOnShelf": true
+}

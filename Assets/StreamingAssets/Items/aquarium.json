@@ -1,0 +1,18 @@
+{
+    "id": "aquarium",
+    "name": "Aquarium",
+    "description": "Feed the fish, and customers wait much longer in line for 60 seconds.",
+    "ItemType": "furniture",
+    "seller": "supplier",
+    "price": 260,
+    "kind": "boost",
+    "moreCustomersPerMinute": 0.5,
+    "useText": "Feed the fish",
+    "activePicture": "aquarium_on.png",
+    "animation": "cat_petted",
+    "effects": [
+        { "type": "patience", "value": 1.8 }
+    ],
+    "seconds": 60,
+    "restSeconds": 20
+}

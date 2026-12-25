@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -89,7 +90,7 @@ public static class PackUI
     }
 
     // Like a rubber stamp on paper, a little crooked
-    public static void DrawStamp(Rect rect, string text, Color color)
+    public static void DrawStamp(Rect rect, string text, Color color, int fontSize = 20)
     {
         Matrix4x4 before = GUI.matrix;
         GUIUtility.RotateAroundPivot(-7, ToScreen(rect).center);
@@ -98,8 +99,35 @@ public static class PackUI
         Fill(ToScreen(new Rect(rect.x, rect.yMax - line, rect.width, line)), color);
         Fill(ToScreen(new Rect(rect.x, rect.y, line, rect.height)), color);
         Fill(ToScreen(new Rect(rect.xMax - line, rect.y, line, rect.height)), color);
-        DrawText(rect, text, 20, color, UiPack.Current.titleFont, TextAnchor.MiddleCenter);
+        DrawText(rect, text, fontSize, color, UiPack.Current.titleFont, TextAnchor.MiddleCenter);
         GUI.matrix = before;
+    }
+
+    // Whatever draw does is moved, turned, stretched and faded by an animation, see GameAnimations.
+    // pivot = the point that stays in place while it turns and stretches
+    public static void DrawMoved(MotionPose pose, Vector2 pivot, Action draw)
+    {
+        if (pose.alpha <= 0) return;
+        Matrix4x4 matrixBefore = GUI.matrix;
+        Color colorBefore = GUI.color;
+        Vector3 center = Offset + pivot * Scale;
+        Vector3 move = new Vector3(pose.move.x, -pose.move.y) * (100 * Scale);      // up is minus in OnGUI, and turning goes the other way
+        // Unity refuses a matrix with a size of 0
+        Vector3 scale = new Vector3(Mathf.Max(0.01f, pose.scale.x), Mathf.Max(0.01f, pose.scale.y), 1);
+        GUI.matrix = matrixBefore * Matrix4x4.TRS(center + move, Quaternion.Euler(0, 0, -pose.turn), scale)
+            * Matrix4x4.Translate(-center);
+        GUI.color = colorBefore * new Color(1, 1, 1, pose.alpha);
+        draw();
+        GUI.matrix = matrixBefore;
+        GUI.color = colorBefore;
+    }
+
+    // Without a box, but with a shadow so it can be read on everything
+    public static void DrawFloatingText(Vector2 center, string text, int fontSize, Color color)
+    {
+        Rect rect = new Rect(center.x - 300, center.y - fontSize, 600, fontSize * 2);
+        DrawText(new Rect(rect.x + 1.5f, rect.y + 1.5f, rect.width, rect.height), text, fontSize, new Color(0.05f, 0.02f, 0.08f, 0.9f), UiPack.Current.titleFont, TextAnchor.MiddleCenter);
+        DrawText(rect, text, fontSize, color, UiPack.Current.titleFont, TextAnchor.MiddleCenter);
     }
 
     // rect in real pixels. GUI.color still counts, so a fading screen fades this too.
@@ -150,7 +178,8 @@ public static class PackUI
     }
 
     // A box with a title and text. Text that is too long gets smaller. title "" = no title
-    public static void DrawPanel(Rect rect, UiStyle style, string title, string text, int fontSize)
+    // letters = how much of the text is already there, for text that appears bit by bit
+    public static void DrawPanel(Rect rect, UiStyle style, string title, string text, int fontSize, int letters = int.MaxValue)
     {
         DrawBox(rect, style);
         Rect inside = Inside(rect, style.padding, style.padding * 0.7f);
@@ -161,7 +190,7 @@ public static class PackUI
                 style.title, UiPack.Current.titleFont, TextAnchor.UpperLeft);
             inside.yMin += titleHeight;
         }
-        DrawText(inside, text, fontSize, style.text, UiPack.Current.textFont, TextAnchor.UpperLeft);
+        DrawText(inside, text, fontSize, style.text, UiPack.Current.textFont, TextAnchor.UpperLeft, letters);
     }
 
     // The corners keep their size, the edges are stretched in one direction and the middle in both
@@ -190,7 +219,7 @@ public static class PackUI
         }
     }
 
-    private static void DrawText(Rect rect, string text, int fontSize, Color color, Font font, TextAnchor place)
+    private static void DrawText(Rect rect, string text, int fontSize, Color color, Font font, TextAnchor place, int letters = int.MaxValue)
     {
         if (Event.current.type != EventType.Repaint) return;
         if (textStyle == null) textStyle = new GUIStyle { wordWrap = true, richText = false, clipping = TextClipping.Clip };
@@ -206,6 +235,8 @@ public static class PackUI
             textStyle.fontSize = Mathf.Max(1, Mathf.RoundToInt(size * Scale));
             if (textStyle.CalcHeight(content, onScreen.width) <= onScreen.height) break;
         }
+        // the size is for the whole text, so it does not change while the text appears
+        if (letters < text.Length) content.text = text.Substring(0, letters);
         textStyle.Draw(onScreen, content, false, false, false, false);
     }
 

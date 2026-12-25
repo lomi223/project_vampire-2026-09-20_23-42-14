@@ -27,8 +27,9 @@ public class NightReport
     public int salary;
     public int bonus;           // for the vampires turned in
     public int fines;
+    public int eventMoney;      // won or paid through the special event
 
-    public int Net => salary + bonus - fines - itemCost;
+    public int Net => salary + bonus + eventMoney - fines - itemCost;
 }
 
 // The rules of one night. Knows nothing about the scene, so it can be tested without Unity.
@@ -51,6 +52,7 @@ public class NightShift
     private readonly Func<string, CharacterInfo> findCharacter;
     private readonly List<ResidentInfo> normalResidents;        // in tonight's random order
     private readonly HashSet<ResidentInfo> visited = new HashSet<ResidentInfo>();
+    private int extraVampires;                                  // files that a special event added
     private string beforeVisit;                                 // the game as JSON, to go back after a death
 
     private static NightDefaults Settings => GameDefaults.Current.night;
@@ -68,12 +70,20 @@ public class NightShift
 
     // ---- files ----
 
-    // Called again after an upgrade, so new files are added and the old ones stay
-    private void AddFiles()
+    // Called again after an upgrade or an answer to an event, so new files are added and the old ones stay
+    public void AddFiles()
     {
+        foreach (ResidentInfo r in normalResidents.Where(r => r.isVampire))
+        {
+            if (extraVampires >= GameEvents.Sum("vampires")) break;
+            if (Tonight.Contains(r) || !CanAppear(r) || !state.player.CanBeFound(r)) continue;
+            Tonight.Add(r);
+            extraVampires++;
+        }
+        int files = Math.Max(1, state.player.FilesPerNight + GameEvents.Sum("files")) + extraVampires;
         foreach (ResidentInfo r in normalResidents)
         {
-            if (Tonight.Count(t => !t.isSpecial) >= state.player.FilesPerNight) return;
+            if (Tonight.Count(t => !t.isSpecial) >= files) return;
             if (Tonight.Contains(r) || !CanAppear(r)) continue;
             if (r.isVampire && !state.player.CanBeFound(r)) continue;   // would be impossible to find
             Tonight.Add(r);
@@ -139,10 +149,13 @@ public class NightShift
 
     // ---- investigate ----
 
+    // A special event can limit it
+    public int VisitsLeft => (int)GameEvents.Get("visit_limit", int.MaxValue / 2) - visited.Count;
+
     // Everybody can be visited once each night
     public bool CanVisit(ResidentInfo resident)
     {
-        return Phase == NightPhase.Investigate && Conversation == null && KilledBy == null
+        return Phase == NightPhase.Investigate && Conversation == null && KilledBy == null && VisitsLeft > 0
             && Tonight.Contains(resident) && !visited.Contains(resident);
     }
 
@@ -153,6 +166,7 @@ public class NightShift
         visited.Add(resident);
         CharacterState character = state.GetCharacter(resident);
         if (character.visits == 0) character.ChangeLikeability(state.player.Charm);     // the first impression
+        character.ChangeLikeability(GameEvents.Sum("like"));
         character.visits++;
         Conversation = new Conversation(DialogueDatabase.Get(resident.dialogueId), state, resident, findCharacter);
         CheckVisitOver();
@@ -239,9 +253,10 @@ public class NightShift
     public void GoHome()
     {
         if (Phase != NightPhase.Investigate || Conversation != null || KilledBy != null) return;
-        Report.salary = Settings.salaryPerNight;
-        Report.bonus = Settings.bonusPerVampire * Report.vampiresTurnedIn.Count;
-        Report.fines = Settings.finePerHuman * Report.humansTurnedIn.Count;
+        Report.eventMoney = GameEvents.MoneyChange;       // the player already has it
+        Report.salary = Mathf.RoundToInt(Settings.salaryPerNight * GameEvents.Factor("salary"));
+        Report.bonus = Mathf.RoundToInt(state.player.BonusPerVampire * GameEvents.Factor("bonus")) * Report.vampiresTurnedIn.Count;
+        Report.fines = Mathf.RoundToInt(Settings.finePerHuman * GameEvents.Factor("fine")) * Report.humansTurnedIn.Count;
         state.player.money += Report.salary + Report.bonus - Report.fines;     // can go below 0, then the bank has to help
 
         if (Settings.humansUntilFired > 0 && state.humansTurnedIn >= Settings.humansUntilFired) Ending = NightEnding.Fired;

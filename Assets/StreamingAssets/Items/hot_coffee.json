@@ -1,0 +1,11 @@
+{
+    "id": "hot_coffee",
+    "name": "Hot Coffee",
+    "description": "Made by the coffee machine.",
+    "ItemType": "goods",
+    "seller": "machine",
+    "price": 3,
+    "sellPrice": 8,
+    "priceImpact": 0.8,
+    "storedIn": "coffee_machine"
+}

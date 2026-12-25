@@ -1,0 +1,28 @@
+{
+    "id": "vintage_wine",
+    "name": "Vintage Wine",
+    "description": "Red, very red. Opens doors, and sometimes contracts.",
+    "ItemType": "tool",
+    "seller": "black_market",
+    "price": 180,
+    "useText": "Offer the wine.",
+    "usedUp": true,
+    "results": [
+        {
+            "condition": "vampire",
+            "lines": [
+                { "speaker": "self", "text": "Ah. The summer of 1921. It rained in August." },
+                { "text": "The bottle is still closed." }
+            ],
+            "effect": "like+35",
+            "note": "knew the year by the smell"
+        },
+        {
+            "lines": [
+                { "speaker": "self", "text": "For me? Wait, I will get a corkscrew." }
+            ],
+            "effect": "like+20",
+            "note": "went to get a corkscrew"
+        }
+    ]
+}
