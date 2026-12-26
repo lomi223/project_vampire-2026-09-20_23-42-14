@@ -1,126 +1,51 @@
 {
-    "folderName": "player",
-    "name": "Player",
-    "CharacterType": "player",
-    "Images": [
-        {
-            "state": "default",
-            "isAnimation": false,
-            "spriteSheetFileName": "player.png",
-            "frames": [
-                {
-                    "x": 0,
-                    "y": 0,
-                    "width": 128,
-                    "height": 256,
-                    "durationInSeconds": 0
-                }
-            ]
-        },
-        {
-            "state": "walk_down",
-            "isAnimation": true,
-            "spriteSheetFileName": "player.png",
-            "frames": [
-                {
-                    "x": 128,
-                    "y": 0,
-                    "width": 128,
-                    "height": 256,
-                    "durationInSeconds": 0.12
-                },
-                {
-                    "x": 256,
-                    "y": 0,
-                    "width": 128,
-                    "height": 256,
-                    "durationInSeconds": 0.12
-                },
-                {
-                    "x": 384,
-                    "y": 0,
-                    "width": 128,
-                    "height": 256,
-                    "durationInSeconds": 0.12
-                },
-                {
-                    "x": 512,
-                    "y": 0,
-                    "width": 128,
-                    "height": 256,
-                    "durationInSeconds": 0.12
-                }
-            ]
-        },
-        {
-            "state": "walk_right",
-            "isAnimation": true,
-            "spriteSheetFileName": "player.png",
-            "frames": [
-                {
-                    "x": 128,
-                    "y": 256,
-                    "width": 128,
-                    "height": 256,
-                    "durationInSeconds": 0.12
-                },
-                {
-                    "x": 256,
-                    "y": 256,
-                    "width": 128,
-                    "height": 256,
-                    "durationInSeconds": 0.12
-                },
-                {
-                    "x": 384,
-                    "y": 256,
-                    "width": 128,
-                    "height": 256,
-                    "durationInSeconds": 0.12
-                },
-                {
-                    "x": 512,
-                    "y": 256,
-                    "width": 128,
-                    "height": 256,
-                    "durationInSeconds": 0.12
-                }
-            ]
-        },
-        {
-            "state": "walk_up",
-            "isAnimation": true,
-            "spriteSheetFileName": "player.png",
-            "frames": [
-                {
-                    "x": 128,
-                    "y": 512,
-                    "width": 128,
-                    "height": 256,
-                    "durationInSeconds": 0.12
-                },
-                {
-                    "x": 256,
-                    "y": 512,
-                    "width": 128,
-                    "height": 256,
-                    "durationInSeconds": 0.12
-                },
-                {
-                    "x": 384,
-                    "y": 512,
-                    "width": 128,
-                    "height": 256,
-                    "durationInSeconds": 0.12
-                },
-                {
-                    "x": 512,
-                    "y": 512,
-                    "width": 128,
-                    "height": 256,
-                    "durationInSeconds": 0.12
-                }
-            ]
-        }
-    ]
+  "folderName": "player",
+  "name": "Player",
+  "CharacterType": "player",
+  "Images": [
+    {
+      "state": "default",
+      "isAnimation": false,
+      "spriteSheetFileName": "player.png",
+      "frames": [
+        {"x":0,"y":0,"width":256,"height":512,"durationInSeconds":0}
+      ]
+    },
+    {
+      "state": "walk_down",
+      "isAnimation": true,
+      "spriteSheetFileName": "player.png",
+      "frames": [
+        {"x":0,"y":0,"width":256,"height":512,"durationInSeconds":0.12},
+        {"x":256,"y":0,"width":256,"height":512,"durationInSeconds":0.12},
+        {"x":512,"y":0,"width":256,"height":512,"durationInSeconds":0.12},
+        {"x":768,"y":0,"width":256,"height":512,"durationInSeconds":0.12},
+        {"x":1024,"y":0,"width":256,"height":512,"durationInSeconds":0.12}
+      ]
+    },
+    {
+      "state": "walk_left",
+      "isAnimation": true,
+      "spriteSheetFileName": "player.png",
+      "frames": [
+        {"x":0,"y":512,"width":256,"height":512,"durationInSeconds":0.12},
+        {"x":256,"y":512,"width":256,"height":512,"durationInSeconds":0.12},
+        {"x":512,"y":512,"width":256,"height":512,"durationInSeconds":0.12},
+        {"x":768,"y":512,"width":256,"height":512,"durationInSeconds":0.12},
+        {"x":1024,"y":512,"width":256,"height":512,"durationInSeconds":0.12}
+      ]
+    },
+    {
+      "state": "walk_up",
+      "isAnimation": true,
+      "spriteSheetFileName": "player.png",
+      "frames": [
+        {"x":0,"y":1024,"width":256,"height":512,"durationInSeconds":0.12},
+        {"x":256,"y":1024,"width":256,"height":512,"durationInSeconds":0.12},
+        {"x":512,"y":1024,"width":256,"height":512,"durationInSeconds":0.12},
+        {"x":768,"y":1024,"width":256,"height":512,"durationInSeconds":0.12},
+        {"x":1024,"y":1024,"width":256,"height":512,"durationInSeconds":0.12}
+      ]
+    }
+  ]
 }
