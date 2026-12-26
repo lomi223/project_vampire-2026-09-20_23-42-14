@@ -49,8 +49,8 @@
                 {
                     "x": 0,
                     "y": 0,
-                    "width": 128,
-                    "height": 256,
+                    "width": 256,
+                    "height": 512,
                     "durationInSeconds": 0
                 }
             ]
@@ -61,10 +61,10 @@
             "spriteSheetFileName": "default.png",
             "frames": [
                 {
-                    "x": 128,
+                    "x": 256,
                     "y": 0,
-                    "width": 128,
-                    "height": 256,
+                    "width": 256,
+                    "height": 512,
                     "durationInSeconds": 0
                 }
             ]

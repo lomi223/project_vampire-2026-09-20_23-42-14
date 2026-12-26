@@ -22,7 +22,7 @@ public class ShopPlayer : MonoBehaviour
     // null = no character in the JSON files, then the picture from the scene stays.
     public void SetCharacter(CharacterInfo character)
     {
-        MotionPlayer.AddPerson(gameObject, character, shop.CharacterPixelsPerUnit * 2f);
+        MotionPlayer.AddPerson(gameObject, character, shop.CharacterPixelsPerUnit);
     }
 
     void Update()

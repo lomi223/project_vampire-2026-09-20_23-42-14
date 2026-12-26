@@ -111,8 +111,8 @@
                 {
                     "x": 0,
                     "y": 0,
-                    "width": 128,
-                    "height": 256,
+                    "width": 256,
+                    "height": 512,
                     "durationInSeconds": 0
                 }
             ]
@@ -123,10 +123,10 @@
             "spriteSheetFileName": "vera.png",
             "frames": [
                 {
-                    "x": 128,
+                    "x": 256,
                     "y": 0,
-                    "width": 128,
-                    "height": 256,
+                    "width": 256,
+                    "height": 512,
                     "durationInSeconds": 0
                 }
             ]
@@ -137,10 +137,10 @@
             "spriteSheetFileName": "vera.png",
             "frames": [
                 {
-                    "x": 256,
+                    "x": 512,
                     "y": 0,
-                    "width": 128,
-                    "height": 256,
+                    "width": 256,
+                    "height": 512,
                     "durationInSeconds": 0
                 }
             ]
@@ -151,10 +151,10 @@
             "spriteSheetFileName": "vera.png",
             "frames": [
                 {
-                    "x": 384,
+                    "x": 768,
                     "y": 0,
-                    "width": 128,
-                    "height": 256,
+                    "width": 256,
+                    "height": 512,
                     "durationInSeconds": 0
                 }
             ]
@@ -165,31 +165,31 @@
             "spriteSheetFileName": "vera.png",
             "frames": [
                 {
-                    "x": 512,
+                    "x": 1024,
                     "y": 0,
-                    "width": 128,
-                    "height": 256,
+                    "width": 256,
+                    "height": 512,
                     "durationInSeconds": 0.13
                 },
                 {
-                    "x": 640,
+                    "x": 1280,
                     "y": 0,
-                    "width": 128,
-                    "height": 256,
+                    "width": 256,
+                    "height": 512,
                     "durationInSeconds": 0.13
                 },
                 {
-                    "x": 768,
+                    "x": 1536,
                     "y": 0,
-                    "width": 128,
-                    "height": 256,
+                    "width": 256,
+                    "height": 512,
                     "durationInSeconds": 0.13
                 },
                 {
-                    "x": 896,
+                    "x": 1792,
                     "y": 0,
-                    "width": 128,
-                    "height": 256,
+                    "width": 256,
+                    "height": 512,
                     "durationInSeconds": 0.13
                 }
             ]
@@ -202,8 +202,8 @@
                 {
                     "x": 0,
                     "y": 0,
-                    "width": 128,
-                    "height": 256,
+                    "width": 256,
+                    "height": 512,
                     "durationInSeconds": 0
                 }
             ]
@@ -214,31 +214,31 @@
             "spriteSheetFileName": "in_shop.png",
             "frames": [
                 {
-                    "x": 128,
-                    "y": 0,
-                    "width": 128,
-                    "height": 256,
-                    "durationInSeconds": 0.13
-                },
-                {
                     "x": 256,
                     "y": 0,
-                    "width": 128,
-                    "height": 256,
-                    "durationInSeconds": 0.13
-                },
-                {
-                    "x": 384,
-                    "y": 0,
-                    "width": 128,
-                    "height": 256,
+                    "width": 256,
+                    "height": 512,
                     "durationInSeconds": 0.13
                 },
                 {
                     "x": 512,
                     "y": 0,
-                    "width": 128,
-                    "height": 256,
+                    "width": 256,
+                    "height": 512,
+                    "durationInSeconds": 0.13
+                },
+                {
+                    "x": 768,
+                    "y": 0,
+                    "width": 256,
+                    "height": 512,
+                    "durationInSeconds": 0.13
+                },
+                {
+                    "x": 1024,
+                    "y": 0,
+                    "width": 256,
+                    "height": 512,
                     "durationInSeconds": 0.13
                 }
             ]

@@ -163,7 +163,7 @@ public class DoorScene
     private void DrawPortrait()
     {
         if (!portrait.Images.Exists(i => i.state == portraitState)) return;
-        Sprite sprite = CharacterSprites.Get(portrait, portraitState, 160, Time.time);    // 160 = same as in the shop, sprites are shared
+        Sprite sprite = CharacterSprites.Get(portrait, portraitState, CharacterSprites.DefaultPixelsPerUnit, Time.time);
         if (sprite != null) PackUI.DrawSprite(Area, sprite);
     }
 }

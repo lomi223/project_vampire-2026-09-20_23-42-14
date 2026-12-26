@@ -61,7 +61,7 @@ public class CaseBook
         Rect inside = PackUI.Inside(rect, UiPack.Current.file);
         Rect portrait = new Rect(inside.x, inside.y, 84, inside.height - 34);
         ImageInfo image = resident.Images.Find(i => i.state == "default") ?? resident.Images.FirstOrDefault();
-        Sprite sprite = image == null ? null : CharacterSprites.Get(resident, image.state, 160);    // 160 = same as in the shop, sprites are shared
+        Sprite sprite = image == null ? null : CharacterSprites.Get(resident, image.state, CharacterSprites.DefaultPixelsPerUnit);
         if (sprite != null) PackUI.DrawSprite(portrait, sprite);
 
         Rect text = Rect.MinMaxRect(portrait.xMax + 12, inside.y, inside.xMax, portrait.yMax);

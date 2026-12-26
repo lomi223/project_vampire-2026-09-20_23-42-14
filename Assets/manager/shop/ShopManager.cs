@@ -20,7 +20,7 @@ public class ShopManager : MonoBehaviour
     public ShopObject ScreenOwner { get; private set; }             // the furniture it belongs to, null = opened from the UI
     public IReadOnlyList<ShopCustomer> Customers => customers;
     public Conversation Talk { get; private set; }                  // with a special customer, null = not talking
-    public float CharacterPixelsPerUnit => characterPixelsPerUnit;
+    public float CharacterPixelsPerUnit => characterPixelsPerUnit * 2f;
 
     public List<ShopStaff> Staff { get; } = new List<ShopStaff>();  // the vampires who walk around in the shop
 
@@ -181,7 +181,7 @@ public class ShopManager : MonoBehaviour
     {
         ShopCustomer customer = Instantiate(customerPrefab, map.CenterOf(Entrance.Cells[0]), Quaternion.identity);
         customers.Add(customer);
-        customer.Begin(this, visit, CharacterSprites.Get(visit.customer, WalkPicture.StandingState(visit.customer), characterPixelsPerUnit));
+        customer.Begin(this, visit, CharacterSprites.Get(visit.customer, WalkPicture.StandingState(visit.customer), CharacterPixelsPerUnit));
     }
 
     private void SpawnStaff(CharacterInfo character)
@@ -202,7 +202,7 @@ public class ShopManager : MonoBehaviour
     private GameObject CreatePerson(string objectName, CharacterInfo character)
     {
         SpriteRenderer picture = new GameObject(objectName).AddComponent<SpriteRenderer>();
-        picture.sprite = CharacterSprites.Get(character, WalkPicture.StandingState(character), characterPixelsPerUnit);
+        picture.sprite = CharacterSprites.Get(character, WalkPicture.StandingState(character), CharacterPixelsPerUnit);
         picture.sharedMaterial = customerPrefab.GetComponent<SpriteRenderer>().sharedMaterial;     // same light as the customers
         picture.spriteSortPoint = SpriteSortPoint.Pivot;
         picture.transform.position = map.CenterOf(Entrance.Cells[0]);
