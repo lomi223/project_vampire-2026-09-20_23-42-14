@@ -226,7 +226,7 @@ public class DoorScene
     private void DrawPortrait()
     {
         if (!portrait.Images.Exists(i => i.state == portraitState)) return;
-        Sprite sprite = CharacterSprites.Get(portrait, portraitState, CharacterSprites.DefaultPixelsPerUnit, Time.time);
+        Sprite sprite = CharacterSprites.Get(portrait, portraitState, CharacterSprites.DefaultPixelsPerUnit, Time.time, true);
         if (sprite == null) return;
         if (UiPack.Current.UsesNightDoorBackgrounds)
             PackUI.DrawSprite(PortraitArea, sprite, VisiblePart(sprite));

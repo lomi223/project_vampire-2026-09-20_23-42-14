@@ -225,7 +225,7 @@ public class ResidentInfo : CharacterInfo
         if (age <= 0) errors.Add("age must be above 0");
         if (string.IsNullOrEmpty(dialogueId)) errors.Add("missing data (dialogueId)");
         if (startLikeability < 0 || startLikeability > 100) errors.Add("startLikeability must be from 0 to 100");
-        if (isStrongVampire && !(isVampire && isSpecial)) errors.Add("isStrongVampire also needs isVampire and isSpecial");
+        if (isStrongVampire && !isVampire) errors.Add("isStrongVampire also needs isVampire");
         foreach (DialogueTerm term in DialogueTerm.ParseConditions(appearCondition, errors))
         {
             if (term.name == "once") errors.Add("appearCondition can not use 'once'");

@@ -10,12 +10,12 @@ public static class CharacterSprites
     public const float DefaultPixelsPerUnit = 320f;
 
     private static readonly Dictionary<string, Texture2D> pictures = new Dictionary<string, Texture2D>();
-    private static readonly Dictionary<(string folder, string state, int frame, float pixelsPerUnit), Sprite> loaded
-        = new Dictionary<(string folder, string state, int frame, float pixelsPerUnit), Sprite>();
+    private static readonly Dictionary<(string folder, string state, int frame, float pixelsPerUnit, bool preserveResolution), Sprite> loaded
+        = new Dictionary<(string folder, string state, int frame, float pixelsPerUnit, bool preserveResolution), Sprite>();
 
     // seconds = how long this state is shown already, for animations. "speed" in animations.json counts for them too.
     // null if the character has no picture for this state.
-    public static Sprite Get(CharacterInfo character, string state, float pixelsPerUnit, float seconds = 0)
+    public static Sprite Get(CharacterInfo character, string state, float pixelsPerUnit, float seconds = 0, bool preserveResolution = false)
     {
         ImageInfo image = character.Images.Find(i => i.state == state);
         if (image == null)
@@ -24,7 +24,7 @@ public static class CharacterSprites
             return null;
         }
         int frame = image.FrameAt(seconds * AnimationData.Current.speed);
-        var key = (character.folderName, state, frame, pixelsPerUnit);
+        var key = (character.folderName, state, frame, pixelsPerUnit, preserveResolution);
         if (loaded.TryGetValue(key, out Sprite sprite)) return sprite;
 
         string path = Path.Combine(Application.streamingAssetsPath, "Ch", character.folderName, image.spriteSheetFileName);
@@ -35,24 +35,29 @@ public static class CharacterSprites
             // x and y in the JSON count from the bottom left corner, the same as in Unity
             FrameData f = image.frames[frame];
             float scale = SourceScale(character, image.spriteSheetFileName, texture);
-            Rect part = new Rect(f.x * scale, f.y * scale, f.width * scale, f.height * scale);
-            bool singleFrame = scale == 1f && texture.width == FrameWidth && texture.height == FrameHeight;
+            bool singleFrame = scale <= 0f && (long)texture.width * FrameHeight == (long)texture.height * FrameWidth;
             if (!singleFrame)
             {
+                if (scale <= 0f) scale = 1f;
+                Rect part = Rect.MinMaxRect(
+                    Mathf.RoundToInt(f.x * scale), Mathf.RoundToInt(f.y * scale),
+                    Mathf.RoundToInt((f.x + f.width) * scale), Mathf.RoundToInt((f.y + f.height) * scale));
                 if (part.xMin < 0 || part.yMin < 0 || part.xMax > texture.width || part.yMax > texture.height)
                     Debug.LogError($"[Error] frame {frame + 1} of state '{state}' is outside the picture: {path}");
                 else
                     rect = part;
             }
         }
-        if (rect.width != FrameWidth || rect.height != FrameHeight)
+        if ((!preserveResolution || rect.width < FrameWidth || rect.height < FrameHeight)
+            && (rect.width != FrameWidth || rect.height != FrameHeight))
         {
             texture = NormalizeFrame(texture, rect);
             rect = new Rect(0, 0, FrameWidth, FrameHeight);
         }
 
         // pivot at the feet, so characters stand on their cell and sort correctly
-        sprite = Sprite.Create(texture, rect, new Vector2(0.5f, 0f), pixelsPerUnit);
+        float effectivePixelsPerUnit = preserveResolution ? pixelsPerUnit * rect.height / FrameHeight : pixelsPerUnit;
+        sprite = Sprite.Create(texture, rect, new Vector2(0.5f, 0f), effectivePixelsPerUnit);
         loaded.Add(key, sprite);
         return sprite;
     }
@@ -71,7 +76,10 @@ public static class CharacterSprites
                 maxY = Mathf.Max(maxY, frame.y + frame.height);
             }
         }
-        return standardGrid && texture.width * 2 == maxX && texture.height * 2 == maxY ? 0.5f : 1f;
+        if (!standardGrid || maxX <= 0f || maxY <= 0f) return 0f;
+        float scaleX = texture.width / maxX;
+        float scaleY = texture.height / maxY;
+        return Mathf.Approximately(scaleX, scaleY) ? scaleX : 0f;
     }
 
     private static Texture2D NormalizeFrame(Texture2D source, Rect rect)

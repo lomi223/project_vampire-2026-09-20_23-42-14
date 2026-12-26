@@ -35,9 +35,9 @@
         "Only comes in after sunset.",
         "Walks around the garlic shelf."
     ],
-    "isSpecial": true,
+    "isSpecial": false,
     "isStrongVampire": true,
-    "appearCondition": "flag:black_market_open",
+    "appearCondition": "",
     "clues": [
         {
             "field": "age",
