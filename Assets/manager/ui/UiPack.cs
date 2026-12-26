@@ -28,9 +28,10 @@ public class UiPack
     private const string SavedKey = "uiPack";
 
     public string name;                                     // shown on the switch button
-    public float nightPortraitCenterX = 590f;
-    public float nightPortraitFeetY = 546f;
-    public float nightPortraitHeight = 480f;
+    public float nightPortraitImageX = 0.54f;
+    public float nightPortraitImageY = 0.915f;
+    public float nightPortraitHeight = 520f;
+    public float nightPortraitZoom = 2f;
     public bool pixelArt;                                   // true = keep hard pixels when a picture is enlarged
     public List<string> titleFonts = new List<string>();    // fonts installed on the computer, the first one found is used
     public List<string> textFonts = new List<string>();

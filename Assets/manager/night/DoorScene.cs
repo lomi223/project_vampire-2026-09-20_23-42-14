@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 // What the player sees at a door: the door, who stands behind it, and the text that appears letter by letter.
@@ -11,14 +12,38 @@ public class DoorScene
         {
             UiPack pack = UiPack.Current;
             if (!pack.UsesNightDoorBackgrounds) return Area;
-            float height = Mathf.Max(1f, pack.nightPortraitHeight);
-            return new Rect(pack.nightPortraitCenterX - height / 4f, pack.nightPortraitFeetY - height, height / 2f, height);
+            Rect scene = BackgroundRect(pack.nightDoorOpen);
+            Vector2 feet = PackUI.LogicalPoint(new Vector2(
+                scene.x + scene.width * pack.nightPortraitImageX,
+                scene.y + scene.height * pack.nightPortraitImageY));
+            float baseHeight = Mathf.Max(1f, pack.nightPortraitHeight);
+            float height = baseHeight * Mathf.Max(1f, pack.nightPortraitZoom);
+            float top = Mathf.Max(66f, feet.y - baseHeight);
+            return new Rect(feet.x - height * 0.4f, top, height * 0.8f, height);
         }
     }
 
-    private static Vector2 Feet => new Vector2(PortraitArea.center.x, PortraitArea.yMax);
-    private static Vector2 Middle => PortraitArea.center;
+    private static Vector2 Feet
+    {
+        get
+        {
+            Rect area = PortraitArea;
+            return new Vector2(area.center.x, UiPack.Current.UsesNightDoorBackgrounds ? Mathf.Min(area.yMax, 546f) : area.yMax);
+        }
+    }
+
+    private static Vector2 Middle
+    {
+        get
+        {
+            Rect area = PortraitArea;
+            float bottom = UiPack.Current.UsesNightDoorBackgrounds ? Mathf.Min(area.yMax, 546f) : area.yMax;
+            return new Vector2(area.center.x, (area.yMin + bottom) / 2f);
+        }
+    }
     private static readonly Vector2 Hinge = new Vector2(Area.x, Area.center.y);
+
+    private readonly Dictionary<Sprite, Rect> visibleParts = new Dictionary<Sprite, Rect>();
 
     private Conversation talk;              // the one on the screen, null = none
     private string leaveMoment;             // not null = the visit is over and its last picture is on the screen
@@ -152,10 +177,20 @@ public class DoorScene
         UiPack pack = UiPack.Current;
         if (!pack.UsesNightDoorBackgrounds) return;
         bool open = ((talk != null || IsLeaving) && isOpen) || leaveMoment == "visit_killed";
+        Texture2D picture = open ? pack.nightDoorOpen : pack.nightDoorClosed;
         Color before = GUI.color;
-        GUI.color = PackBackground.Tint;
-        PackUI.DrawPicture(new Rect(0, 0, PackUI.Width, PackUI.Height), open ? pack.nightDoorOpen : pack.nightDoorClosed);
+        GUI.color = before * PackBackground.Tint;
+        GUI.DrawTexture(new Rect(0, 0, Screen.width, Screen.height), Texture2D.whiteTexture);
+        GUI.DrawTexture(BackgroundRect(picture), picture, ScaleMode.StretchToFill);
         GUI.color = before;
+    }
+
+    private static Rect BackgroundRect(Texture2D picture)
+    {
+        float scale = Mathf.Min((float)Screen.width / picture.width, (float)Screen.height / picture.height);
+        float width = picture.width * scale;
+        float height = picture.height * scale;
+        return new Rect((Screen.width - width) / 2f, (Screen.height - height) / 2f, width, height);
     }
 
     // Call in OnGUI
@@ -192,6 +227,42 @@ public class DoorScene
     {
         if (!portrait.Images.Exists(i => i.state == portraitState)) return;
         Sprite sprite = CharacterSprites.Get(portrait, portraitState, CharacterSprites.DefaultPixelsPerUnit, Time.time);
-        if (sprite != null) PackUI.DrawSprite(PortraitArea, sprite);
+        if (sprite == null) return;
+        if (UiPack.Current.UsesNightDoorBackgrounds)
+            PackUI.DrawSprite(PortraitArea, sprite, VisiblePart(sprite));
+        else
+            PackUI.DrawSprite(PortraitArea, sprite);
+    }
+
+    private Rect VisiblePart(Sprite sprite)
+    {
+        if (visibleParts.TryGetValue(sprite, out Rect part)) return part;
+        part = sprite.rect;
+        Texture2D texture = sprite.texture;
+        if (texture.isReadable)
+        {
+            Color32[] pixels = texture.GetPixels32();
+            int left = Mathf.RoundToInt(part.xMin);
+            int right = Mathf.RoundToInt(part.xMax);
+            int bottom = Mathf.RoundToInt(part.yMin);
+            int top = Mathf.RoundToInt(part.yMax);
+            int minX = right, maxX = left - 1, minY = top, maxY = bottom - 1;
+            for (int y = bottom; y < top; y++)
+            {
+                for (int x = left; x < right; x++)
+                {
+                    if (pixels[y * texture.width + x].a <= 32) continue;
+                    minX = Mathf.Min(minX, x);
+                    maxX = Mathf.Max(maxX, x);
+                    minY = Mathf.Min(minY, y);
+                    maxY = Mathf.Max(maxY, y);
+                }
+            }
+            if (maxX >= minX && maxY >= minY)
+                part = Rect.MinMaxRect(Mathf.Max(left, minX - 2), Mathf.Max(bottom, minY - 2),
+                    Mathf.Min(right, maxX + 3), Mathf.Min(top, maxY + 3));
+        }
+        visibleParts[sprite] = part;
+        return part;
     }
 }

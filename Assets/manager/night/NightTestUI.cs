@@ -198,7 +198,7 @@ public class NightTestUI : MonoBehaviour
 
     void OnGUI()
     {
-        door.DrawBackground();
+        if (Night.Conversation != null || door.IsLeaving) door.DrawBackground();
         PackUI.DrawBar(PackUI.StatusRect, $"Day {GameState.Current.day}   {Night.Phase}   Money {Player.money}   Seed {GameState.Current.seed}");
         GameMenu.DrawButton();
 

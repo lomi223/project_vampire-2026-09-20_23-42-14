@@ -13,8 +13,10 @@
     "householdId": "house_01",
     "age": 36,
     "appearance": [
-        "gray hair",
-        "hat"
+       "A cute little boy",
+       "Gray hair",
+       "Wearing a black hat",
+       "A cute bow on his chest"
     ],
     "hobbies": [
         "reading novels"

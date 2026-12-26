@@ -19,6 +19,8 @@ public static class PackUI
     private static float Scale => Mathf.Min(Screen.width / Width, Screen.height / Height);
     private static Vector2 Offset => new Vector2((Screen.width - Width * Scale) / 2, (Screen.height - Height * Scale) / 2);
 
+    public static Vector2 LogicalPoint(Vector2 screenPoint) => (screenPoint - Offset) / Scale;
+
     // ---- mouse and keyboard ----
     // OnGUI gets no clicks when a project uses only the new Input System, so the mouse is checked here
 
@@ -243,7 +245,11 @@ public static class PackUI
     // For pictures of characters: as large as possible, standing on the bottom of the area
     public static void DrawSprite(Rect area, Sprite sprite)
     {
-        Rect part = sprite.rect;
+        DrawSprite(area, sprite, sprite.rect);
+    }
+
+    public static void DrawSprite(Rect area, Sprite sprite, Rect part)
+    {
         float scale = Mathf.Min(area.width / part.width, area.height / part.height);
         Rect place = new Rect(area.center.x - part.width * scale / 2, area.yMax - part.height * scale, part.width * scale, part.height * scale);
         Texture2D picture = sprite.texture;
