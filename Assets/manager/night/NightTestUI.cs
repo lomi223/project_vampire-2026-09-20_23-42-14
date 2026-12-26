@@ -198,6 +198,7 @@ public class NightTestUI : MonoBehaviour
 
     void OnGUI()
     {
+        door.DrawBackground();
         PackUI.DrawBar(PackUI.StatusRect, $"Day {GameState.Current.day}   {Night.Phase}   Money {Player.money}   Seed {GameState.Current.seed}");
         GameMenu.DrawButton();
 
@@ -275,9 +276,9 @@ public class NightTestUI : MonoBehaviour
 
         List<string> file = FileLines(resident);
         file.Add($"\nLikeability: {GameState.Current.GetCharacter(resident).likeability}");
-        DrawFile(new Rect(20, 66, 370, 434), "File", file);
+        DrawFile(new Rect(20, 66, 370, 480), "File", file);
 
-        PackUI.DrawPanel(new Rect(20, 510, 1240, 190), UiPack.Current.dialogue, talk.SpeakerName, talk.Text + (WaitsForClick && !door.IsTyping ? "   ▼" : ""), 22, door.Letters);
+        PackUI.DrawPanel(new Rect(20, 556, 1240, 144), UiPack.Current.dialogue, talk.SpeakerName, talk.Text + (WaitsForClick && !door.IsTyping ? "   ▼" : ""), 22, door.Letters);
     }
 
     private List<string> ItemLines()

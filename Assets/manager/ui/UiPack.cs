@@ -28,6 +28,9 @@ public class UiPack
     private const string SavedKey = "uiPack";
 
     public string name;                                     // shown on the switch button
+    public float nightPortraitCenterX = 590f;
+    public float nightPortraitFeetY = 546f;
+    public float nightPortraitHeight = 480f;
     public bool pixelArt;                                   // true = keep hard pixels when a picture is enlarged
     public List<string> titleFonts = new List<string>();    // fonts installed on the computer, the first one found is used
     public List<string> textFonts = new List<string>();
@@ -41,6 +44,10 @@ public class UiPack
 
     [NonSerialized] public Texture2D shopBackground;
     [NonSerialized] public Texture2D nightBackground;
+    [NonSerialized] public Texture2D nightDoorClosed;
+    [NonSerialized] public Texture2D nightDoorOpen;
+
+    public bool UsesNightDoorBackgrounds => nightDoorClosed != null && nightDoorOpen != null;
     [NonSerialized] public Font titleFont;
     [NonSerialized] public Font textFont;
 
@@ -92,6 +99,9 @@ public class UiPack
         pack.LoadPicture(pack.buttonHover, "buttonHover", pack.button, defaultPixelArt);
         pack.shopBackground = pack.ReadPicture(folder, "shopBackground", pack.pixelArt) ?? pack.ReadPicture(DefaultFolder, "shopBackground", defaultPixelArt);
         pack.nightBackground = pack.ReadPicture(folder, "nightBackground", pack.pixelArt) ?? pack.ReadPicture(DefaultFolder, "nightBackground", defaultPixelArt);
+        pack.LoadNightDoorPictures(folder, pack.pixelArt);
+        if (!pack.UsesNightDoorBackgrounds && folder != DefaultFolder)
+            pack.LoadNightDoorPictures(DefaultFolder, defaultPixelArt);
 
         pack.titleFont = pack.FindFont(pack.titleFonts);
         pack.textFont = pack.FindFont(pack.textFonts);
@@ -137,6 +147,17 @@ public class UiPack
         {
             Debug.LogError($"[Error] {pictureName}.scale must be above 0 in: UiPacks/{folder}/pack.json");
             style.scale = 1;
+        }
+    }
+
+    private void LoadNightDoorPictures(string from, bool hardPixels)
+    {
+        nightDoorClosed = ReadPicture(from, "nightDoorClosed", hardPixels);
+        nightDoorOpen = ReadPicture(from, "nightDoorOpen", hardPixels);
+        if (!UsesNightDoorBackgrounds)
+        {
+            nightDoorClosed = null;
+            nightDoorOpen = null;
         }
     }
 

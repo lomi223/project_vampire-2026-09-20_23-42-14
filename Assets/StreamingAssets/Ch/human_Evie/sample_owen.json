@@ -1,15 +1,17 @@
 {
-    "folderName": "sample_owen",
-    "name": "Owen Pike",
+    "folderName": "human_Evie",
+    "name": "Evie",
     "CharacterType": "resident",
     "householdId": "house_04",
     "age": 41,
     "appearance": [
-        "grey beard",
-        "work boots"
+        "Dark blue hair",
+        "Gothic style",
+        "Black beret"
+     
     ],
     "hobbies": [
-        "fishing"
+        "dressing up"
     ],
     "dialogueId": "sample_neighbor",
     "startLikeability": 45,

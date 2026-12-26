@@ -1,37 +1,33 @@
 {
-    "folderName": "sample_vampire",
-    "name": "Sample Vampire",
+    "folderName": "human_girl",
+    "name": "何昭熙",
     "CharacterType": "resident",
-    "isVampire": true,
-    "shopEffects": [
-        {
-            "type": "more_customers",
-            "value": 1.5,
-            "durationInSeconds": 60
-        }
-    ],
     "householdId": "house_01",
-    "age": 36,
+    "age": 16,
     "appearance": [
-        "black hair"
+        "Injury on the face",
+        "Green shirt",
+        "Long skirt",
+        "Black hair"
     ],
     "hobbies": [
-        "cooking"
-    ],
-    "clues": [
-        {
-            "field": "age",
-            "shownValue": "52"
-        },
-        {
-            "field": "householdSize",
-            "shownValue": "3"
-        }
+        "gardening"
     ],
     "dialogueId": "sample_neighbor",
     "startLikeability": 40,
     "shopNotes": [
-        "Never comes in before noon."
+        "Buys bread every morning."
+    ],
+    "toolReactions": [
+        {
+            "tool": "thermometer",
+            "condition": "like>=45",
+            "lines": [
+                { "text": "It beeps. The display says 29 degrees." },
+                { "speaker": "self", "text": "I was in the garden until now. My roses do not care that it is freezing." }
+            ],
+            "note": "29 degrees"
+        }
     ],
     "Images": [
         {

@@ -1,6 +1,6 @@
 {
-    "folderName": "sample_vera",
-    "name": "Vera Lin",
+    "folderName": "vampire_Wanderer",
+    "name": "Wanderer",
     "CharacterType": "resident",
     "isVampire": true,
     "shopEffects": [
@@ -20,11 +20,13 @@
     "householdId": "house_02",
     "age": 29,
     "appearance": [
-        "long grey coat",
-        "silver hair"
+        "Her two shoes are different colors.",
+        "green hair",
+        "Pink tube top",
+        "Smell terrible"
     ],
     "hobbies": [
-        "painting",
+        "Wandering around the city",
         "jogging"
     ],
     "dialogueId": "sample_vera",
@@ -106,7 +108,7 @@
         {
             "state": "default",
             "isAnimation": false,
-            "spriteSheetFileName": "vera.png",
+            "spriteSheetFileName": "Wanderer.png",
             "frames": [
                 {
                     "x": 0,
@@ -120,7 +122,7 @@
         {
             "state": "smile",
             "isAnimation": false,
-            "spriteSheetFileName": "vera.png",
+            "spriteSheetFileName": "Wanderer.png",
             "frames": [
                 {
                     "x": 256,
@@ -134,7 +136,7 @@
         {
             "state": "annoyed",
             "isAnimation": false,
-            "spriteSheetFileName": "vera.png",
+            "spriteSheetFileName": "Wanderer.png",
             "frames": [
                 {
                     "x": 512,
@@ -148,7 +150,7 @@
         {
             "state": "hostile",
             "isAnimation": false,
-            "spriteSheetFileName": "vera.png",
+            "spriteSheetFileName": "Wanderer.png",
             "frames": [
                 {
                     "x": 768,
@@ -162,7 +164,7 @@
         {
             "state": "walk_right",
             "isAnimation": true,
-            "spriteSheetFileName": "vera.png",
+            "spriteSheetFileName": "Wanderer.png",
             "frames": [
                 {
                     "x": 1024,

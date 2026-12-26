@@ -1,0 +1,53 @@
+{
+    "folderName": "vampire_Zobi",
+    "name": "Zobi",
+    "CharacterType": "resident",
+    "isVampire": true,
+    "shopEffects": [
+        {
+            "type": "more_customers",
+            "value": 1.5,
+            "durationInSeconds": 60
+        }
+    ],
+    "householdId": "house_01",
+    "age": 36,
+    "appearance": [
+        "gray hair",
+        "hat"
+    ],
+    "hobbies": [
+        "reading novels"
+    ],
+    "clues": [
+        {
+            "field": "age",
+            "shownValue": "52"
+        },
+        {
+            "field": "householdSize",
+            "shownValue": "3"
+        }
+    ],
+    "dialogueId": "sample_neighbor",
+    "startLikeability": 40,
+    "shopNotes": [
+        "Never comes in before noon."
+    ],
+    "Images": [
+        {
+            "state": "default",
+            "isAnimation": false,
+            "spriteSheetFileName": "default.PNG",
+            "frames": [
+                {
+                    "x": 0,
+                    "y": 0,
+                    "width": 256,
+                    "height": 512,
+                    "durationInSeconds": 0
+                }
+            ]
+        }
+    ]
+}

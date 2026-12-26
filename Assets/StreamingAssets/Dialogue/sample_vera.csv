@@ -2,19 +2,19 @@
 # First visit starts at the first block. Later visits jump to 'again'.,,,,,,,
 start,jump,,,,visits>=2,,again
 ,line,,door_opens,The door opens a hand's width. The hallway behind it is dark.,,,
-,line,sample_vera,default,It's late for a salesman. What are you selling?,,,
+,line,self,default,It's late for a salesman. What are you selling?,,,
 ,choice,,,Fresh bread from the corner shop. The first loaf is free.,,like+10,ask
 ,choice,,,"Only a few questions, for our customer survey.",,,ask
-again,line,sample_vera,smile,You again. I was starting to think you'd forgotten this street.,like>=50,,
-,line,sample_vera,default,You again.,like<50,,
+again,line,self,smile,You again. I was starting to think you'd forgotten this street.,like>=50,,
+,line,self,default,You again.,like<50,,
 # An easter egg for players who take many serums. It changes nothing.,,,,,,,
-,line,sample_vera,annoyed,"You smell like a pharmacy, salesman. How many of those serums did you drink?",serums>=3,,
+,line,self,annoyed,"You smell like a pharmacy, salesman. How many of those serums did you drink?",serums>=3,,
 ,choice,,,I saved you the last loaf.,,like+10,ask
 ,choice,,,I was only passing by.,,,ask
 # The question menu. Most answers come back here.,,,,,,,
 ask,jump,,,,like<=10,,slam
-,line,sample_vera,smile,Ask away. I have all night.,like>=50,,
-,line,sample_vera,default,Well? Go on.,like<50,,
+,line,self,smile,Ask away. I have all night.,like>=50,,
+,line,self,default,Well? Go on.,like<50,,
 ,choice,,,What do you do for fun?,once,,fun
 ,choice,,,Have you lived here long?,once,,years
 ,choice,,,Is anyone else home?,once,,home
@@ -23,32 +23,32 @@ ask,jump,,,,like<=10,,slam
 ,choice,,,Your answers don't match your file.,once;clue:age;clue:householdSize,,accuse
 ,choice,,,I have a contract here. Would you work with me?,like>=70;item:ancient_contract,,sign
 ,choice,,,Thank you for your time. Good night.,,,leave
-fun,line,sample_vera,smile,Mostly {shown:hobbies}. The sky is clearest after midnight.,,clue:hobbies;like+10,ask
-years,line,sample_vera,default,Since I was a girl. I turned {shown:age} this spring.,,clue:age;like-10,
+fun,line,self,smile,Mostly {shown:hobbies}. The sky is clearest after midnight.,,clue:hobbies;like+10,ask
+years,line,self,default,Since I was a girl. I turned {shown:age} this spring.,,clue:age;like-10,
 ,line,,,The file in your bag says {age}.,,,ask
-home,line,sample_vera,annoyed,There are {shown:householdSize} of us. My brother sleeps during the day.,,clue:householdSize;like-10,
+home,line,self,annoyed,There are {shown:householdSize} of us. My brother sleeps during the day.,,clue:householdSize;like-10,
 ,line,,,The number of people in the file is {householdSize}.,,,ask
-garlic,line,sample_vera,annoyed,Do you watch all of your customers that closely?,,flag:vera_garlic;like-15,ask
+garlic,line,self,annoyed,Do you watch all of your customers that closely?,,flag:vera_garlic;like-15,ask
 # Unlocked by a flag that another character's dialogue sets.,,,,,,,
-war,line,sample_vera,default,Then you know more than your employers would like.,,like+30,
-,line,sample_vera,smile,Come back any time. I mean it.,,,ask
+war,line,self,default,Then you know more than your employers would like.,,like+30,
+,line,self,smile,Come back any time. I mean it.,,,ask
 accuse,line,player,,Your file says {age}. You told me {shown:age}.,,,
 ,line,player,,And you won't go near garlic.,flag:vera_garlic,,
-,line,sample_vera,hostile,"Careful, salesman. Think hard about your next sentence.",,,
+,line,self,hostile,"Careful, salesman. Think hard about your next sentence.",,,
 ,choice,,,I'm not here to hurt you.,,like+10,calm
 ,choice,,,My mistake. Good night.,,,leave
 ,choice,,,(Reach for the stake in your bag.),,,attack
-calm,line,sample_vera,default,Then you are the first one who wasn't.,,,ask
+calm,line,self,default,Then you are the first one who wasn't.,,,ask
 # Hostile choice: deadly unless the player holds a saving item.,,,,,,,
-attack,line,sample_vera,hostile,I had hoped you were different.,,,
+attack,line,self,hostile,I had hoped you were different.,,,
 ,jump,,,,item:emergency_button,,saved
 ,line,,,She crosses the hallway before your hand reaches the bag.,,die,end
 saved,line,,,Your thumb finds the emergency button. Sirens answer from the end of the street.,,take:emergency_button;report,end
-sign,line,sample_vera,smile,"In all these years, nobody has ever asked.",,,
+sign,line,self,smile,"In all these years, nobody has ever asked.",,,
 ,line,,,She signs without reading it.,,take:ancient_contract;sign,end
-slam,line,sample_vera,annoyed,We're done here.,,,
+slam,line,self,annoyed,We're done here.,,,
 ,line,,door_closes,The door slams shut.,,,outside
-leave,line,sample_vera,default,"Good night, salesman.",,,outside
+leave,line,self,default,"Good night, salesman.",,,outside
 outside,line,,door_closes,You stand alone on the street.,,,
 ,choice,,,(Move on to the next house.),,,end
 ,choice,,,(Call the organization.),,report,end

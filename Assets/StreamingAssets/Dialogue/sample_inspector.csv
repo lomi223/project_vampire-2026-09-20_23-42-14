@@ -1,0 +1,2 @@
+block,type,speaker,state,text,condition,effect,next
+start,line,self,default,Good day. I am here to inspect the shop.,,,end

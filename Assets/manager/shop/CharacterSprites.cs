@@ -36,10 +36,14 @@ public static class CharacterSprites
             FrameData f = image.frames[frame];
             float scale = SourceScale(character, image.spriteSheetFileName, texture);
             Rect part = new Rect(f.x * scale, f.y * scale, f.width * scale, f.height * scale);
-            if (part.xMin < 0 || part.yMin < 0 || part.xMax > texture.width || part.yMax > texture.height)
-                Debug.LogError($"[Error] frame {frame + 1} of state '{state}' is outside the picture: {path}");
-            else
-                rect = part;
+            bool singleFrame = scale == 1f && texture.width == FrameWidth && texture.height == FrameHeight;
+            if (!singleFrame)
+            {
+                if (part.xMin < 0 || part.yMin < 0 || part.xMax > texture.width || part.yMax > texture.height)
+                    Debug.LogError($"[Error] frame {frame + 1} of state '{state}' is outside the picture: {path}");
+                else
+                    rect = part;
+            }
         }
         if (rect.width != FrameWidth || rect.height != FrameHeight)
         {

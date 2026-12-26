@@ -1,6 +1,9 @@
 {
     "name": "Midnight",
     "pixelArt": false,
+    "nightPortraitCenterX": 590,
+    "nightPortraitFeetY": 546,
+    "nightPortraitHeight": 480,
     "titleFonts": ["Palatino Linotype", "Palatino", "Times New Roman"],
     "textFonts": ["Segoe UI", "Helvetica Neue", "Arial"],
     "panel":       { "scale": 0.5, "border": 44, "padding": 20, "textColor": "#E9E3F5", "titleColor": "#E8BE72" },

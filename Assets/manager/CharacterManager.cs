@@ -128,14 +128,15 @@ public class CharacterManager : MonoBehaviour
         }
         if (!string.IsNullOrEmpty(config.folderName))
         {
+            if (Path.GetFileName(Path.GetDirectoryName(filePath)) != config.folderName)
+            {
+                Debug.LogError($"[Error] folderName '{config.folderName}' does not match its directory: {filePath}");
+                isValid = false;
+            }
             if (loadedFolderPath.Contains(config.folderName))
             {
                 Debug.LogError($"[Error] Duplicate folderName '{config.folderName}' found in: {filePath}");
                 isValid = false;
-            }
-            else
-            {
-                loadedFolderPath.Add(config.folderName);
             }
         }
         
@@ -210,6 +211,7 @@ public class CharacterManager : MonoBehaviour
                 }
             }
         }
+        if (isValid) loadedFolderPath.Add(config.folderName);
         return isValid;
     }
 

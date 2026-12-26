@@ -4,9 +4,20 @@ using UnityEngine;
 // It only watches the conversation and never changes it.
 public class DoorScene
 {
-    private static readonly Rect Area = new Rect(400, 66, 380, 434);
-    private static readonly Vector2 Feet = new Vector2(Area.center.x, Area.yMax);
-    private static readonly Vector2 Middle = Area.center;
+    private static readonly Rect Area = new Rect(400, 66, 380, 480);
+    private static Rect PortraitArea
+    {
+        get
+        {
+            UiPack pack = UiPack.Current;
+            if (!pack.UsesNightDoorBackgrounds) return Area;
+            float height = Mathf.Max(1f, pack.nightPortraitHeight);
+            return new Rect(pack.nightPortraitCenterX - height / 4f, pack.nightPortraitFeetY - height, height / 2f, height);
+        }
+    }
+
+    private static Vector2 Feet => new Vector2(PortraitArea.center.x, PortraitArea.yMax);
+    private static Vector2 Middle => PortraitArea.center;
     private static readonly Vector2 Hinge = new Vector2(Area.x, Area.center.y);
 
     private Conversation talk;              // the one on the screen, null = none
@@ -136,10 +147,27 @@ public class DoorScene
 
     // ---- drawing ----
 
+    public void DrawBackground()
+    {
+        UiPack pack = UiPack.Current;
+        if (!pack.UsesNightDoorBackgrounds) return;
+        bool open = ((talk != null || IsLeaving) && isOpen) || leaveMoment == "visit_killed";
+        Color before = GUI.color;
+        GUI.color = PackBackground.Tint;
+        PackUI.DrawPicture(new Rect(0, 0, PackUI.Width, PackUI.Height), open ? pack.nightDoorOpen : pack.nightDoorClosed);
+        GUI.color = before;
+    }
+
     // Call in OnGUI
     public void Draw()
     {
         if (portrait == null) return;       // the first Update comes after this
+        if (UiPack.Current.UsesNightDoorBackgrounds)
+        {
+            if (isOpen || leaveMoment == "visit_killed")
+                PackUI.DrawMoved(PortraitPose(), Feet, DrawPortrait);
+            return;
+        }
         PackUI.DrawPicture(Area, GamePictures.Get("Effects/doorway.png"));
         float doorTime = Time.time - doorAt;
         bool doorMoves = doorTime < GameAnimations.GetSeconds("door_closes");
@@ -164,6 +192,6 @@ public class DoorScene
     {
         if (!portrait.Images.Exists(i => i.state == portraitState)) return;
         Sprite sprite = CharacterSprites.Get(portrait, portraitState, CharacterSprites.DefaultPixelsPerUnit, Time.time);
-        if (sprite != null) PackUI.DrawSprite(Area, sprite);
+        if (sprite != null) PackUI.DrawSprite(PortraitArea, sprite);
     }
 }

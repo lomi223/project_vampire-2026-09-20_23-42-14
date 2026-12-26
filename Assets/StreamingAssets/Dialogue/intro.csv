@@ -1,0 +1,2 @@
+block,type,speaker,state,text,condition,effect,next
+start,line,self,default,Hello. Welcome to the shop.,,,end

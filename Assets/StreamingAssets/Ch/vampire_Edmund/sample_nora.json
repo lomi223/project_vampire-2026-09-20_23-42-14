@@ -1,6 +1,6 @@
 {
-    "folderName": "sample_nora",
-    "name": "Nora Vale",
+    "folderName": "vampire_Edmund",
+    "name": "Edmund",
     "CharacterType": "resident",
     "isVampire": true,
     "shopEffects": [
@@ -21,11 +21,13 @@
     "householdId": "house_04",
     "age": 23,
     "appearance": [
-        "blonde braid",
-        "green jacket"
+        "Ruby Headpiece",
+        "Ornate Shirt",
+        "Pocket Watch"
     ],
     "hobbies": [
-        "baking"
+        "Appraising Jewelry and Antiques",
+        "Staying at home"
     ],
     "dialogueId": "sample_neighbor",
     "startLikeability": 35,
